@@ -21,17 +21,17 @@ public class Carte {
         
         //générer carte avec cases vides
         for (int i=0 ; i<largeur ; i++){
-            for (int j=o ; j<longueur ; j++){
+            for (int j=0; j<longueur ; j++){
                 this.cases[i][j] = new Case(); 
             }
         }
         
-        //placer la case de départ 
-        Random rand = new Random(); 
-        this.caseDepart = new Point(rand.nextInt(largeur), rand.nextInt(longueur)); 
+        //placer la case de départ (toujours à la même position)
+        this.caseDepart = new Point(largeur/2, longueur/2); 
         this.cases[caseDepart.getX()][caseDepart.getY()] = new Case() ; 
 
         //placer la case de marché
+        Random rand = new Random(); 
         this.caseMarche = placerCaseMarche(); 
 
         //placer les cases de ressources
