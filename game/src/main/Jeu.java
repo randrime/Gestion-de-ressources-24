@@ -1,15 +1,24 @@
 package main ;
 
-import java.awt.Dimension;
 import javax.swing.*;
 
-public class Jeu {
-    private static JFrame gameFrame = new JFrame("Titre du jeu") ;
-    private static Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize() ;
+import main.Modele.*;
 
-    public static void main(String[] args) throws Exception {
-        gameFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE) ;
-        gameFrame.setSize(dimension);
-        gameFrame.setVisible(true);
+public class Jeu {
+    private Carte carte ;
+    private Joueur joueur ;
+    // private MenuPrincipal mp ;
+
+
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Fenêtre avec Bouton");
+        JButton button = new JButton("Cliquez-moi");
+
+        frame.setSize(400, 200); // Fixer une taille pour la fenêtre
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.add(button); // Ajouter le bouton à la fenêtre
+        frame.setVisible(true); // Afficher la fenêtre
     }
 }
+
+
