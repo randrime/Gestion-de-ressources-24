@@ -1,5 +1,4 @@
-package main;
-
+package main.Modele ;
 import java.util.Random;
 
 public class Carte {
