@@ -6,8 +6,8 @@ public class Carte {
     private int largeur ; 
     private int longueur ; 
     private Case[][] cases ; 
-    private Point caseDepart ; 
-    private Point caseMarche ; 
+    private Point positionDepart ; 
+    private Point positionMarche ; 
 
     public Carte(int largeur, int longueur){
         this.largeur = largeur ; 
@@ -27,12 +27,12 @@ public class Carte {
         }
         
         //placer la case de départ (toujours à la même position)
-        this.caseDepart = new Point(largeur/2, longueur/2); 
-        this.cases[caseDepart.getX()][caseDepart.getY()] = new Case() ; 
+        this.positionDepart = new Point(largeur/2, longueur/2); 
+        this.cases[positionDepart.getX()][positionDepart.getY()] = new Case() ; 
 
         //placer la case de marché
         Random rand = new Random(); 
-        this.caseMarche = placerCaseMarche(); 
+        this.positionMarche = placerCaseMarche(); 
 
         //placer les cases de ressources
         placerCasesRessources();
