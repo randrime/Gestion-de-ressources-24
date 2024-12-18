@@ -8,6 +8,6 @@ public class Joueur {
     public Joueur (String pseudo, Point position){
         this.pseudo = pseudo ; 
         this.position = position ; //la position initiale du joueur
-        this.inventaire = new Ressource[0][0]; 
+        this.inventaire = new Ressource[50][50]; 
     }
 }
