@@ -1,5 +1,6 @@
 package main.Modele ;
 
+<<<<<<< HEAD
 public abstract class Ressource{
     protected String nom ; 
     protected int prix ; 
@@ -15,4 +16,8 @@ public abstract class Ressource{
 
     // -------- MÉTHODES -------
     public abstract void recolter();
+=======
+public class Ressource{
+
+>>>>>>> 5804ef524581e32dacb967d033ae42a3776681dd
 }
