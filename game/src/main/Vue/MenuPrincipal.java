@@ -2,9 +2,7 @@ package main.Vue;
 
 import java.awt.*;
 import javax.swing.*;
-
 import main.Modele.Ecran;
-import main.Modele.MenuPrincipal;
 
 public class MenuPrincipal extends Ecran{
     private static JLabel title = new JLabel("Titre du jeu") ;
