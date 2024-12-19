@@ -1,4 +1,4 @@
-package main;
+package main.Modele;
 
 public class Point {
     private int x ; 

@@ -10,5 +10,10 @@ public class Fruit extends Ressource{
 
     // --------- GETTERS -----------
     public String getType(){return this.type;}
+
+    // ------------ MÉTHODES --------------
+    @Override
+    public void recolter() {
+    }
     
 }
