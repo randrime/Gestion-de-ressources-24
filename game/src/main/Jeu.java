@@ -2,8 +2,8 @@ package main ;
 
 import java.awt.Dimension;
 import javax.swing.*;
-
 import main.Modele.*;
+
 
 public class Jeu {
     private static JFrame gameFrame = new JFrame("Titre du jeu") ;
