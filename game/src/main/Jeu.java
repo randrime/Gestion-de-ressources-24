@@ -16,7 +16,6 @@ public class Jeu extends JPanel implements Runnable {
 
     public static void main(String[] args) throws Exception {
         ViewJeu.afficheJeu();
-
     }
 
 
