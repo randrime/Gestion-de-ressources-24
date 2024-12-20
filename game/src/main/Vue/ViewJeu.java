@@ -15,11 +15,14 @@ public class ViewJeu{
     private Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize() ;
     private Carte carte = new Carte(15,28) ; //J'ai mis en fonction de la taille de mon écran, mais modif a venir pour s'adapter à tous les écrans si j'y arrive
     private ViewCarte vcarte;
+    private ViewJoueur vjoueur ; 
     private Jeu jeu;
 
     public ViewJeu() {
         this.vcarte = new ViewCarte(carte);
-        this.jeu = new Jeu(vcarte);
+        this.vjoueur = new ViewJoueur();
+        this.jeu = new Jeu(vcarte, vjoueur);
+        vjoueur.setCellSize(vcarte.getCellSize());
     }
 
     public void afficheJeu(){
@@ -30,18 +33,21 @@ public class ViewJeu{
         // Pour mettre la taille de la fenêtre au dimension de l'écran de jeu mais on peut la changer si besoin
         gameFrame.setSize(dimension);
         gameFrame.add(vcarte);
+        gameFrame.add(vjoueur);
         gameFrame.addComponentListener(new ComponentAdapter() {
             @Override
             public void componentResized(ComponentEvent e){
                 vcarte.repaint();
+                vjoueur.repaint();
             }
         });
-
-       
+        
 
         //Pour centrer la map
         gameFrame.setLocationRelativeTo(null);
         gameFrame.setVisible(true);
+
+        
         jeu.startGameThread();
         
     }

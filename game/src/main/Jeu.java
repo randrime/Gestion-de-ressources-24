@@ -11,20 +11,21 @@ public class Jeu extends JPanel implements Runnable {
     private Thread gameThread;
     private KeyHandler clavier;
     private ViewCarte vcarte;
-    //position par défaut du joueur
-    private int joueurX ; 
-    private int joueurY ; 
-    private int joueurSpeed ; 
+    private ViewJoueur vjoueur ; 
+    private int joueurX;
+    private int joueurY;  
+    private int joueurSpeed = 1; 
 
 
-    public Jeu(ViewCarte vcarte) {
+    public Jeu(ViewCarte vcarte, ViewJoueur vjoueur) {
         this.vcarte = vcarte;
+        this.vjoueur = vjoueur;
         this.clavier = new KeyHandler();
         this.addKeyListener(clavier);
         this.setFocusable(true);
-        this.joueurX = 0 ;
+        this.joueurX = 0 ; 
         this.joueurY = 52 ; 
-        this.joueurSpeed = 1 ; 
+        vjoueur.setPosition(joueurX, joueurY);
     }
 
     public void startGameThread() {
@@ -48,28 +49,18 @@ public class Jeu extends JPanel implements Runnable {
     }
 
     public void update() {
-        if (clavier.upPressed) {
-            joueurY -= joueurSpeed;
+        if (clavier.upPressed && joueurY > 0) {
+            vjoueur.setPosition(joueurX, joueurY-joueurSpeed); 
         }
-        if (clavier.downPressed) {
-            joueurY += joueurSpeed;
+        if (clavier.downPressed  && joueurY < vcarte.getCarte().getLargeur() - 1) {
+            vjoueur.setPosition(joueurX, joueurY+joueurSpeed); 
         }
-        if (clavier.leftPressed) {
-            joueurX -= joueurSpeed;
+        if (clavier.leftPressed && joueurX > 0) {
+            vjoueur.setPosition(joueurX-joueurSpeed, joueurY); 
         }
-        if (clavier.rightPressed) {
-            joueurX += joueurSpeed;
+        if (clavier.rightPressed && joueurX < vcarte.getCarte().getLongueur() - 1) {
+            vjoueur.setPosition(joueurX+joueurSpeed, joueurY); 
         }
     }
-
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        vcarte.paintComponent(g); // Dessine la carte
-        
-    }
     
-    
-
-
 }
