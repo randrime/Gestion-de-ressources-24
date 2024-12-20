@@ -7,10 +7,11 @@ import java.awt.*;
 
 public class ViewJeuPanel extends JPanel implements Runnable {
     private Carte carte;
-    private Thread gameThread;//
+    private Thread gameThread;
     private KeyHandler clavier; //Utilisation du clavier pour déplacement
-    private int joueurX = 0;
-    private int joueurY = 0;
+    //position du joueur par défaut : au centre de la carte
+    private int joueurX = 14; 
+    private int joueurY = 8; 
     private int cellSize;
     private int joueurSpeed = 1; // Vitesse du joueur : déplacement case par case
 
@@ -39,7 +40,8 @@ public class ViewJeuPanel extends JPanel implements Runnable {
         drawPlayer(g); //dessiner le joueur
     }
     
-    //LES FONCTIONS AUXILIAIRES 
+    //------------------------------------------------ LES FONCTIONS AUXILIAIRES -------------------------------------------------------------
+    //DESSINER LA CARTE : 
 
     private void drawCarte(Graphics g) {
         
@@ -76,9 +78,11 @@ public class ViewJeuPanel extends JPanel implements Runnable {
         }
     }
 
+    //DESSINER LE JOUEUR :
+
     private void drawPlayer(Graphics g) {
         g.setColor(Color.BLACK);
-        g.fillRect(joueurX * cellSize, joueurY * cellSize, cellSize, cellSize);
+        g.fillRect(joueurX * cellSize,joueurY * cellSize, cellSize, cellSize);
     }
 
     // ------------------------------ RUN GAME (implémentation des fonctions de l'interface Runnable) -----------------------------------------------
@@ -106,17 +110,22 @@ public class ViewJeuPanel extends JPanel implements Runnable {
 
     //Déplacement du joueur sur la carte selon la touche de clavier pressée 
     private void update() {
-        if (clavier.upPressed && joueurY > 0) { //deuxième condition pour ne pas sortir au delà des limites de la carte 
+        if (clavier.upPressed && joueurY > 1) { //deuxième condition pour ne pas sortir au delà des limites de la carte 
             joueurY -= joueurSpeed;
+            clavier.upPressed = false ; 
+
         }
-        if (clavier.downPressed && joueurY < carte.getLargeur() - 1) {
+        if (clavier.downPressed && joueurY < carte.getLargeur()) {
             joueurY += joueurSpeed;
+            clavier.downPressed = false ; 
         }
-        if (clavier.leftPressed && joueurX > 0) {
+        if (clavier.leftPressed && joueurX >= 1) {
             joueurX -= joueurSpeed;
+            clavier.leftPressed = false ; 
         }
-        if (clavier.rightPressed && joueurX < carte.getLongueur() - 1) {
+        if (clavier.rightPressed && joueurX < carte.getLongueur()-1) {
             joueurX += joueurSpeed;
+            clavier.rightPressed = false ; 
         }
     }
 
