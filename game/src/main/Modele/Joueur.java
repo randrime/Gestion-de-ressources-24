@@ -6,10 +6,12 @@ public class Joueur {
     private Ressource[][] inventaire ; 
     private int argent ; 
 
-    public Joueur (String pseudo, Point position){
+    public Joueur (String pseudo, Point position, int argent){
         this.pseudo = pseudo ; 
         this.position = position ; //la position initiale du joueur
+        this.argent = argent ; 
         this.inventaire = new Ressource[50][50]; 
+        
     }
 
     //--------- GETTERS ----------

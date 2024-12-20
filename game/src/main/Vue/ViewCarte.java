@@ -16,7 +16,7 @@ public class ViewCarte extends JPanel{
     }
 
     @Override
-    protected void paintComponent(Graphics g){
+    public void paintComponent(Graphics g){
         super.paintComponent(g);
         //taille du gameFrame
         int width = getWidth() ;
@@ -49,8 +49,22 @@ public class ViewCarte extends JPanel{
                 g.drawRect(x, y, cellSize, cellSize);
             }
         }
-
+        
+        drawJoueur(g);
         
     }
 
+    public void drawJoueur(Graphics g){
+        Graphics2D g2 = (Graphics2D) g;
+        g2.setColor(Color.BLACK);
+        g2.fillRect(0, 52, cellSize, cellSize);}
+
+    //Getters
+    public int getCellSize(){return this.cellSize; }
+    public Carte getCarte() {return this.carte; }
+    
+    
+    
+
 }
+

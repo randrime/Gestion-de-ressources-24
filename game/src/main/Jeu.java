@@ -7,46 +7,69 @@ import main.Vue.*;
 
 
 public class Jeu extends JPanel implements Runnable {
-    
-    private Carte carte ;
-    private Joueur joueur ;
-    // private MenuPrincipal mp ;
-    Thread gameThread ; //Pour animer (run) le jeu jusqu'à ce qu'on le stop 
+
+    private Thread gameThread;
+    private KeyHandler clavier;
+    private ViewCarte vcarte;
+    //position par défaut du joueur
+    private int joueurX ; 
+    private int joueurY ; 
+    private int joueurSpeed ; 
 
 
-    public static void main(String[] args) throws Exception {
-        ViewJeu.afficheJeu();
+    public Jeu(ViewCarte vcarte) {
+        this.vcarte = vcarte;
+        this.clavier = new KeyHandler();
+        this.addKeyListener(clavier);
+        this.setFocusable(true);
+        this.joueurX = 0 ;
+        this.joueurY = 52 ; 
+        this.joueurSpeed = 1 ; 
     }
 
-
-    // -------------------------------------------- RUN GAME ------------------------------------
-     public void startGameThread(){
-        this.gameThread = new Thread(this); //this = la classe actuelle 
-        this.gameThread.start();
+    public void startGameThread() {
+        gameThread = new Thread(this);
+        gameThread.start();
     }
 
-
-    //Fonction pour créer la boucle de jeu 
     @Override
-    public void run(){
-         while(this.gameThread != null){
-            //Mettre à jour les informations 
+    public void run() {
+        while (gameThread != null) {
+            //mis à jour des infos
             update();
-            //Dessiner l'écran avec les infos mis à jour
-            repaint(); //appel de la fonction "paintComponent()"
+            //dessiner l'écran selon les infos mis à jour
+            repaint();
+            try {
+                Thread.sleep(1000 / 60); // 60 FPS
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         }
     }
 
-    //Les fonctions auxiliaires 
-     public void update(){
-
+    public void update() {
+        if (clavier.upPressed) {
+            joueurY -= joueurSpeed;
+        }
+        if (clavier.downPressed) {
+            joueurY += joueurSpeed;
+        }
+        if (clavier.leftPressed) {
+            joueurX -= joueurSpeed;
+        }
+        if (clavier.rightPressed) {
+            joueurX += joueurSpeed;
+        }
     }
 
-    public void paintComponent(Graphics g){ //une méthode standart intégré dans Java pour dessiner des choses sur JPanel
+    @Override
+    protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.setColor(Color.WHITE);
-        g.fillRect(100, 100, WIDTH, HEIGHT);
+        vcarte.paintComponent(g); // Dessine la carte
+        
     }
+    
+    
+
+
 }
-
-
