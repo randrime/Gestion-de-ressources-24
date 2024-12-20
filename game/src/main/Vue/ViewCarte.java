@@ -1,38 +1,56 @@
 package main.Vue;
 
 import main.Modele.Carte;
+
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ComponentAdapter;
 
-public class ViewCarte extends ViewJeu{
-    
-    public static void showMap(Carte c){
-        // JPanel panel = new JPanel() ;
-        // panel.setLayout(new GridLayout(c.getLargeur(),c.getLongueur()));
-        // Je mets le layout en grid à la taille du tableau de case de la carte
-        gameFrame.setLayout(new GridLayout(c.getLargeur(),c.getLongueur()));
-        // Pour que les cases restent carrés peu importe la taille de la fenêtre
-        // gameFrame.addComponentListener(new ComponentAdapter() {
-        //     @Override
-        //     public void componentResized(Component c){
-        //         int size = Math.min(gameFrame.getContentPane().getWidth() / cols, 
-        //                             gameFrame.getContentPane().getHeight() / rows);
-        //         gridPanel.setPreferredSize(new Dimension(size * cols, size * rows));
-        //         gameFrame.pack();
-        //     }
-        // });
-        // Pour chaque case du tableau je crée un nouveau ViewCase (qui possède la couleur de la case)
-        for (int i = 0; i < c.getLargeur(); i++) {
-            for (int j = 0; j < c.getLongueur(); j++) {
-                ViewCase vc = new ViewCase(c.getCases()[i][j].getType()) ;
-                //j'ajoute le panel qui a été crée par vc au gameframe
-                gameFrame.add(vc.getCell()) ;
+// Je vais fractionner le code en ViewCase, là je suis juste heureuse d'avoir pu faire ce que je voulais
+public class ViewCarte extends JPanel{
+    private Carte carte ;
+    private int cellSize ;
+
+    public ViewCarte(Carte c){
+        this.carte = c ;
+        setLayout(null);
+    }
+
+    @Override
+    protected void paintComponent(Graphics g){
+        super.paintComponent(g);
+        //taille du gameFrame
+        int width = getWidth() ;
+        int height = getHeight() ;
+        // taille du tableau 2D Carte
+        int rows = carte.getLargeur() ;
+        int cols = carte.getLongueur() ;
+
+        //taille de la cellule en fonction de la taille de l'écran (le ratio)
+        cellSize = Math.min(width/cols, height/rows) ;
+
+        //pour démarrer l'affichage en haut à gauche et pas au milieu de l'écran
+        int startX = (width - (cellSize * cols)) / 2;
+        int startY = (height - (cellSize * rows)) / 2;
+
+        //pour chaque case du tableau, on affiche un carré de couleur de taille cellSize
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                int x = startX + j * cellSize;
+                int y = startY + i * cellSize;
+
+                if (carte.getCases()[i][j].getType()==1) {
+                    g.setColor(new Color(119, 221, 119));
+                } else {
+                    g.setColor(new Color(210, 180, 140));
+                }
+
+                g.fillRect(x, y, cellSize, cellSize);
+                g.setColor(new Color(200, 238, 144));
+                g.drawRect(x, y, cellSize, cellSize);
             }
         }
 
+        
     }
-
-
 
 }
