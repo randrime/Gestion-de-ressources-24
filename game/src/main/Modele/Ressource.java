@@ -16,5 +16,4 @@ public abstract class Ressource{
     // -------- MÉTHODES -------
     public abstract void recolter();
 
-
 }
