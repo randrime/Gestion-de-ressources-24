@@ -7,6 +7,7 @@ public class ViewJeu {
     private static JFrame gameFrame = new JFrame("Titre du jeu");
     private static Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize() ;
     private static MenuPrincipal vmp = new MenuPrincipal() ;
+   
 
     public static void afficheJeu(){
         // POUR L AFFICHAGE DE LA FENETRE
@@ -26,4 +27,6 @@ public class ViewJeu {
 
         gameFrame.setVisible(true);
     }
+
+   
 }

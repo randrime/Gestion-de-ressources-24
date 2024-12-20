@@ -1,37 +1,52 @@
 package main ;
 
-<<<<<<< HEAD
 import javax.swing.*;
-
-import main.Modele.*;
-
-public class Jeu {
-=======
+import java.awt.*;
 import main.Modele.*;
 import main.Vue.*;
 
 
-public class Jeu {
+public class Jeu extends JPanel implements Runnable {
     
->>>>>>> 5804ef524581e32dacb967d033ae42a3776681dd
     private Carte carte ;
     private Joueur joueur ;
     // private MenuPrincipal mp ;
+    Thread gameThread ; //Pour animer (run) le jeu jusqu'à ce qu'on le stop 
 
-<<<<<<< HEAD
 
-    public static void main(String[] args) {
-        JFrame frame = new JFrame("Fenêtre avec Bouton");
-        JButton button = new JButton("Cliquez-moi");
-
-        frame.setSize(400, 200); // Fixer une taille pour la fenêtre
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.add(button); // Ajouter le bouton à la fenêtre
-        frame.setVisible(true); // Afficher la fenêtre
-=======
     public static void main(String[] args) throws Exception {
         ViewJeu.afficheJeu();
->>>>>>> 5804ef524581e32dacb967d033ae42a3776681dd
+
+    }
+
+
+    // -------------------------------------------- RUN GAME ------------------------------------
+     public void startGameThread(){
+        this.gameThread = new Thread(this); //this = la classe actuelle 
+        this.gameThread.start();
+    }
+
+
+    //Fonction pour créer la boucle de jeu 
+    @Override
+    public void run(){
+         while(this.gameThread != null){
+            //Mettre à jour les informations 
+            update();
+            //Dessiner l'écran avec les infos mis à jour
+            repaint(); //appel de la fonction "paintComponent()"
+        }
+    }
+
+    //Les fonctions auxiliaires 
+     public void update(){
+
+    }
+
+    public void paintComponent(Graphics g){ //une méthode standart intégré dans Java pour dessiner des choses sur JPanel
+        super.paintComponent(g);
+        g.setColor(Color.WHITE);
+        g.fillRect(100, 100, WIDTH, HEIGHT);
     }
 }
 
