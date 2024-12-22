@@ -1,4 +1,6 @@
+
 package main.Modele ;
+
 
 public class Case{
     // temporaire le temps qu'on implémente le fait d'avoir des machines, des ressources etc.. dans les cases
