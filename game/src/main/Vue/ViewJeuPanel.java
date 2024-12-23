@@ -7,7 +7,7 @@ import java.awt.*;
 
 public class ViewJeuPanel extends JPanel implements Runnable {
     private Carte carte;
-    private Thread gameThread;
+    private Thread gameThread; // gère la boucle de jeu principale
     private KeyHandler clavier; //Utilisation du clavier pour déplacement
     //position du joueur par défaut : au centre de la carte
     private int joueurX = 14; 
@@ -87,7 +87,7 @@ public class ViewJeuPanel extends JPanel implements Runnable {
 
     // ------------------------------ RUN GAME (implémentation des fonctions de l'interface Runnable) -----------------------------------------------
 
-    public void startGameThread() {
+    public void startGameThread() { //mis à jour continue du jeu 
         gameThread = new Thread(this);
         gameThread.start();
     }

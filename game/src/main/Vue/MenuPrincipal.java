@@ -10,12 +10,17 @@ public class MenuPrincipal extends Ecran{
     protected JButton save ;
     protected JButton play ;
     protected JButton settings ;
+    private ViewJeu viewJeu ; 
 
-    public MenuPrincipal(){
+    public MenuPrincipal(ViewJeu viewJeu){
+        this.viewJeu = viewJeu ; 
         this.save = new JButton("Continuer une partie") ;
         save.addActionListener(null);
         this.play = new JButton("Jouer") ;
-        play.addActionListener(null);
+        play.addActionListener(e->{  // ajouter un événement au bouton "Jouer"
+            this.viewJeu.startGame(); // méthode pour démarrer le jeu
+            menu.setVisible(false); // cache le menu principal
+        });
         this.settings = new JButton("Réglages") ;
         settings.addActionListener(null);
     }
