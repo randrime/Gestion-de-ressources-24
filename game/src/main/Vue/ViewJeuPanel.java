@@ -4,6 +4,8 @@ import main.Modele.Carte;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class ViewJeuPanel extends JPanel implements Runnable {
     private Carte carte;
@@ -14,6 +16,10 @@ public class ViewJeuPanel extends JPanel implements Runnable {
     private int joueurY ; 
     private int cellSize;
     private int joueurSpeed = 1; // Vitesse du joueur : déplacement case par case
+    // Pour avoir la position de là où la souris a cliqué 
+    // (par défaut -1 = en dehors de la carte)
+    private static int xCurrentCell = -1 ;
+    private static int yCurrentCell = -1 ;
 
     public ViewJeuPanel(Carte carte) {
         this.carte = carte;
@@ -23,6 +29,14 @@ public class ViewJeuPanel extends JPanel implements Runnable {
         this.addKeyListener(clavier);
         this.setFocusable(true);
         this.setLayout(null);
+        this.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e){
+                // pour avoir les valeurs de là où on a cliqué
+                xCurrentCell = e.getX();
+                yCurrentCell = e.getY();
+            }
+        });
     }
 
     public void setPlayerPosition(int x, int y) {
@@ -46,25 +60,14 @@ public class ViewJeuPanel extends JPanel implements Runnable {
     //DESSINER LA CARTE : 
 
     private void drawCarte(Graphics g) {
-        
-        //taille du gameFrame
-        int width = getWidth();
-        int height = getHeight();
-        
-        // taille du tableau 2D Carte
-        int rows = carte.getLargeur();
-        int cols = carte.getLongueur();
-
-        //taille de la cellule en fonction de la taille de l'écran (le ratio)
-        cellSize = Math.min(width / cols, height / rows); 
 
         //pour démarrer l'affichage en haut à gauche et pas au milieu de l'écran
-        int startX = (width - (cellSize * cols)) / 2;
-        int startY = (height - (cellSize * rows)) / 2;
+        int startX = (getWidth() - (cellSize * carte.getLongueur())) / 2;
+        int startY = (getHeight() - (cellSize * carte.getLargeur())) / 2;
 
         //pour chaque case du tableau, on affiche un carré de couleur de taille cellSize
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
+        for (int i = 0; i < carte.getLargeur() ; i++) {
+            for (int j = 0; j < carte.getLongueur() ; j++) {
                 int x = startX + j * cellSize;
                 int y = startY + i * cellSize;
 
@@ -76,30 +79,59 @@ public class ViewJeuPanel extends JPanel implements Runnable {
                 g.fillRect(x, y, cellSize, cellSize);
                 g.setColor(new Color(200, 238, 144));
                 g.drawRect(x, y, cellSize, cellSize);
+                // à chaque case on vérifie si c'est celle qu'on a séléctionné
+                drawSelect(g, x, y);         
             }
-        }
+        }  
     }
+
 
     //DESSINER LE JOUEUR :
 
     private void drawPlayer(Graphics g) {
-        //taille du gameFrame
-        int width = getWidth();
-        int height = getHeight();
-        
-        // taille du tableau 2D Carte
-        int rows = carte.getLargeur();
-        int cols = carte.getLongueur();
-
-        //taille de la cellule en fonction de la taille de l'écran (le ratio)
-        cellSize = Math.min(width / cols, height / rows); 
-
         //pour démarrer l'affichage en haut à gauche et pas au milieu de l'écran
-        int startX = (width - (cellSize * cols)) / 2;
-        int startY = (height - (cellSize * rows)) / 2;
+        int startX = (getWidth() - (cellSize * carte.getLongueur())) / 2;
+        int startY = (getHeight() - (cellSize * carte.getLargeur())) / 2;
 
         g.setColor(Color.BLACK);
         g.fillRect(startX + joueurX * cellSize, startY + joueurY * cellSize, cellSize, cellSize);
+    }
+
+
+    //DESSINER LA CASE SELECTIONNEE :
+
+    private void drawSelect(Graphics g, int x, int y){
+        // Si on est hors de la map
+        if (xCurrentCell==-1||yCurrentCell==-1) {
+            return ;
+        }
+        // Pour pouvoir faire mes traits de la séléction plus épais 
+        Graphics2D g2d = (Graphics2D) g;
+        g2d.setStroke(new BasicStroke(2));
+        // si on est dans la cellule qu'on a select
+        if (xCurrentCell>x&&xCurrentCell<x+cellSize&&yCurrentCell>y&&yCurrentCell<y+cellSize) {
+            g.setColor(Color.RED);
+            g.drawRect(x, y, cellSize, cellSize);
+        }
+
+        // Parce que dans la fonction drawCarte(g) le drawRect repasse par dessus le trait rouge créé précédemment
+
+        // (théoriquement on pourrait laisser les deux prochains if vide pour dire qu'on fait rien
+        // lorsqu'on est dans ces cellules mais vu que je veux des traits + épais quand on select)
+
+        // on regarde la cellule à droite de celle actuelle
+        if (xCurrentCell+cellSize>x&&xCurrentCell+cellSize<x+cellSize&&yCurrentCell>y&&yCurrentCell<y+cellSize) {
+            // on colorie la ligne gauche 
+            g.setColor(Color.RED);
+            g.drawLine(x, y, x , y+cellSize);
+        }
+        // on regarde la cellule en bas de celle actuelle
+        if (yCurrentCell+cellSize>y&&yCurrentCell+cellSize<y+cellSize&&xCurrentCell>x&&xCurrentCell<x+cellSize) {
+            // on colorie la ligne haute 
+            g.setColor(Color.RED);
+            g.drawLine(x, y, x+cellSize , y);
+        }
+        g2d.setStroke(new BasicStroke(1)) ;
     }
 
     // ------------------------------ RUN GAME (implémentation des fonctions de l'interface Runnable) -----------------------------------------------
@@ -109,10 +141,12 @@ public class ViewJeuPanel extends JPanel implements Runnable {
         gameThread.start();
     }
 
+
     //Fonction pour créer la boucle de jeu :
     @Override
     public void run() {
         while (gameThread != null) {
+            this.cellSize = Math.min(getWidth() / carte.getLongueur() , getHeight() / carte.getLargeur() ); 
             //mis à jour des infos
             update();
             //Dessiner l'écran avec les infos mis à jour

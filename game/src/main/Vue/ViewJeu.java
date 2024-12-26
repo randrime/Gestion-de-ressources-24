@@ -14,7 +14,7 @@ public class ViewJeu{
 
     public ViewJeu() {
         this.jeuPanel = new ViewJeuPanel(carte); // Affichage de l'écran de Jeu
-        this.vmp = new MenuPrincipal(this); 
+        vmp = new MenuPrincipal(this); 
     }
 
     // --------------------------- MÉTHODE POUR AFFICHER LE JEU ----------------------------
