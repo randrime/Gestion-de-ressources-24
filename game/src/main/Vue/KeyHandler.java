@@ -13,16 +13,16 @@ public class KeyHandler implements KeyListener{
     @Override
     public void keyPressed(KeyEvent e){ // Lorsque la touche est pressée
         int code = e.getKeyCode(); 
-        if (code == KeyEvent.VK_W){ //Touche W du clavier
+        if (code == KeyEvent.VK_UP){ //Touche UP du clavier
             this.upPressed = true ; 
         }
-        if (code == KeyEvent.VK_S){ //Touche S du clavier
+        if (code == KeyEvent.VK_DOWN){ //Touche DOWN du clavier
             this.downPressed = true ; 
         }
-        if (code == KeyEvent.VK_A){ //Touche A du clavier
+        if (code == KeyEvent.VK_LEFT){ //Touche LEFT du clavier
             this.leftPressed = true ; 
         }
-        if (code == KeyEvent.VK_D){ //Touche D du clavier
+        if (code == KeyEvent.VK_RIGHT){ //Touche RIGHT du clavier
             this.rightPressed = true ; 
         }
     }
@@ -30,16 +30,16 @@ public class KeyHandler implements KeyListener{
     @Override
     public void keyReleased(KeyEvent e){ // Lorsque la touche est "lachée"
         int code = e.getKeyCode(); 
-        if (code == KeyEvent.VK_W){ //Touche W du clavier
+        if (code == KeyEvent.VK_UP){ //Touche UP du clavier
             this.upPressed = false ; 
         }
-        if (code == KeyEvent.VK_S){ //Touche S du clavier
+        if (code == KeyEvent.VK_RIGHT){ //Touche DOWN du clavier
             this.downPressed = false ; 
         }
-        if (code == KeyEvent.VK_A){ //Touche A du clavier
+        if (code == KeyEvent.VK_LEFT){ //Touche LEFT du clavier
             this.leftPressed = false ; 
         }
-        if (code == KeyEvent.VK_D){ //Touche D du clavier
+        if (code == KeyEvent.VK_RIGHT){ //Touche RIGHT du clavier
             this.rightPressed = false ; 
     }
 }

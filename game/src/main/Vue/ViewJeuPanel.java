@@ -10,13 +10,15 @@ public class ViewJeuPanel extends JPanel implements Runnable {
     private Thread gameThread; // gère la boucle de jeu principale
     private KeyHandler clavier; //Utilisation du clavier pour déplacement
     //position du joueur par défaut : au centre de la carte
-    private int joueurX = 14; 
-    private int joueurY = 8; 
+    private int joueurX ; 
+    private int joueurY ; 
     private int cellSize;
     private int joueurSpeed = 1; // Vitesse du joueur : déplacement case par case
 
     public ViewJeuPanel(Carte carte) {
         this.carte = carte;
+        this.joueurX = carte.getLongueur()/2; 
+        this.joueurY = carte.getLargeur()/2; 
         this.clavier = new KeyHandler(); 
         this.addKeyListener(clavier);
         this.setFocusable(true);
@@ -81,8 +83,23 @@ public class ViewJeuPanel extends JPanel implements Runnable {
     //DESSINER LE JOUEUR :
 
     private void drawPlayer(Graphics g) {
+        //taille du gameFrame
+        int width = getWidth();
+        int height = getHeight();
+        
+        // taille du tableau 2D Carte
+        int rows = carte.getLargeur();
+        int cols = carte.getLongueur();
+
+        //taille de la cellule en fonction de la taille de l'écran (le ratio)
+        cellSize = Math.min(width / cols, height / rows); 
+
+        //pour démarrer l'affichage en haut à gauche et pas au milieu de l'écran
+        int startX = (width - (cellSize * cols)) / 2;
+        int startY = (height - (cellSize * rows)) / 2;
+
         g.setColor(Color.BLACK);
-        g.fillRect(joueurX * cellSize,joueurY * cellSize, cellSize, cellSize);
+        g.fillRect(startX + joueurX * cellSize, startY + joueurY * cellSize, cellSize, cellSize);
     }
 
     // ------------------------------ RUN GAME (implémentation des fonctions de l'interface Runnable) -----------------------------------------------
@@ -110,16 +127,16 @@ public class ViewJeuPanel extends JPanel implements Runnable {
 
     //Déplacement du joueur sur la carte selon la touche de clavier pressée 
     private void update() {
-        if (clavier.upPressed && joueurY > 1) { //deuxième condition pour ne pas sortir au delà des limites de la carte 
+        if (clavier.upPressed && joueurY > 0) { //deuxième condition pour ne pas sortir au delà des limites de la carte 
             joueurY -= joueurSpeed;
             clavier.upPressed = false ; 
 
         }
-        if (clavier.downPressed && joueurY < carte.getLargeur()) {
+        if (clavier.downPressed && joueurY < carte.getLargeur()-1) {
             joueurY += joueurSpeed;
             clavier.downPressed = false ; 
         }
-        if (clavier.leftPressed && joueurX >= 1) {
+        if (clavier.leftPressed && joueurX > 0) {
             joueurX -= joueurSpeed;
             clavier.leftPressed = false ; 
         }
