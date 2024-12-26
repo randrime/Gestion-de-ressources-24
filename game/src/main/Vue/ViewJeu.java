@@ -7,7 +7,7 @@ import main.Modele.*;
 public class ViewJeu{
     protected static JFrame gameFrame = new JFrame("Titre du jeu");
     private static Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize() ;
-    private static Carte carte = new Carte(15,28) ; //J'ai mis en fonction de la taille de mon écran, mais modif a venir pour s'adapter à tous les écrans si j'y arrive
+    private static Carte carte = new Carte(15,29) ; //J'ai mis en fonction de la taille de mon écran, mais modif a venir pour s'adapter à tous les écrans si j'y arrive
     private ViewJeuPanel jeuPanel;
     private static MenuPrincipal vmp ; 
 
@@ -67,7 +67,7 @@ public class ViewJeu{
         jeuPanel.requestFocusInWindow();
          // appel de la fonction dans ViewJeuPanel pour démarrer la logique du jeu 
         jeuPanel.startGameThread();
-        System.out.println("Jeu démarré"); // pour vérifier si le jeu est démarrer
+        // System.out.println("Jeu démarré"); // pour vérifier si le jeu est démarrer
     }
     
 }
