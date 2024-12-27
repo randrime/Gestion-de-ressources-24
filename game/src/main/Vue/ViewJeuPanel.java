@@ -20,6 +20,9 @@ public class ViewJeuPanel extends JPanel implements Runnable {
     // (par défaut -1 = en dehors de la carte)
     private static int xCurrentCell = -1 ;
     private static int yCurrentCell = -1 ;
+    //Affichage ressource : 
+    private ViewRessource viewRessource;
+
 
     public ViewJeuPanel(Carte carte) {
         this.carte = carte;
@@ -37,6 +40,7 @@ public class ViewJeuPanel extends JPanel implements Runnable {
                 yCurrentCell = e.getY();
             }
         });
+        this.viewRessource = new ViewRessource(cellSize);
     }
 
     public void setPlayerPosition(int x, int y) {
@@ -52,8 +56,14 @@ public class ViewJeuPanel extends JPanel implements Runnable {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        drawCarte(g); //dessiner la carte 
-        drawPlayer(g); //dessiner le joueur
+        //dessiner la carte 
+        drawCarte(g); 
+        int startX = (getWidth() - (cellSize * carte.getLongueur())) / 2;
+        int startY = (getHeight() - (cellSize * carte.getLargeur())) / 2;
+        //dessiner les ressources
+        viewRessource.drawRessources(g, carte, startX, startY);
+        //dessiner le joueur
+        drawPlayer(g); 
     }
     
     //------------------------------------------------ LES FONCTIONS AUXILIAIRES -------------------------------------------------------------

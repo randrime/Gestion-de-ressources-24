@@ -1,4 +1,6 @@
 package main.Modele ;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class Carte {
@@ -7,12 +9,26 @@ public class Carte {
     private Case[][] cases ; 
     private Point positionDepart ; 
     private Point positionMarche ; 
+    private List<Ressource> ressourcesDeBase;
 
     public Carte(int largeur, int longueur){
         this.largeur = largeur ; 
         this.longueur = longueur ; 
         this.cases = new Case[largeur][longueur]; 
+        this.ressourcesDeBase = new ArrayList<>();
+        //Initialiser les ressources de Base
+        initialiserRessources(); 
+        //Dessiner la carte 
         creerCarte(); 
+    }
+     
+    // Méthode d'initialisation
+    private void initialiserRessources() {
+        ressourcesDeBase.add(new Fraise("fraise", 5));
+        ressourcesDeBase.add(new Pomme("pomme", 3));
+        ressourcesDeBase.add(new Ananas("ananas", 7));
+        ressourcesDeBase.add(new Banane("banane", 4));
+        ressourcesDeBase.add(new Pasteque("pasteque", 6));
     }
 
     //Créer une carte avec toutes ses initialisations
@@ -30,7 +46,6 @@ public class Carte {
         this.cases[positionDepart.getX()][positionDepart.getY()] = new Case(2) ; 
 
         //placer la case de marché
-        Random rand = new Random(); 
         this.positionMarche = placerCaseMarche(); 
 
         //placer les cases de ressources
@@ -47,8 +62,30 @@ public class Carte {
 
     // ----------- METHODES AUXILIAIRES -----------
     public Point placerCaseMarche(){
+        Random rand = new Random(); 
         return new Point(0,0); 
     }
 
-    public void placerCasesRessources(){}
+    public void placerCasesRessources(){
+        Random rand = new Random();
+        int x ; 
+        int y ; 
+
+        for (Ressource ressource : ressourcesDeBase){
+            for (int i=0 ; i<2 ; i++){ // 2 exemplaires de chaque ressource de base 
+                boolean placee = false ; 
+                while(!placee){
+                    // placer de manière aléatoire 
+                    x = rand.nextInt(largeur); 
+                    y = rand.nextInt(longueur); 
+
+                    //vérifier si la case est vide
+                    if(cases[x][y].getType() == 1){
+                        cases[x][y] = new CaseRessource(ressource); 
+                        placee = true ; 
+                    }
+                }
+            }
+        }
+    }
 }
