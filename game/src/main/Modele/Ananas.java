@@ -7,6 +7,6 @@ public class Ananas extends Ressource {
     }
     
     @Override
-    public void recolter(){}
+    public void recolter(){} ;
     
 }
