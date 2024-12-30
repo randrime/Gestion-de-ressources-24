@@ -1,6 +1,8 @@
 package main.Vue;
 
 import main.Modele.Carte;
+import main.Modele.CaseMarche;
+import main.Modele.CaseRessource;
 
 import javax.swing.*;
 import java.awt.*;
@@ -20,6 +22,9 @@ public class ViewJeuPanel extends JPanel implements Runnable {
     // (par défaut -1 = en dehors de la carte)
     private static int xCurrentCell = -1 ;
     private static int yCurrentCell = -1 ;
+    //Affichage ressource : 
+    private ViewRessource viewRessource;
+
 
     public ViewJeuPanel(Carte carte) {
         this.carte = carte;
@@ -37,6 +42,8 @@ public class ViewJeuPanel extends JPanel implements Runnable {
                 yCurrentCell = e.getY();
             }
         });
+        this.cellSize = Math.min(getWidth() / carte.getLongueur(), getHeight() / carte.getLargeur()); 
+        this.viewRessource = new ViewRessource(cellSize);
     }
 
     public void setPlayerPosition(int x, int y) {
@@ -52,8 +59,14 @@ public class ViewJeuPanel extends JPanel implements Runnable {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        drawCarte(g); //dessiner la carte 
-        drawPlayer(g); //dessiner le joueur
+        //dessiner la carte 
+        drawCarte(g); 
+        int startX = (getWidth() - (cellSize * carte.getLongueur())) / 2;
+        int startY = (getHeight() - (cellSize * carte.getLargeur())) / 2;
+        //dessiner les ressources
+        viewRessource.drawRessources(g, carte, startX, startY);
+        //dessiner le joueur
+        drawPlayer(g); 
     }
     
     //------------------------------------------------ LES FONCTIONS AUXILIAIRES -------------------------------------------------------------
@@ -70,12 +83,20 @@ public class ViewJeuPanel extends JPanel implements Runnable {
             for (int j = 0; j < carte.getLongueur() ; j++) {
                 int x = startX + j * cellSize;
                 int y = startY + i * cellSize;
-
-                if (carte.getCases()[i][j].getType() == 1) {
+                
+                //DESSINER LE MARCHÉ
+                if (carte.getCases()[i][j] instanceof CaseMarche) {
+                    g.setColor(Color.BLUE); // Couleur spécifique pour le marché
+                }else if(carte.getCases()[i][j] instanceof CaseRessource){
+                    CaseRessource caseRessource = (CaseRessource) carte.getCases()[i][j];
+                    String nomRessource = caseRessource.getRessource().getNom();
+                    g.setColor(viewRessource.getColorForResource(nomRessource)); // Colorer la case selon la ressource
+                }else if (carte.getCases()[i][j].getType() == 1) {
                     g.setColor(new Color(119, 221, 119));
                 } else {
                     g.setColor(new Color(210, 180, 140));
                 }
+
                 g.fillRect(x, y, cellSize, cellSize);
                 g.setColor(new Color(200, 238, 144));
                 g.drawRect(x, y, cellSize, cellSize);
