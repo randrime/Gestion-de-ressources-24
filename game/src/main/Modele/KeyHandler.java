@@ -1,4 +1,4 @@
-package main.Vue ; 
+package main.Modele ; 
 
 import java.awt.event.*;
 

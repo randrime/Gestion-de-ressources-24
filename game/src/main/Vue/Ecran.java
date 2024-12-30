@@ -1,10 +1,11 @@
 
-package main.Modele ;
+package main.Vue ;
 
 
 import javax.swing.JButton;
+import javax.swing.JPanel;
 
-public abstract class Ecran {
+public abstract class Ecran extends JPanel {
     protected JButton exitButton ;
 
     public Ecran(){

@@ -9,10 +9,16 @@ public class Case{
     // 2 -> Marche
     // 3 -> Ressource
     // 4 -> Machine
+    private TypeCase tcase ;
 
     public Case(int type){
         this.typeCase=type ;
     }
 
+    public Case(TypeCase tcase){
+        this.tcase = tcase ;
+    }
+
+    public TypeCase getTypeCase(){return this.tcase ;}
     public int getType(){return typeCase ;}
 }

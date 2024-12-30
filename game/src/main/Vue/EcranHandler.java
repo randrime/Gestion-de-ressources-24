@@ -1,20 +1,23 @@
 package main.Vue;
 
 import javax.swing.*;
+
+import main.GamePanel;
+
 import java.awt.*;
-import main.Modele.*;
 
-public class ViewJeu{
+public class EcranHandler{
     protected static JFrame gameFrame = new JFrame("Titre du jeu");
-    private static Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize() ;
-    private static Carte carte = new Carte(15,29) ; //J'ai mis en fonction de la taille de mon écran, mais modif a venir pour s'adapter à tous les écrans si j'y arrive
-    private ViewJeuPanel jeuPanel;
-    private static MenuPrincipal vmp ; 
+    private Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize() ;
+    private GamePanel jeuPanel;
+    private NavBar navBar ;
+    private static MenuPrincipal mp ; 
 
 
-    public ViewJeu() {
-        this.jeuPanel = new ViewJeuPanel(carte); // Affichage de l'écran de Jeu
-        vmp = new MenuPrincipal(this); 
+    public EcranHandler() {
+        mp = new MenuPrincipal(this);
+        this.jeuPanel = new GamePanel(dimension); // Affichage de l'écran de Jeu
+        this.navBar = new NavBar(mp,jeuPanel) ;
     }
 
     // --------------------------- MÉTHODE POUR AFFICHER LE JEU ----------------------------
@@ -25,9 +28,6 @@ public class ViewJeu{
         gameFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         // Pour mettre la taille de la fenêtre au dimension de l'écran de jeu mais on peut la changer si besoin
         gameFrame.setSize(dimension);
-    
-        // Initialiser le panneau de jeu (mais ne pas l'afficher encore)
-        jeuPanel = new ViewJeuPanel(carte);
         
         // Afficher le menu principal
         afficherMenuPrincipal();
@@ -39,14 +39,11 @@ public class ViewJeu{
     // ---------------------------- MÉTHODE POUR L AFFICHAGE DU MENU  -----------------------------
 
     private void afficherMenuPrincipal() {
-        // Supprimer tous les composants actuels de la fenêtre
-        gameFrame.getContentPane().removeAll();
+        // Faire apparaître le MenuPrincipal
+        mp.setVisible(true);
         // Pour centrer les éléments de MenuPrincipal verticalement
         gameFrame.setLayout(new GridBagLayout());
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gameFrame.add(vmp.showMP(), gbc);
+        gameFrame.add(mp);
         // Mettre à jour et redessiner la fenêtre
         gameFrame.revalidate();
         gameFrame.repaint();
@@ -55,11 +52,13 @@ public class ViewJeu{
     // ------------------------- MÉTHODE POUR INITIALISER LE JEU -------------------------------
 
     public void startGame() {
-        // supprimer tous les composants actuels de la fenêtre -> ici le menu principal
-        gameFrame.getContentPane().removeAll();
+        // là ça démarre la dernière partie qu'on a lancé
+        jeuPanel.setVisible(true);
+        navBar.setVisible(true);
         gameFrame.setLayout(new BorderLayout());
-         // ajouter la carte de jeu au centre de la fenêtre
+         // ajouter la carte de jeu au centre de la fenêtre + la navBar
         gameFrame.add(jeuPanel, BorderLayout.CENTER);
+        gameFrame.add(navBar, BorderLayout.WEST) ;
          // mettre à jour et redessiner la fenêtre
         gameFrame.revalidate();
         gameFrame.repaint();
