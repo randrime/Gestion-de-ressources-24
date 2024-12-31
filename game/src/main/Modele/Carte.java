@@ -1,5 +1,6 @@
 package main.Modele ;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 
@@ -49,40 +50,23 @@ public class Carte {
     
         // Placer les cases de ressources
         placerCasesRessources();
+
+        // Méthode qui assure qu'on puisse accéder à chaque case de ressources et la case du marché 
+        atteindreCase(); 
     }
 
     // ---------- GETTERS ----------
-    public Case[][] getCases(){
-        return this.cases ; 
-    }
-
+    public Case[][] getCases(){return this.cases ; }
     public int getLongueur(){ return this.longueur; }
     public int getLargeur(){ return this.largeur; } 
+    public Point getPositionDepart(){ return this.positionDepart; }
 
     // ----------- METHODES AUXILIAIRES -----------
     public Point placerCaseMarche(){
-        Random rand = new Random(); 
-        int x ; 
-        int y ; 
-        boolean placee = false ; 
-
-        while(!placee){
-            if(rand.nextBoolean()){
-                // Placer sur le bord vertical
-                x = rand.nextBoolean() ? 0 : largeur - 1;
-                y = rand.nextInt(longueur);
-            }else{
-                // Placer sur le bord horizontal
-                 x = rand.nextInt(largeur);
-                 y = rand.nextBoolean() ? 0 : longueur - 1;
-            }
-            // Vérifier si la case est vide
-            if (cases[x][y].getType() == 1) {
-            cases[x][y] = new CaseMarche();
-            positionMarche = new Point(x, y);
-            placee = true;
-            }
-        }
+        int x = 0 ; 
+        int y = positionDepart.getY(); // aligné à la case de départ 
+        cases[x][y]= new CaseMarche(); 
+        positionMarche = new Point(x, y); 
         return positionMarche ;
     }
 
@@ -108,4 +92,45 @@ public class Carte {
             }
         }
     }
+
+    public void atteindreCase() {
+        boolean[][] visitee = new boolean[largeur][longueur];
+        LinkedList<Point> liste = new LinkedList<>();
+        
+        // Commencer par la case de départ
+        liste.add(positionDepart);
+        visitee[positionDepart.getX()][positionDepart.getY()] = true;
+        
+        //les directions possibles
+        int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        
+        while (!liste.isEmpty()) {
+            Point actuel = liste.poll(); //on récupère la case actuelle
+            
+            for (int[] dir : directions) {
+                int newX = actuel.getX() + dir[0];
+                int newY = actuel.getY() + dir[1];
+                
+                if (newX >= 0 && newX < largeur && newY >= 0 && newY < longueur && !visitee[newX][newY]) { // si la case n'est pas encore visitée et dans les limites de la carte
+                    if (cases[newX][newY].getType() == 1) { //si la case est vide
+                        visitee[newX][newY] = true;
+                        liste.add(new Point(newX, newY));
+                    } else {
+                        // S'assurer qu'il y a au moins une case vide adjacente aux cases ressources et marché pour qu'elles soient toujours accessibles
+                        for (int[] adjDir : directions) {
+                            int adjX = newX + adjDir[0];
+                            int adjY = newY + adjDir[1];
+                            if (adjX >= 0 && adjX < largeur && adjY >= 0 && adjY < longueur && !visitee[adjX][adjY]) {
+                                cases[adjX][adjY] = new Case(1); // case vide
+                                visitee[adjX][adjY] = true;
+                                liste.add(new Point(adjX, adjY));
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
 }

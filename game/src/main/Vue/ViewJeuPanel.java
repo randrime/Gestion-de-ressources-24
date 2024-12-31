@@ -62,7 +62,7 @@ public class ViewJeuPanel extends JPanel implements Runnable {
         int startX = (getWidth() - (cellSize * carte.getLongueur())) / 2;
         int startY = (getHeight() - (cellSize * carte.getLargeur())) / 2;
         //dessiner les ressources
-        viewRessource.drawRessources(g, carte, startX, startY);
+        viewRessource.drawRessources(g, carte,cellSize, startX, startY);
         //dessiner le joueur
         drawPlayer(g); 
     }

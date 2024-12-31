@@ -119,23 +119,35 @@ public class GamePanel extends JPanel implements Runnable {
 
     // Déplacement du joueur sur la carte selon la touche de clavier pressée 
     private void update() {
-        if (clavier.upPressed && joueur.getJoueurY() > 0) {
-            joueur.moveUp();
-            clavier.upPressed = false;
+        int newX = joueur.getJoueurX();
+        int newY = joueur.getJoueurY();
+    
+        if (clavier.upPressed && newY > 0) {
+            newY--;
         }
-        if (clavier.downPressed && joueur.getJoueurY() < viewCarte.getCarte().getLargeur() - 1) {
-            joueur.moveDown();
-            clavier.downPressed = false;
+        if (clavier.downPressed && newY < viewCarte.getCarte().getLargeur() - 1) {
+            newY++;
         }
-        if (clavier.leftPressed && joueur.getJoueurX() > 0) {
-            joueur.moveLeft();
-            clavier.leftPressed = false;
+        if (clavier.leftPressed && newX > 0) {
+            newX--;
         }
-        if (clavier.rightPressed && joueur.getJoueurX() < viewCarte.getCarte().getLongueur() - 1) {
-            joueur.moveRight();
-            clavier.rightPressed = false;
+        if (clavier.rightPressed && newX < viewCarte.getCarte().getLongueur() - 1) {
+            newX++;
         }
+    
+        // Vérifier si la nouvelle position est une case vide
+        if (carte.getCases()[newY][newX].getType() == 1 || (newX == carte.getLongueur() / 2 && newY == carte.getLargeur() / 2)){
+            joueur.setJoueurX(newX);
+            joueur.setJoueurY(newY);
+        }
+    
+        // Réinitialiser les états des touches
+        clavier.upPressed = false;
+        clavier.downPressed = false;
+        clavier.leftPressed = false;
+        clavier.rightPressed = false;
     }
+    
 
     
     public void setIsCliked(boolean b) {
