@@ -1,7 +1,8 @@
 package main.Vue;
 
 import javax.swing.*;
-import main.GamePanel; 
+
+import main.GamePanel;
 
 import java.awt.*;
 
@@ -15,7 +16,7 @@ public class EcranHandler{
 
     public EcranHandler() {
         mp = new MenuPrincipal(this);
-        this.jeuPanel = new GamePanel(dimension); // Affichage de l'écran de Jeu
+        this.jeuPanel = new GamePanel(); // Affichage de l'écran de Jeu
         this.navBar = new NavBar(mp,jeuPanel) ;
     }
 
