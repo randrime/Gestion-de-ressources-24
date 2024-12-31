@@ -1,8 +1,6 @@
 package main.Vue;
 
-import main.Modele.Carte;
-import main.Modele.CaseMarche;
-import main.Modele.CaseRessource;
+import main.Modele.*; 
 
 import javax.swing.*;
 import java.awt.*;
@@ -43,7 +41,7 @@ public class ViewJeuPanel extends JPanel implements Runnable {
             }
         });
         this.cellSize = Math.min(getWidth() / carte.getLongueur(), getHeight() / carte.getLargeur()); 
-        this.viewRessource = new ViewRessource(cellSize);
+        this.viewRessource = new ViewRessource();
     }
 
     public void setPlayerPosition(int x, int y) {

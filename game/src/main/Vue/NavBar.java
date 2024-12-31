@@ -77,14 +77,7 @@ public class NavBar extends Ecran {
 
         // Redonner le focus à GamePanel quand on clique sur un bouton
         button.setFocusable(false);
-        button.addActionListener(e -> {
-            if (SwingUtilities.getRoot(this) instanceof JFrame frame) {
-                Component centerPanel = frame.getContentPane().getComponent(0);
-                if (centerPanel instanceof GamePanel gamePanel) {
-                    gamePanel.requestFocusInWindow();
-                }
-            }
-        });
+        button.addActionListener(e -> {});
     }
 
     @Override

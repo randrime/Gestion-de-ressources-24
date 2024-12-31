@@ -1,8 +1,7 @@
 package main.Vue;
 
 import javax.swing.*;
-
-import main.GamePanel;
+import main.GamePanel; 
 
 import java.awt.*;
 
