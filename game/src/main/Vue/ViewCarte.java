@@ -111,4 +111,7 @@ public class ViewCarte {
         // TODO : vérifier si on peut ajouter la machine
         // System.out.println(this.carte.getCases()[iCase][jCase].getTypeCase());
     }
+
+    public int getICase(){return iCase;}
+    public int getJCase(){return jCase;}
 }
