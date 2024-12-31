@@ -5,7 +5,7 @@ public class Joueur {
     private int joueurX;
     private int joueurY;
     private Ressource[][] inventaire ; 
-    private Machine[][] machines ;
+    private Machine[] machines ;
     private int argent ; 
 
     public Joueur (String pseudo, int x, int y, int speed, int argent){
@@ -14,17 +14,15 @@ public class Joueur {
         this.joueurY = y;
         this.argent = argent ; 
         this.inventaire = new Ressource[50][50];
-        this.machines = new Machine[2][5] ;
+        this.machines = new Machine[15] ;
         
     }
 
     public <T extends Machine> void addInventaire(T machine){
         for (int i = 0; i < machines.length; i++) {
-            for (int j = 0; j < machines[i].length; j++) {
-                if (machines[i][j]==null) {
-                    machines[i][j] = machine;
-                    return ;
-                }
+            if (machines[i]==null) {
+                machines[i] = machine;
+                return ;
             }
         }
     }
@@ -46,9 +44,18 @@ public class Joueur {
     public int getJoueurY() {return this.joueurY ;}
     public int getArgent(){return this.argent; }
     public Ressource[][] getInvRessources() {return this.inventaire ;}
-    public Machine[][] getInvMachines(){ return this.machines ; }
+    public Machine[] getInvMachines(){ return this.machines ; }
 
     public void setJoueurX(int x) {this.joueurX=x;}
     public void setJoueurY(int y) {this.joueurY=y;}
+
+    public void rmMachine(Machine temp) {
+        for (int i = 0; i < machines.length; i++) {
+            if (machines[i]==temp) {
+                machines[i]=null ;
+                return ;
+            }
+        }
+    }
 
 }

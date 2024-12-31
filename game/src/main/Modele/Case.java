@@ -21,4 +21,7 @@ public class Case{
 
     public TypeCase getTypeCase(){return this.tcase ;}
     public int getType(){return typeCase ;}
+    public void setTypeCase(TypeCase typeCase) {
+        this.tcase = typeCase ;
+    }
 }

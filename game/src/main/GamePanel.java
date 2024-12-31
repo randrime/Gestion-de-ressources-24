@@ -6,7 +6,6 @@ import main.Modele.KeyHandler;
 import main.Vue.MenuAction;
 import main.Vue.ViewCarte;
 import main.Vue.ViewJoueur;
-import main.Vue.ViewInventaire.InvMachine;
 
 import javax.swing.*;
 import java.awt.*;
@@ -22,7 +21,6 @@ public class GamePanel extends JPanel implements Runnable {
 
     private Joueur joueur ;
     private ViewJoueur viewJoueur;
-    private InvMachine invMachine ;
 
     private MenuAction menuAction ;
     private boolean isClicked ;
@@ -36,7 +34,7 @@ public class GamePanel extends JPanel implements Runnable {
     private Thread gameThread;  // gère la boucle de jeu principale
     private KeyHandler clavier; //Utilisation du clavier pour déplacement
 
-    public GamePanel(Dimension dimension) {
+    public GamePanel() {
         // Pour le colorier le gamePanel
         setBackground(new Color(137, 200, 250));
         this.setLayout(null);
@@ -54,7 +52,7 @@ public class GamePanel extends JPanel implements Runnable {
         this.requestFocusInWindow();
 
         //pour afficher le menuAction 
-        this.menuAction = new MenuAction(this,dimension) ;
+        this.menuAction = new MenuAction(this) ;
         add(menuAction) ;
         this.isClicked = false ;
 
@@ -62,14 +60,18 @@ public class GamePanel extends JPanel implements Runnable {
         // this.invMachine = new InvMachine(joueur,this) ;
         // add(invMachine);
         
+        // Pour séléctionner une case
         this.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                // pour avoir les valeurs de là où on a cliqué
-                xCurrentCell = e.getX();
-                yCurrentCell = e.getY();
+                // seulement si une case n'a pas déjà été sélectionné
+                if (!isClicked) {
+                    // pour avoir les valeurs de là où on a cliqué
+                    xCurrentCell = e.getX();
+                    yCurrentCell = e.getY();
 
-                isClicked = true ;
+                    isClicked = true ;
+                }
             }
         });
 
@@ -156,6 +158,14 @@ public class GamePanel extends JPanel implements Runnable {
 
     public boolean getIsClicked() {
         return this.isClicked ;
+    }
+
+    public Joueur getJoueur() {
+       return this.joueur ;
+    }
+
+    public ViewCarte getViewCarte(){
+        return this.viewCarte ;
     }
 
 }

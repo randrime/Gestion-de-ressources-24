@@ -4,6 +4,7 @@ import main.GamePanel;
 import main.Modele.Carte;
 import main.Modele.CaseMarche;
 import main.Modele.CaseRessource;
+import main.Modele.Machine;
 
 import java.awt.*;
 
@@ -13,6 +14,8 @@ public class ViewCarte {
     private Carte carte;
     // Pour voir les ressources de la carte
     private ViewRessource viewRessource ;
+    // Pour afficher les machines sur la carte
+    private ViewMachine viewMachine ;
 
     // Pour avoir la case qu'on a sélectionné (en cours)
     private int iCase ;
@@ -21,6 +24,7 @@ public class ViewCarte {
     public ViewCarte(Carte carte) {
         this.carte = carte;
         this.viewRessource = new ViewRessource();
+        this.viewMachine = new ViewMachine() ;
     }
 
     //DESSINER LA CARTE : 
@@ -53,6 +57,8 @@ public class ViewCarte {
         }
         //dessiner les ressources
         viewRessource.drawRessources(g, carte, cellSize, startX, startY);
+        //dessiner les machines
+        viewMachine.drawMachine(g,carte,cellSize,startX,startY);
     }
 
     //DESSINER LA CASE SELECTIONNEE :
@@ -67,8 +73,9 @@ public class ViewCarte {
         // si on est dans la cellule qu'on a select
         if (xCurrentCell > x && xCurrentCell < x + cellSize && yCurrentCell > y && yCurrentCell < y + cellSize) {
             //pour avoir les coordonnées de la carte qu'on a séléctionné (pour ajouter une machine)
-            this.iCase = x/cellSize ;
-            this.jCase = y/cellSize ;
+            this.iCase = y/cellSize ;
+            this.jCase = x/cellSize ;
+            //System.out.println(iCase);System.out.println(jCase);
             //pour afficher l'inventaire de la machine dans la navBar
             g.setColor(Color.RED);
             g.drawRect(x, y, cellSize, cellSize);
@@ -97,5 +104,11 @@ public class ViewCarte {
 
     public Carte getCarte() {
         return this.carte ;
+    }
+
+    public void addMachine(Machine m){
+        this.carte.getCases()[iCase][jCase].setTypeCase(m) ;
+        // TODO : vérifier si on peut ajouter la machine
+        // System.out.println(this.carte.getCases()[iCase][jCase].getTypeCase());
     }
 }

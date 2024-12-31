@@ -1,54 +1,80 @@
 package main.Vue;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
-import java.awt.Graphics2D;
-
 import javax.swing.JButton;
 
 import main.GamePanel;
-import main.Modele.JamFactory;
-import main.Modele.Joueur;
-import main.Modele.Machine;
-import main.Modele.Ressource;
-import main.Modele.TypeCase;
+import main.Modele.*;
 
-public interface ViewInventaire{
+public interface ViewInventaire {
 
-    public <T extends TypeCase> void draw(Graphics g, T objet , int cellSize, int startX, int startY) ;
-
-    public static class InvMachine implements ViewInventaire {
-        private Machine[][] machines ;
+    public static class InvMachine implements ViewInventaire{
+        private Machine[] machines ;
         private ViewMachine viewMachine ;
+        private Joueur j ;
+        private ViewCarte viewCarte ;
 
-        public InvMachine(Joueur j, GamePanel gamePanel){
-            // Dimension d = java.awt.Toolkit.getDefaultToolkit().getScreenSize() ;
-            // setSize(d);
+        public InvMachine(GamePanel gamePanel){
+            this.j = gamePanel.getJoueur() ;
             j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            j.addInventaire(new JamFactory());
+            
+            this.viewCarte = gamePanel.getViewCarte() ;
+
             this.machines = j.getInvMachines() ;
+            this.viewMachine = new ViewMachine() ;
         }
 
-        @Override
-        public<T extends TypeCase> void draw(Graphics g, T machine, int cellSize, int startX, int startY) {
-            return ;
-        }
+        public void draw(MenuAction menuAction) {
+            for (int i = 0; i < machines.length; i++) {
+                if (machines[i]!=null) {
+                    Machine temp = machines[i] ;
+                    JButton image = new JButton(){
+                        @Override
+                        protected void paintComponent(Graphics g){
+                            super.paintComponent(g);
+                            viewMachine.draw(g, temp, this);
+                        }
+                    } ;
+                    // TODO : TOOLTIP SWING
+                    image.setToolTipText("les infos de la machine");
+                    image.addActionListener(e->{
+                        j.rmMachine(temp) ;
+                        menuAction.exitAction();
+                        viewCarte.addMachine(temp);
+                    });
+                    image.setPreferredSize(new Dimension(150, 150));
+                    image.setOpaque(false);            
+                    image.setContentAreaFilled(false);      
 
+                    menuAction.add(image);
+                }
+            }
+        }
 
     }
 
     public static class InvRessource implements ViewInventaire{
 
-        private Ressource[][] ressources ;
+        // private Ressource[][] ressources ;
         
         public InvRessource(Joueur j){
-            this.ressources = j.getInvRessources() ;
-        }
-
-        @Override
-        public <T extends TypeCase> void draw(Graphics g, T objet, int cellSize, int startX, int startY) {
-            // TODO Auto-generated method stub
-            throw new UnsupportedOperationException("Unimplemented method 'draw'");
+            // this.ressources = j.getInvRessources() ;
         }
 
 

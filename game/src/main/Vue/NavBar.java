@@ -77,7 +77,6 @@ public class NavBar extends Ecran {
 
         // Redonner le focus à GamePanel quand on clique sur un bouton
         button.setFocusable(false);
-        button.addActionListener(e -> {});
     }
 
     @Override
