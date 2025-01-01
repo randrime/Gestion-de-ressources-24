@@ -75,14 +75,12 @@ public class GamePanel extends JPanel implements Runnable {
         this.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                // seulement si une case n'a pas déjà été sélectionné
-                if (!isClicked) {
                     // pour avoir les valeurs de là où on a cliqué
                     xCurrentCell = e.getX();
                     yCurrentCell = e.getY();
 
                     isClicked = true ;
-                }
+                
             }
         });
 
@@ -114,12 +112,15 @@ public class GamePanel extends JPanel implements Runnable {
             if (isClicked) {
                 int i = viewCarte.getICase() ;
                 int j = viewCarte.getJCase() ;
-                if (i!=-1&&j!=-1&&carte.getCases()[i][j].getTypeCase()==null) {
-                    menuAction.setVisible(true);
-                    this.setFocusable(false);
-                    revalidate();
-                    repaint();
-                }
+                // Vérifiez si la case cliquée est celle du marché
+                if (carte.getCases()[i][j] instanceof CaseMarche) { 
+                ouvrirEcranMarche(); // Ouvrir l'écran du marché
+                }else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null) {
+                menuAction.setVisible(true);
+                this.setFocusable(false);
+                revalidate();
+                repaint();
+            }
                 isClicked = false ;
             }
             this.setFocusable(true);
@@ -158,37 +159,36 @@ public class GamePanel extends JPanel implements Runnable {
             joueur.setJoueurX(newX);
             joueur.setJoueurY(newY);
         }
-    
-        // Vérifier si le joueur est adjacent au marché et appuie sur 'E'
-        if (estAdjacentAuMarche(joueur.getJoueurX(), joueur.getJoueurY()) && clavier.ePressed) {
-            ouvrirEcranMarche();
-        }
-    
+
         // Réinitialiser les états des touches
         clavier.upPressed = false;
         clavier.downPressed = false;
         clavier.leftPressed = false;
         clavier.rightPressed = false;
-        clavier.ePressed = false;
     }
     
     // ----------------------------------------- Méthode pour l'écran marché ----------------------
     
-    private boolean estAdjacentAuMarche(int x, int y) {
+    /*private boolean estAdjacentAuMarche(int x, int y) {
         Point positionMarche = carte.getPositionMarche();
-        return Math.abs(x - positionMarche.getX()) <= 1 && 
-               Math.abs(y - positionMarche.getY()) <= 1;
-    }
+        int dx = Math.abs(x - positionMarche.getX());
+        int dy = Math.abs(y - positionMarche.getY());
+        return (dx <= 1 && dy <= 1) && !(dx == 0 && dy == 0);
+    }*/
+    
     
     private void ouvrirEcranMarche() {
         if (!marcheOuvert) {
             marcheOuvert = true;
             ecranMarche.setVisible(true);
-            ecranMarche.setBounds(100, 100, 400, 300); // Ajustez selon vos besoins
+            ecranMarche.setBounds(100, 100, 400, 300);
             this.add(ecranMarche);
             this.revalidate();
             this.repaint();
             ecranMarche.requestFocus();
+            
+            // Désactiver les contrôles clavier
+            this.setFocusable(false);
         }
     }
     
@@ -198,6 +198,7 @@ public class GamePanel extends JPanel implements Runnable {
         this.setFocusable(true);
         this.requestFocus();
     }
+    
     
 
     // SETTERS ET GETTERS 
