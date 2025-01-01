@@ -89,9 +89,6 @@ public class GamePanel extends JPanel implements Runnable {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        //pour démarrer l'affichage en haut à gauche et pas au milieu de l'écran
-        //int startX = (getWidth() - (cellSize * viewCarte.getCarte().getLongueur())) / 2;
-        //int startY = (getHeight() - (cellSize * viewCarte.getCarte().getLargeur())) / 2;
         viewCarte.draw(g, cellSize, xCurrentCell, yCurrentCell, 0, 0, this);
         viewJoueur.draw(g, cellSize, 0, 0);
     }
