@@ -6,6 +6,7 @@ import java.awt.event.*;
 
 public class KeyHandler implements KeyListener{
     public boolean upPressed, downPressed, leftPressed, rightPressed ; 
+    public boolean ePressed;
 
     @Override
     public void keyTyped(KeyEvent e){}
@@ -25,6 +26,10 @@ public class KeyHandler implements KeyListener{
         if (code == KeyEvent.VK_RIGHT){ //Touche RIGHT du clavier
             this.rightPressed = true ; 
         }
+        if (code == KeyEvent.VK_E) {
+            this.ePressed = true;
+        }
+        
     }
 
     @Override
@@ -41,6 +46,9 @@ public class KeyHandler implements KeyListener{
         }
         if (code == KeyEvent.VK_RIGHT){ //Touche RIGHT du clavier
             this.rightPressed = false ; 
+        }
+        if (code == KeyEvent.VK_E) {
+            this.ePressed = false;
         }
     }
 

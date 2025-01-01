@@ -7,7 +7,7 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-public class ViewJeuPanel extends JPanel implements Runnable {
+public class ViewJeuPanel extends JPanel {
     private Carte carte;
     private Thread gameThread; // gère la boucle de jeu principale
     private KeyHandler clavier; //Utilisation du clavier pour déplacement
@@ -22,6 +22,8 @@ public class ViewJeuPanel extends JPanel implements Runnable {
     private static int yCurrentCell = -1 ;
     //Affichage ressource : 
     private ViewRessource viewRessource;
+    //Affichage du marché
+    private ViewMarche viewMarche ; 
 
 
     public ViewJeuPanel(Carte carte) {
@@ -84,7 +86,7 @@ public class ViewJeuPanel extends JPanel implements Runnable {
                 
                 //DESSINER LE MARCHÉ
                 if (carte.getCases()[i][j] instanceof CaseMarche) {
-                    g.setColor(Color.BLUE); // Couleur spécifique pour le marché
+                    viewMarche.drawMarche(g, cellSize, x, y);
                 }else if(carte.getCases()[i][j] instanceof CaseRessource){
                     CaseRessource caseRessource = (CaseRessource) carte.getCases()[i][j];
                     String nomRessource = caseRessource.getRessource().getNom();
@@ -151,52 +153,6 @@ public class ViewJeuPanel extends JPanel implements Runnable {
             g.drawLine(x, y, x+cellSize , y);
         }
         g2d.setStroke(new BasicStroke(1)) ;
-    }
-
-    // ------------------------------ RUN GAME (implémentation des fonctions de l'interface Runnable) -----------------------------------------------
-
-    public void startGameThread() { //mis à jour continue du jeu 
-        gameThread = new Thread(this);
-        gameThread.start();
-    }
-
-
-    //Fonction pour créer la boucle de jeu :
-    @Override
-    public void run() {
-        while (gameThread != null) {
-            this.cellSize = Math.min(getWidth() / carte.getLongueur() , getHeight() / carte.getLargeur() ); 
-            //mis à jour des infos
-            update();
-            //Dessiner l'écran avec les infos mis à jour
-            repaint(); //appel de la fonction "paintComponent()"
-            try {
-                Thread.sleep(1000 / 60); // 60 FPS : 60 images par seconde 
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
-    //Déplacement du joueur sur la carte selon la touche de clavier pressée 
-    private void update() {
-        if (clavier.upPressed && joueurY > 0) { //deuxième condition pour ne pas sortir au delà des limites de la carte 
-            joueurY -= joueurSpeed;
-            clavier.upPressed = false ; 
-
-        }
-        if (clavier.downPressed && joueurY < carte.getLargeur()-1) {
-            joueurY += joueurSpeed;
-            clavier.downPressed = false ; 
-        }
-        if (clavier.leftPressed && joueurX > 0) {
-            joueurX -= joueurSpeed;
-            clavier.leftPressed = false ; 
-        }
-        if (clavier.rightPressed && joueurX < carte.getLongueur()-1) {
-            joueurX += joueurSpeed;
-            clavier.rightPressed = false ; 
-        }
     }
 
     // ----- GETTERS ------

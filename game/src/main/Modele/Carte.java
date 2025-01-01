@@ -60,6 +60,7 @@ public class Carte {
     public int getLongueur(){ return this.longueur; }
     public int getLargeur(){ return this.largeur; } 
     public Point getPositionDepart(){ return this.positionDepart; }
+    public Point getPositionMarche() { return this.positionMarche; }
 
     // ----------- METHODES AUXILIAIRES -----------
     public Point placerCaseMarche(){

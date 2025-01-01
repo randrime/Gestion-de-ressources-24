@@ -1,11 +1,11 @@
 package main;
 
-import main.Modele.Carte;
-import main.Modele.Joueur;
-import main.Modele.KeyHandler;
 import main.Vue.MenuAction;
 import main.Vue.ViewCarte;
 import main.Vue.ViewJoueur;
+import main.Vue.EcranMarche ; 
+import main.Modele.*;
+import main.Modele.Point;
 
 import javax.swing.*;
 import java.awt.*;
@@ -34,6 +34,10 @@ public class GamePanel extends JPanel implements Runnable {
     private Thread gameThread;  // gère la boucle de jeu principale
     private KeyHandler clavier; //Utilisation du clavier pour déplacement
 
+    //Pour la logique de l'écran marché
+    private EcranMarche ecranMarche ; 
+    private boolean marcheOuvert ; 
+
     public GamePanel() {
         // Pour le colorier le gamePanel
         setBackground(new Color(137, 200, 250));
@@ -55,6 +59,13 @@ public class GamePanel extends JPanel implements Runnable {
         this.menuAction = new MenuAction(this) ;
         add(menuAction) ;
         this.isClicked = false ;
+
+        // Initialiser l'écran du marché
+        this.ecranMarche = new EcranMarche(this);
+        this.marcheOuvert = false;
+        this.add(ecranMarche);
+        ecranMarche.setVisible(false);
+
 
         //pour afficher l'inventaire du joueur (en cours : quand on clique sur une case libre)
         // this.invMachine = new InvMachine(joueur,this) ;
@@ -148,15 +159,49 @@ public class GamePanel extends JPanel implements Runnable {
             joueur.setJoueurY(newY);
         }
     
+        // Vérifier si le joueur est adjacent au marché et appuie sur 'E'
+        if (estAdjacentAuMarche(joueur.getJoueurX(), joueur.getJoueurY()) && clavier.ePressed) {
+            ouvrirEcranMarche();
+        }
+    
         // Réinitialiser les états des touches
         clavier.upPressed = false;
         clavier.downPressed = false;
         clavier.leftPressed = false;
         clavier.rightPressed = false;
+        clavier.ePressed = false;
+    }
+    
+    // ----------------------------------------- Méthode pour l'écran marché ----------------------
+    
+    private boolean estAdjacentAuMarche(int x, int y) {
+        Point positionMarche = carte.getPositionMarche();
+        return Math.abs(x - positionMarche.getX()) <= 1 && 
+               Math.abs(y - positionMarche.getY()) <= 1;
+    }
+    
+    private void ouvrirEcranMarche() {
+        if (!marcheOuvert) {
+            marcheOuvert = true;
+            ecranMarche.setVisible(true);
+            ecranMarche.setBounds(100, 100, 400, 300); // Ajustez selon vos besoins
+            this.add(ecranMarche);
+            this.revalidate();
+            this.repaint();
+            ecranMarche.requestFocus();
+        }
+    }
+    
+    public void fermerEcranMarche() {
+        marcheOuvert = false;
+        ecranMarche.setVisible(false);
+        this.setFocusable(true);
+        this.requestFocus();
     }
     
 
-    
+    // SETTERS ET GETTERS 
+
     public void setIsCliked(boolean b) {
         this.isClicked = b ;
     }

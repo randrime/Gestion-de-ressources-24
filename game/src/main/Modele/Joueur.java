@@ -18,6 +18,7 @@ public class Joueur {
         
     }
 
+    // Ajout d'une machine à l'inventaire
     public <T extends Machine> void addInventaire(T machine){
         for (int i = 0; i < machines.length; i++) {
             if (machines[i]==null) {
@@ -27,6 +28,7 @@ public class Joueur {
         }
     }
 
+    // Ajout d'une ressource à l'inventaire
     public <T extends Ressource> void addInventaire(T ressource){
         for (int i = 0; i < inventaire.length; i++) {
             for (int j = 0; j < inventaire[i].length; j++) {
