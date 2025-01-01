@@ -25,11 +25,11 @@ public class Carte {
      
     // Méthode d'initialisation
     private void initialiserRessources() {
-        ressourcesDeBase.add(new Fraise("fraise", 5));
-        ressourcesDeBase.add(new Pomme("pomme", 3));
-        ressourcesDeBase.add(new Ananas("ananas", 7));
-        ressourcesDeBase.add(new Banane("banane", 4));
-        ressourcesDeBase.add(new Pasteque("pasteque", 6));
+        ressourcesDeBase.add(new Fraise("fraise",5,4));
+        ressourcesDeBase.add(new Pomme("pomme",5,2));
+        ressourcesDeBase.add(new Ananas("ananas",5,3));
+        ressourcesDeBase.add(new Banane("banane",5,6));
+        ressourcesDeBase.add(new Pasteque("pasteque",5,4));
     }
 
     //Créer une carte avec toutes ses initialisations
@@ -133,5 +133,8 @@ public class Carte {
             }
         }
     }
+
+    //-----------------GETTERS-------------
+    public List<Ressource> getRessourcesDeBase(){return this.ressourcesDeBase;}
     
 }

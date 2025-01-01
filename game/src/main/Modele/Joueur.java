@@ -47,9 +47,12 @@ public class Joueur {
     public int getArgent(){return this.argent; }
     public Ressource[][] getInvRessources() {return this.inventaire ;}
     public Machine[] getInvMachines(){ return this.machines ; }
+    
 
-    public void setJoueurX(int x) {this.joueurX=x;}
-    public void setJoueurY(int y) {this.joueurY=y;}
+    //-------- SETTERS --------------
+    public void setArgent (int argent){this.argent = argent; }
+    public void setJoueurX(int x) {this.joueurX = x;}
+    public void setJoueurY(int y) {this.joueurY = y;}
 
     public void rmMachine(Machine temp) {
         for (int i = 0; i < machines.length; i++) {
