@@ -98,10 +98,15 @@ public class GamePanel extends JPanel implements Runnable {
             this.cellSize = Math.min(getWidth() / viewCarte.getCarte().getLongueur(), getHeight() / viewCarte.getCarte().getLargeur());
             // Pour afficher l'inventaire de machine
             if (isClicked) {
-                menuAction.setVisible(true);
-                this.setFocusable(false);
-                revalidate();
-                repaint();
+                int i = viewCarte.getICase() ;
+                int j = viewCarte.getJCase() ;
+                if (i!=-1&&j!=-1&&carte.getCases()[i][j].getTypeCase()==null) {
+                    menuAction.setVisible(true);
+                    this.setFocusable(false);
+                    revalidate();
+                    repaint();
+                }
+                isClicked = false ;
             }
             this.setFocusable(true);
             //mis à jour des infos
@@ -135,7 +140,7 @@ public class GamePanel extends JPanel implements Runnable {
         }
     
         // Vérifier si la nouvelle position est une case vide
-        if (carte.getCases()[newY][newX].getType() == 1 || (newX == carte.getLongueur() / 2 && newY == carte.getLargeur() / 2)){
+        if (carte.getCases()[newY][newX].getTypeCase()==null && carte.getCases()[newY][newX].getType() == 1 || (newX == carte.getLongueur() / 2 && newY == carte.getLargeur() / 2)){
             joueur.setJoueurX(newX);
             joueur.setJoueurY(newY);
         }
