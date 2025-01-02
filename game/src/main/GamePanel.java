@@ -38,6 +38,7 @@ public class GamePanel extends JPanel implements Runnable {
     private EcranMarche ecranMarche ; 
     private boolean marcheOuvert ; 
 
+    // ------------------------------------------ CONSTRUCTEUR POUR UNE NOUVELLE PARTIE ---------------------------------
     public GamePanel() {
         // Pour le colorier le gamePanel
         setBackground(new Color(137, 200, 250));
@@ -85,6 +86,59 @@ public class GamePanel extends JPanel implements Runnable {
         });
 
     }
+
+
+    public GamePanel(Carte carte, Joueur joueur) {
+        // Initialisation des éléments de base
+        setBackground(new Color(137, 200, 250));
+        this.setLayout(null);
+
+        // Initialisation de la carte et du joueur
+        this.carte = carte;
+        this.viewCarte = new ViewCarte(carte);
+        
+        this.joueur = joueur;
+        this.viewJoueur = new ViewJoueur(joueur);
+
+        // Initialisation du clavier
+        this.clavier = new KeyHandler();
+        this.addKeyListener(clavier);
+        this.setFocusable(true);
+        this.requestFocusInWindow();
+
+        // Initialisation du menu d'action
+        this.menuAction = new MenuAction(this);
+        add(menuAction);
+        // this.isClicked = false ;
+
+        // Initialiser l'écran du marché
+        this.ecranMarche = new EcranMarche(this);
+        this.marcheOuvert = false;
+        this.add(ecranMarche);
+        ecranMarche.setVisible(false);
+
+
+        //pour afficher l'inventaire du joueur (en cours : quand on clique sur une case libre)
+        // this.invMachine = new InvMachine(joueur,this) ;
+        // add(invMachine);
+        
+        // Pour séléctionner une case
+        this.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                // pour avoir les valeurs de là où on a cliqué
+                xCurrentCell = e.getX();
+                yCurrentCell = e.getY();
+
+                isClicked = true ;
+                
+            }
+        });
+    }
+
+
+    //------------------------------------ CONSTRUCTEUR POUR UNE PARTIE SELON LA SAUVEGARDE ---------------------------------
+
 
     @Override
     protected void paintComponent(Graphics g) {
