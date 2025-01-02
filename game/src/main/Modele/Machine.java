@@ -57,7 +57,7 @@ public abstract class Machine extends TypeCase {
         return false ;
     }
 
-    public static class Usine extends Machine {
+    public abstract static class Usine extends Machine {
         protected Recette recette ;
 
         public Usine(Joueur j){
@@ -68,6 +68,8 @@ public abstract class Machine extends TypeCase {
                 this.stockage = new Ressource[5][5] ;
             }
         }
+
+        
 
     }
 

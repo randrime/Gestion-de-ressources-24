@@ -199,8 +199,30 @@ public class GamePanel extends JPanel implements Runnable {
         this.requestFocus();
     }
 
-    public void addMachinetoMap(Machine temp) {
-        this.carte.getCases()[viewCarte.getICase()][viewCarte.getJCase()].setTypeCase(temp) ;
+    public boolean addMachinetoMap(Machine temp) {
+        if (temp instanceof Machine.Recolteuse && isRecolteuseAdjacent(viewCarte.getICase(), viewCarte.getJCase())) {
+            this.carte.getCases()[viewCarte.getICase()][viewCarte.getJCase()].setTypeCase(temp) ;
+            return true ;
+        } 
+        if (temp instanceof Machine.Usine ) {
+            this.carte.getCases()[viewCarte.getICase()][viewCarte.getJCase()].setTypeCase(temp) ;
+            return true ;
+        }
+        return false ;
+    }
+
+    private boolean isRecolteuseAdjacent(int iCase, int jCase){
+        if (carte.getCases()[iCase][jCase].getTypeCase() != null || carte.getCases()[iCase][jCase].getType() != 1) {
+            return false; 
+        }
+        for (int i = iCase - 1 ; i <= iCase+1; i++) {
+            for (int j = jCase - 1; j <= jCase+1; j++) {
+                if (carte.getCases()[i][j] instanceof CaseRessource) {
+                    return true ;
+                }
+            }
+        }
+        return false ;
     }
     
     

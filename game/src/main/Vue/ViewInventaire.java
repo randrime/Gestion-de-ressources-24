@@ -1,7 +1,12 @@
 package main.Vue;
 
+import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Graphics;
+import java.util.Timer;
+
 import javax.swing.JButton;
 
 import main.GamePanel;
@@ -41,9 +46,19 @@ public interface ViewInventaire {
                     // TODO : TOOLTIP SWING
                     image.setToolTipText("les infos de la machine");
                     image.addActionListener(e->{
-                        j.rmMachine(temp) ;
-                        menuAction.exitAction();
-                        gamePanel.addMachinetoMap(temp);
+                        if (gamePanel.addMachinetoMap(temp)) {
+                            j.rmMachine(temp) ;
+                            menuAction.exitAction();
+                        } else {
+                            Graphics g = menuAction.getGraphics() ;
+                            String texte = "Impossible d'ajouter la machine ici";
+                            Font nouvellePolice = new Font("Arial", Font.PLAIN, 30); 
+                            g.setFont(nouvellePolice);
+                            // Pour centrer le texte
+                            FontMetrics fontMetrics = g.getFontMetrics(); 
+                            g.setColor(Color.WHITE);
+                            g.drawString(texte, (menuAction.getWidth() - fontMetrics.stringWidth(texte)) / 2, menuAction.getHeight()-250);
+                        }   
                     });
                     image.setPreferredSize(new Dimension(150, 150));
                     image.setOpaque(false);            
