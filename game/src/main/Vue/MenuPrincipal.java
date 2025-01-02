@@ -7,8 +7,8 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
-
 import javax.swing.*;
+import main.GamePanel;
 
 public class MenuPrincipal extends Ecran{
     private static JLabel title = new JLabel("Titre du jeu") ;
@@ -29,6 +29,8 @@ public class MenuPrincipal extends Ecran{
         //Bouton pour démarrer une nouvelle partie
         this.play = new JButton("Jouer") ;
         play.addActionListener(e->{  // ajouter un événement au bouton "Jouer"
+            GamePanel newGamePanel = new GamePanel(); 
+            mainEcran.setJeuPanel(newGamePanel);
             mainEcran.startGame(); // méthode pour démarrer le jeu
             setVisible(false); // cache le menu principal
         });

@@ -71,7 +71,8 @@ public class EcranHandler{
         gameFrame.setLayout(new BorderLayout());
          // ajouter la carte de jeu au centre de la fenêtre + la navBar
         gameFrame.add(jeuPanel, BorderLayout.CENTER);
-        gameFrame.add(navBar, BorderLayout.WEST) ;
+        NavBar nav = new NavBar(mp, jeuPanel); 
+        gameFrame.add(nav, BorderLayout.WEST) ;
          // mettre à jour et redessiner la fenêtre
         gameFrame.revalidate();
         gameFrame.repaint();
@@ -114,7 +115,7 @@ public class EcranHandler{
 public void loadSavedGame(BufferedReader reader) throws IOException {
     String ligne;
     int argent = 0;
-    Carte nouvelleCarte = null;
+    Carte nouvelleCarte = jeuPanel.getCarte();
 
     while ((ligne = reader.readLine()) != null) {
         String[] parts = ligne.split(":");
@@ -174,6 +175,12 @@ private Ressource createRessource(String ressourceName) {
     }
 
 }
+
+// ----------------------------SETTERS----------------------
+public void setJeuPanel(GamePanel jeuPanel) {
+    this.jeuPanel = jeuPanel;
+}
+
 
 }
 
