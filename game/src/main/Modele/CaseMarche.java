@@ -1,8 +1,8 @@
 package main.Modele ; 
 
-public class CaseMarche extends Case {
+public class CaseMarche extends TypeCase {
 
     public CaseMarche(){
-        super(2); 
+        
     }
 }

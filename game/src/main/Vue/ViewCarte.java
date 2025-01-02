@@ -3,8 +3,8 @@ package main.Vue;
 import main.GamePanel;
 import main.Modele.Carte;
 import main.Modele.CaseMarche;
-import main.Modele.CaseRessource;
 import main.Modele.Machine;
+import main.Modele.Ressource;
 
 import java.awt.*;
 
@@ -36,13 +36,13 @@ public class ViewCarte {
                 int y = startY + i * cellSize;
 
                 //DESSINER LE MARCHÉ
-                if (carte.getCases()[i][j] instanceof CaseMarche) {
+                if (carte.getCases()[i][j].getTypeCase() instanceof CaseMarche) {
                     g.setColor(Color.BLUE); // Couleur spécifique pour le marché
-                }else if(carte.getCases()[i][j] instanceof CaseRessource){
-                    CaseRessource caseRessource = (CaseRessource) carte.getCases()[i][j];
-                    String nomRessource = caseRessource.getRessource().getNom();
+                }else if(carte.getCases()[i][j].getTypeCase() instanceof Ressource){
+                    // CaseRessource caseRessource = (CaseRessource) carte.getCases()[i][j];
+                    String nomRessource = carte.getCases()[i][j].getTypeCase().getClass().getSimpleName();;
                     g.setColor(viewRessource.getColorForResource(nomRessource)); // Colorer la case selon la ressource
-                }else if (carte.getCases()[i][j].getType() == 1) {
+                }else if (carte.getCases()[i][j].getTypeCase() == null|| carte.getCases()[i][j].getTypeCase() instanceof Machine) {
                     g.setColor(new Color(119, 221, 119));
                 } else {
                     g.setColor(new Color(210, 180, 140));
@@ -98,18 +98,11 @@ public class ViewCarte {
             g.drawLine(x, y, x + cellSize, y);
         }
         
-        // TODO : affichage de traits rouges en trop quand on est à l'extérieur de la map
         g2d.setStroke(new BasicStroke(1));
     }
 
     public Carte getCarte() {
         return this.carte ;
-    }
-
-    public void addMachine(Machine m){
-        this.carte.getCases()[iCase][jCase].setTypeCase(m) ;
-        // TODO : vérifier si on peut ajouter la machine
-        // System.out.println(this.carte.getCases()[iCase][jCase].getTypeCase());
     }
 
     public int getICase(){return iCase;}

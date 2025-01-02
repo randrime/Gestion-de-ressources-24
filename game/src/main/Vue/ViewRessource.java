@@ -7,7 +7,7 @@ import java.util.HashMap;
 import javax.imageio.ImageIO;
 
 import main.Modele.Carte;
-import main.Modele.CaseRessource;
+import main.Modele.Ressource;
 
 public class ViewRessource {
     private HashMap<String, BufferedImage> images; // Stocke les images par ressource
@@ -21,11 +21,11 @@ public class ViewRessource {
         // Base path relatif au classpath
         String basePath = "/ressource/";
         try {
-            images.put("fraise", ImageIO.read(getClass().getResourceAsStream(basePath + "fraise.png")));
-            images.put("pomme", ImageIO.read(getClass().getResourceAsStream(basePath + "pomme.png")));
-            images.put("banane", ImageIO.read(getClass().getResourceAsStream(basePath + "banane.png")));
-            images.put("ananas", ImageIO.read(getClass().getResourceAsStream(basePath + "ananas.png")));
-            images.put("pasteque", ImageIO.read(getClass().getResourceAsStream(basePath + "pasteque.png")));
+            images.put("Fraise", ImageIO.read(getClass().getResourceAsStream(basePath + "fraise.png")));
+            images.put("Pomme", ImageIO.read(getClass().getResourceAsStream(basePath + "pomme.png")));
+            images.put("Banane", ImageIO.read(getClass().getResourceAsStream(basePath + "banane.png")));
+            images.put("Ananas", ImageIO.read(getClass().getResourceAsStream(basePath + "ananas.png")));
+            images.put("Pasteque", ImageIO.read(getClass().getResourceAsStream(basePath + "pasteque.png")));
         } catch (IOException | NullPointerException e) {
             System.err.println("Erreur lors du chargement des images : " + e.getMessage());
             e.printStackTrace();
@@ -52,9 +52,9 @@ public class ViewRessource {
     public void drawRessources(Graphics g, Carte carte, int cellSize, int startX, int startY) {
         for (int i = 0; i < carte.getLargeur(); i++) { // Parcourir la largeur de la carte
             for (int j = 0; j < carte.getLongueur(); j++) { // Parcourir la longueur de la carte
-                if (carte.getCases()[i][j] instanceof CaseRessource) {
-                    CaseRessource caseRessource = (CaseRessource) carte.getCases()[i][j];
-                    String nomRessource = caseRessource.getRessource().getNom();
+                if (carte.getCases()[i][j].getTypeCase() instanceof Ressource) {
+                    // Ressource caseRessource = (Ressource) carte.getCases()[i][j].getTypeCase();
+                    String nomRessource = carte.getCases()[i][j].getTypeCase().getClass().getSimpleName();
                     BufferedImage img = images.get(nomRessource);
                     if (img != null) {
                         g.drawImage(img, 
