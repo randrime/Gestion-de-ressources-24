@@ -45,6 +45,7 @@ public class GamePanel extends JPanel implements Runnable {
         initialisation();
 
     }
+    
     //------------------------------------ CONSTRUCTEUR POUR UNE PARTIE SELON LA SAUVEGARDE ---------------------------------
     public GamePanel(Carte newcarte) {
         // Initialisation de la carte
