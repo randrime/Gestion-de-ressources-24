@@ -1,10 +1,10 @@
 package main.Modele ;
 
-public class JamFactory extends Usine{
+public class JamFactory extends Machine.Usine {
 
 
-    public JamFactory(){
-        
+    public JamFactory(Joueur J){
+        super(J);
     }
 
 }

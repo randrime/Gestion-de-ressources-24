@@ -18,23 +18,11 @@ public interface ViewInventaire {
         public InvMachine(GamePanel gamePanel){
             this.gamePanel = gamePanel ;
             this.j = gamePanel.getJoueur() ;
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-            j.addInventaire(new JamFactory());
-
+            j.addInventaire(new JamFactory(j));
+            j.addInventaire(new CocktailMaker(j));
+            j.addInventaire(new DropCollector(j));
+            j.addInventaire(new FruitMixer(j));
+            j.addInventaire(new FruitPicker(j));
             this.machines = j.getInvMachines() ;
             this.viewMachine = new ViewMachine() ;
         }
