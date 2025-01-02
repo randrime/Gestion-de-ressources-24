@@ -2,10 +2,6 @@ package main.Vue;
 
 import java.awt.*;
 import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.PrintWriter;
-
 import javax.swing.*;
 
 import main.GamePanel;

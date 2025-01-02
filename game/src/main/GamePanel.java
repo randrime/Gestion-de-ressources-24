@@ -93,13 +93,18 @@ public class GamePanel extends JPanel implements Runnable {
         setBackground(new Color(137, 200, 250));
         this.setLayout(null);
 
-        // Initialisation de la carte et du joueur
+        // Initialisation de la carte
         this.carte = carte;
         this.viewCarte = new ViewCarte(carte);
-        
-        this.joueur = joueur;
-        this.viewJoueur = new ViewJoueur(joueur);
 
+         //position du joueur par défaut : au centre de la carte
+         this.joueur = new Joueur("slay", carte.getLongueur() / 2, carte.getLargeur() / 2, 1, 0) ;
+         this.viewJoueur = new ViewJoueur(joueur);
+         this.clavier = new KeyHandler();
+         this.addKeyListener(clavier);
+         this.setFocusable(true);
+         this.requestFocusInWindow();
+         
         // Initialisation du clavier
         this.clavier = new KeyHandler();
         this.addKeyListener(clavier);

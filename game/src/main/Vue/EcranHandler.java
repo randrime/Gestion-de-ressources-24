@@ -91,8 +91,6 @@ public class EcranHandler{
     Joueur joueur = jeuPanel.getJoueur();
     Carte carte = jeuPanel.getCarte();
 
-    writer.println("JoueurX:" + joueur.getJoueurX());
-    writer.println("JoueurY:" + joueur.getJoueurY());
     writer.println("Argent:" + joueur.getArgent());
     writer.println("CarteLargeur:" + carte.getLargeur());
     writer.println("CarteLongueur:" + carte.getLongueur());
@@ -117,7 +115,7 @@ public class EcranHandler{
 
 public void loadSavedGame(BufferedReader reader) throws IOException {
     String ligne;
-    int joueurX = 0, joueurY = 0, argent = 0;
+    int argent = 0;
     int carteLargeur = 0, carteLongueur = 0;
     Carte nouvelleCarte = null;
     Joueur nouveauJoueur = null;
@@ -125,12 +123,6 @@ public void loadSavedGame(BufferedReader reader) throws IOException {
     while ((ligne = reader.readLine()) != null) {
         String[] parts = ligne.split(":");
         switch (parts[0]) {
-            case "JoueurX":
-                joueurX = Integer.parseInt(parts[1]);
-                break;
-            case "JoueurY":
-                joueurY = Integer.parseInt(parts[1]);
-                break;
             case "Argent":
                 argent = Integer.parseInt(parts[1]);
                 break;
@@ -138,6 +130,8 @@ public void loadSavedGame(BufferedReader reader) throws IOException {
                 carteLargeur = Integer.parseInt(parts[1]);
                 break;
             case "CarteLongueur":
+                int joueurX = carteLongueur / 2;
+                int joueurY = carteLargeur / 2;
                 carteLongueur = Integer.parseInt(parts[1]);
                 nouvelleCarte = new Carte(carteLargeur, carteLongueur);
                 nouveauJoueur = new Joueur("Joueur", joueurX, joueurY, 1, argent);
