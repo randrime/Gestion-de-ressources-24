@@ -10,14 +10,20 @@ import main.Modele.Ananas;
 import main.Modele.Banane;
 import main.Modele.Carte;
 import main.Modele.Case;
-import main.Modele.CaseRessource;
+import main.Modele.CaseMarche;
+import main.Modele.CocktailMaker;
+import main.Modele.DropCollector;
 import main.Modele.Fraise;
+import main.Modele.FruitMixer;
+import main.Modele.FruitPicker;
 import main.Modele.JamFactory;
 import main.Modele.Joueur;
 import main.Modele.Machine;
 import main.Modele.Pasteque;
 import main.Modele.Pomme;
 import main.Modele.Ressource;
+import main.Modele.TypeCase;
+import main.Modele.TypeCase.CaseDepart;
 
 public class EcranHandler{
     protected static JFrame gameFrame = new JFrame("Titre du jeu");
@@ -98,13 +104,19 @@ public class EcranHandler{
     for (int i = 0; i < carte.getLargeur(); i++) {
         for (int j = 0; j < carte.getLongueur(); j++) {
             Case caseActuelle = carte.getCases()[i][j];
-            writer.println("Case:" + i + "," + j + "," + caseActuelle.getType());
-            if (caseActuelle.getTypeCase() != null) {
+            writer.println("Case:" + i + "," + j + "," + caseActuelle.getTypeCase());
+            if (caseActuelle.getTypeCase() instanceof Machine ) {
                 writer.println("Machine:" + i + "," + j + "," + caseActuelle.getTypeCase().getClass().getSimpleName());
             }
-            if (caseActuelle instanceof CaseRessource) {
-                CaseRessource caseRessource = (CaseRessource) caseActuelle;
-                writer.println("Ressource:" + i + "," + j + "," + caseRessource.getRessource().getNom());
+            if (caseActuelle.getTypeCase() instanceof Ressource) {
+                Ressource caseRessource = (Ressource) caseActuelle.getTypeCase();
+                writer.println("Ressource:" + i + "," + j + "," + caseRessource.getNom() );
+            }
+            if (caseActuelle.getTypeCase() instanceof CaseMarche) {
+                writer.println("CaseMarche:" + i + "," + j + "," + caseActuelle.getTypeCase().getClass().getSimpleName() );
+            }
+            if (caseActuelle.getTypeCase() instanceof TypeCase.CaseDepart) {
+                writer.println("CaseDepart:" + i + "," + j + "," + caseActuelle.getTypeCase().getClass().getSimpleName() );
             }
         }
     }
@@ -123,7 +135,8 @@ public void loadSavedGame(BufferedReader reader) throws IOException {
             case "Argent":
                 argent = Integer.parseInt(parts[1]);
                 break;
-            case "Case":
+            // case "Case":
+            case "CaseMarche" :
             case "Machine":
             case "Ressource":
                 if (nouvelleCarte != null) {
@@ -131,30 +144,46 @@ public void loadSavedGame(BufferedReader reader) throws IOException {
                     int i = Integer.parseInt(data[0]);
                     int j = Integer.parseInt(data[1]);
                     if (parts[0].equals("Case")) {
-                        nouvelleCarte.getCases()[i][j] = new Case(Integer.parseInt(data[2]));
+                        nouvelleCarte.getCases()[i][j].setTypeCase(null); // = new Case(Integer.parseInt(data[2]));
+                    } else if (parts[0].equals("CaseDepart")) {
+                        nouvelleCarte.getCases()[i][j].setTypeCase(new CaseDepart());
+                    } else if (parts[0].equals("CaseMarche")) {
+                        nouvelleCarte.getCases()[i][j].setTypeCase(new CaseMarche());
                     } else if (parts[0].equals("Machine")) {
                         nouvelleCarte.getCases()[i][j].setTypeCase(createMachine(data[2]));
                     } else if (parts[0].equals("Ressource")) {
-                        nouvelleCarte.getCases()[i][j] = new CaseRessource(createRessource(data[2]));
+                        nouvelleCarte.getCases()[i][j].setTypeCase(createRessource(data[2]));
                     }
                 }
                 break;
         }
     }
 
+    //Joueur j = this.jeuPanel.getJoueur() ;
     this.jeuPanel = new GamePanel(nouvelleCarte);
+    //this.jeuPanel = 
     this.navBar = new NavBar(mp, jeuPanel); 
     startGame();
 }
 
+// TODO : changer les new en copiant les machines sur la carte (en gos garder la même machine et pas en créer une nouvelle)
 private Machine createMachine(String machineName) {
     // Créer et retourner l'instance de machine appropriée basée sur le nom
     // Par exemple:
-    if (machineName.equals("JamFactory")) {
-        return new JamFactory();
+    switch (machineName) {
+        case "JamFactory":
+            return new JamFactory(jeuPanel.getJoueur());
+        case "FruitPicker":
+            return new FruitPicker(jeuPanel.getJoueur());
+        case "DropCollector":
+            return new DropCollector(jeuPanel.getJoueur());
+        case "FruitMixer":
+            return new FruitMixer(jeuPanel.getJoueur());
+        case "CocktailMaker":
+            return new CocktailMaker(jeuPanel.getJoueur());
+        default:
+            throw new IllegalArgumentException("Machine inconnu : " + machineName);
     }
-    // Ajouter d'autres types de machines si nécessaire
-    return null;
 }
 
 
