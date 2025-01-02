@@ -3,6 +3,7 @@ package main.Vue;
 import main.GamePanel;
 import main.Modele.Carte;
 import main.Modele.CaseMarche;
+import main.Modele.Machine;
 import main.Modele.Ressource;
 
 import java.awt.*;
@@ -41,7 +42,7 @@ public class ViewCarte {
                     // CaseRessource caseRessource = (CaseRessource) carte.getCases()[i][j];
                     String nomRessource = carte.getCases()[i][j].getTypeCase().getClass().getSimpleName();;
                     g.setColor(viewRessource.getColorForResource(nomRessource)); // Colorer la case selon la ressource
-                }else if (carte.getCases()[i][j].getTypeCase() == null) {
+                }else if (carte.getCases()[i][j].getTypeCase() == null|| carte.getCases()[i][j].getTypeCase() instanceof Machine) {
                     g.setColor(new Color(119, 221, 119));
                 } else {
                     g.setColor(new Color(210, 180, 140));
