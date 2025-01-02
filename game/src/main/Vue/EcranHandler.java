@@ -155,7 +155,7 @@ public void loadSavedGame(BufferedReader reader) throws IOException {
         }
     }
 
-    this.jeuPanel = new GamePanel(nouvelleCarte, nouveauJoueur);
+    this.jeuPanel = new GamePanel(nouvelleCarte);
     startGame();
 }
 
