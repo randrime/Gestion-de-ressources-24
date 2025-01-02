@@ -116,25 +116,13 @@ public class EcranHandler{
 public void loadSavedGame(BufferedReader reader) throws IOException {
     String ligne;
     int argent = 0;
-    int carteLargeur = 0, carteLongueur = 0;
     Carte nouvelleCarte = null;
-    Joueur nouveauJoueur = null;
 
     while ((ligne = reader.readLine()) != null) {
         String[] parts = ligne.split(":");
         switch (parts[0]) {
             case "Argent":
                 argent = Integer.parseInt(parts[1]);
-                break;
-            case "CarteLargeur":
-                carteLargeur = Integer.parseInt(parts[1]);
-                break;
-            case "CarteLongueur":
-                int joueurX = carteLongueur / 2;
-                int joueurY = carteLargeur / 2;
-                carteLongueur = Integer.parseInt(parts[1]);
-                nouvelleCarte = new Carte(carteLargeur, carteLongueur);
-                nouveauJoueur = new Joueur("Joueur", joueurX, joueurY, 1, argent);
                 break;
             case "Case":
             case "Machine":
