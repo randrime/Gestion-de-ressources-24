@@ -88,7 +88,7 @@ public class GamePanel extends JPanel implements Runnable {
     }
 
 
-    public GamePanel(Carte carte, Joueur joueur) {
+    public GamePanel(Carte carte) {
         // Initialisation des éléments de base
         setBackground(new Color(137, 200, 250));
         this.setLayout(null);
