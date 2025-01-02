@@ -105,9 +105,11 @@ public class MenuPrincipal extends Ecran{
     // --------------------------------------- ÉCRAN RÉGAGLE ---------------
 
     private void openSettings() {
-        // Implémenter l'ouverture de la page de réglages (À FAIRE)
-        JOptionPane.showMessageDialog(this, "Page de réglages (à implémenter)", "Réglages", JOptionPane.INFORMATION_MESSAGE);
+        EcranReglages ecranReglages = new EcranReglages(this);
+        ecranReglages.setVisible(true);
+        this.setVisible(false);
     }
+
 
     // ------------------------GETTERS-----------------------
     public JButton getContinueGame(){ return this.continueGame; }  
