@@ -25,11 +25,11 @@ public class Carte {
      
     // Méthode d'initialisation
     private void initialiserRessources() {
-        ressourcesDeBase.add(new Fraise("fraise", 5));
-        ressourcesDeBase.add(new Pomme("pomme", 3));
-        ressourcesDeBase.add(new Ananas("ananas", 7));
-        ressourcesDeBase.add(new Banane("banane", 4));
-        ressourcesDeBase.add(new Pasteque("pasteque", 6));
+        ressourcesDeBase.add(new Fraise("fraise",5,4));
+        ressourcesDeBase.add(new Pomme("pomme",5,2));
+        ressourcesDeBase.add(new Ananas("ananas",5,3));
+        ressourcesDeBase.add(new Banane("banane",5,6));
+        ressourcesDeBase.add(new Pasteque("pasteque",5,4));
     }
 
     //Créer une carte avec toutes ses initialisations
@@ -42,8 +42,8 @@ public class Carte {
         }
     
         // Placer la case de départ (toujours à la même position)
-        this.positionDepart = new Point(largeur / 2, longueur / 2); 
-        this.cases[positionDepart.getX()][positionDepart.getY()] = new Case(2); 
+        this.positionDepart = new Point(longueur / 2, largeur / 2); 
+        this.cases[positionDepart.getY()][positionDepart.getX()] = new Case(2); 
     
         // Placer la case de marché
         this.positionMarche = placerCaseMarche(); 
@@ -60,12 +60,13 @@ public class Carte {
     public int getLongueur(){ return this.longueur; }
     public int getLargeur(){ return this.largeur; } 
     public Point getPositionDepart(){ return this.positionDepart; }
+    public Point getPositionMarche() { return this.positionMarche; }
 
     // ----------- METHODES AUXILIAIRES -----------
     public Point placerCaseMarche(){
-        int x = 0 ; 
-        int y = positionDepart.getY(); // aligné à la case de départ 
-        cases[x][y]= new CaseMarche(); 
+        int x =  positionDepart.getX() ; // aligné à la case de départ 
+        int y = 0 ; 
+        cases[y][x]= new CaseMarche(); 
         positionMarche = new Point(x, y); 
         return positionMarche ;
     }
@@ -132,5 +133,8 @@ public class Carte {
             }
         }
     }
+
+    //-----------------GETTERS-------------
+    public List<Ressource> getRessourcesDeBase(){return this.ressourcesDeBase;}
     
 }

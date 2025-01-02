@@ -18,6 +18,7 @@ public class Joueur {
         
     }
 
+    // Ajout d'une machine à l'inventaire
     public <T extends Machine> void addInventaire(T machine){
         for (int i = 0; i < machines.length; i++) {
             if (machines[i]==null) {
@@ -27,6 +28,7 @@ public class Joueur {
         }
     }
 
+    // Ajout d'une ressource à l'inventaire
     public <T extends Ressource> void addInventaire(T ressource){
         for (int i = 0; i < inventaire.length; i++) {
             for (int j = 0; j < inventaire[i].length; j++) {
@@ -45,9 +47,12 @@ public class Joueur {
     public int getArgent(){return this.argent; }
     public Ressource[][] getInvRessources() {return this.inventaire ;}
     public Machine[] getInvMachines(){ return this.machines ; }
+    
 
-    public void setJoueurX(int x) {this.joueurX=x;}
-    public void setJoueurY(int y) {this.joueurY=y;}
+    //-------- SETTERS --------------
+    public void setArgent (int argent){this.argent = argent; }
+    public void setJoueurX(int x) {this.joueurX = x;}
+    public void setJoueurY(int y) {this.joueurY = y;}
 
     public void rmMachine(Machine temp) {
         for (int i = 0; i < machines.length; i++) {
