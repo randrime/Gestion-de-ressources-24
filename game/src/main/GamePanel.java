@@ -45,15 +45,13 @@ public class GamePanel extends JPanel implements Runnable {
         initialisation();
 
     }
-
+    
     //------------------------------------ CONSTRUCTEUR POUR UNE PARTIE SELON LA SAUVEGARDE ---------------------------------
     public GamePanel(Carte newcarte) {
         // Initialisation de la carte
         this.carte = newcarte;
         this.viewCarte = new ViewCarte(carte);
         initialisation();
-
-      
     }
 
     //Méthode pour initialisation dans constructeur
@@ -122,7 +120,7 @@ public class GamePanel extends JPanel implements Runnable {
         while (gameThread != null) {
             this.cellSize = Math.min(getWidth() / viewCarte.getCarte().getLongueur(), getHeight() / viewCarte.getCarte().getLargeur());
             
-            if (isClicked) {
+            if (isClicked && xCurrentCell<cellSize*carte.getLongueur()&&yCurrentCell<cellSize*carte.getLargeur()) {
                 int i = viewCarte.getICase();
                 int j = viewCarte.getJCase();
                 
@@ -135,9 +133,9 @@ public class GamePanel extends JPanel implements Runnable {
                 // Vérifiez si le joueur est adjacent à la case du marché
                 boolean adjacent =( joueur.getJoueurX() == x && joueur.getJoueurY() == y+1 )||((joueur.getJoueurX() == x-1 || joueur.getJoueurX() == x+1)&& joueur.getJoueurY()==0);
 
-                if (adjacent&&carte.getCases()[i][j].getType()==2){ 
+                if (adjacent&&carte.getCases()[i][j].getTypeCase() instanceof CaseMarche){ 
                     ouvrirEcranMarche(); // Ouvrir l'écran du marché
-                } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null) {
+                } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null && carte.getCases()[i][j].getTypeCase()==null) {
                     menuAction.setVisible(true);
                     this.setFocusable(false);
                     revalidate();
@@ -182,7 +180,7 @@ public class GamePanel extends JPanel implements Runnable {
         }
     
         // Vérifier si la nouvelle position est une case vide
-        if (carte.getCases()[newY][newX].getTypeCase()==null && carte.getCases()[newY][newX].getType() == 1 || (newX == carte.getLongueur() / 2 && newY == carte.getLargeur() / 2)){
+        if (carte.getCases()[newY][newX].getTypeCase()==null && carte.getCases()[newY][newX].getTypeCase() == null || (newX == carte.getLongueur() / 2 && newY == carte.getLargeur() / 2)){
             joueur.setJoueurX(newX);
             joueur.setJoueurY(newY);
         }
@@ -218,6 +216,77 @@ public class GamePanel extends JPanel implements Runnable {
         isClicked=false ;
         this.setFocusable(true);
         this.requestFocus();
+    }
+
+    public boolean addMachinetoMap(Machine temp) {
+        int iCase = viewCarte.getICase() ;
+        int jCase = viewCarte.getJCase() ;
+        if (carte.getCases()[iCase][jCase].getTypeCase() != null) {
+            return false; 
+        }
+        // Si c'est une machine récolteuse 
+        if (temp instanceof Machine.Recolteuse && isRecolteuseAdjacent(iCase, jCase)) {
+            // si c'est dropCollector et qu'il ya des pommes ou des bananes autour
+            if (temp instanceof DropCollector && isPommeOrBanane(iCase, jCase)) {
+                this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+                return true ;
+            }
+            if (temp instanceof FruitPicker && isFraisePastequeAnanas(iCase, jCase)) {
+                this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+                return true ;
+            }
+            return false ;
+        } 
+        if (temp instanceof Machine.Usine ) {
+            this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+            return true ;
+        }
+        return false ;
+    }
+
+    private boolean isFraisePastequeAnanas(int iCase, int jCase){
+        if (carte.getCases()[iCase][jCase].getTypeCase() != null) {
+            return false; 
+        }
+        for (int i = iCase - 1 ; i <= iCase+1; i++) {
+            for (int j = jCase - 1; j <= jCase+1; j++) {
+                if (carte.getCases()[i][j].getTypeCase() instanceof Fraise || carte.getCases()[i][j].getTypeCase() instanceof Pasteque || carte.getCases()[i][j].getTypeCase() instanceof Ananas) {
+                    return true ;
+                }
+            }
+        }
+        return false ;
+    }
+
+
+
+
+    private boolean isPommeOrBanane(int iCase, int jCase){
+        if (carte.getCases()[iCase][jCase].getTypeCase() != null) {
+            return false; 
+        }
+        for (int i = iCase - 1 ; i <= iCase+1; i++) {
+            for (int j = jCase - 1; j <= jCase+1; j++) {
+                if (carte.getCases()[i][j].getTypeCase() instanceof Pomme || carte.getCases()[i][j].getTypeCase() instanceof Banane) {
+                    return true ;
+                }
+            }
+        }
+        return false ;
+    }
+
+    private boolean isRecolteuseAdjacent(int iCase, int jCase){
+        if (carte.getCases()[iCase][jCase].getTypeCase() != null || carte.getCases()[iCase][jCase].getTypeCase() != null) {
+            return false; 
+        }
+        for (int i = iCase - 1 ; i <= iCase+1; i++) {
+            for (int j = jCase - 1; j <= jCase+1; j++) {
+                if (carte.getCases()[i][j].getTypeCase() instanceof Ressource) {
+                    return true ;
+                }
+            }
+        }
+        return false ;
     }
     
     

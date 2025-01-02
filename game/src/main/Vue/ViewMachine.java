@@ -8,7 +8,6 @@ import javax.imageio.ImageIO;
 import javax.swing.JButton;
 
 import main.Modele.Carte;
-import main.Modele.JamFactory;
 import main.Modele.Machine;
 
 public class ViewMachine {
@@ -24,6 +23,11 @@ public class ViewMachine {
         String basePath = "/ressource/";
         try {
             images.put("JamFactory", ImageIO.read(getClass().getResourceAsStream(basePath + "jamfactory.png")));
+            images.put("CocktailMaker", ImageIO.read(getClass().getResourceAsStream(basePath + "CocktailMaker.png")));
+            images.put("DropCollector", ImageIO.read(getClass().getResourceAsStream(basePath + "DropCollector.png")));
+            images.put("FruitMixer", ImageIO.read(getClass().getResourceAsStream(basePath + "FruitMixer.png")));
+            images.put("FruitPicker", ImageIO.read(getClass().getResourceAsStream(basePath + "FruitPicker.png")));
+
         } catch (IOException | NullPointerException e) {
             System.err.println("Erreur lors du chargement des images : " + e.getMessage());
             e.printStackTrace();
@@ -47,7 +51,7 @@ public class ViewMachine {
     public void drawMachine(Graphics g, Carte carte, int cellSize, int startX, int startY) {
        for (int i = 0; i < carte.getLargeur(); i++) { // Parcourir la largeur de la carte
             for (int j = 0; j < carte.getLongueur(); j++) { // Parcourir la longueur de la carte
-                if (carte.getCases()[i][j].getTypeCase() instanceof JamFactory) {
+                if (carte.getCases()[i][j].getTypeCase() instanceof Machine) {
                     String machineClassName = carte.getCases()[i][j].getTypeCase().getClass().getSimpleName();
                     BufferedImage machineImage = images.get(machineClassName);
                     if (machineImage != null) {
@@ -57,7 +61,7 @@ public class ViewMachine {
                     } else {
                         System.err.println("Image non trouvée pour la machine : " + machineClassName);
                     }
-                }
+                } 
             }
         }
     }

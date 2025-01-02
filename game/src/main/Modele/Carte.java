@@ -37,13 +37,13 @@ public class Carte {
         // Générer carte avec cases vides
         for (int i = 0; i < largeur; i++) {
             for (int j = 0; j < longueur; j++) {
-                this.cases[i][j] = new Case(1); 
+                this.cases[i][j] = new Case(null); 
             }
         }
     
         // Placer la case de départ (toujours à la même position)
         this.positionDepart = new Point(longueur / 2, largeur / 2); 
-        this.cases[positionDepart.getY()][positionDepart.getX()] = new Case(2); 
+        this.cases[positionDepart.getY()][positionDepart.getX()].setTypeCase(new TypeCase.CaseDepart());; 
     
         // Placer la case de marché
         this.positionMarche = placerCaseMarche(); 
@@ -66,7 +66,7 @@ public class Carte {
     public Point placerCaseMarche(){
         int x =  positionDepart.getX() ; // aligné à la case de départ 
         int y = 0 ; 
-        cases[y][x]= new CaseMarche(); 
+        cases[y][x].setTypeCase(new CaseMarche());
         positionMarche = new Point(x, y); 
         return positionMarche ;
     }
@@ -85,8 +85,8 @@ public class Carte {
                     y = rand.nextInt(longueur); 
 
                     //vérifier si la case est vide
-                    if(cases[x][y].getType() == 1){
-                        cases[x][y] = new CaseRessource(ressource); 
+                    if(cases[x][y].getTypeCase() == null){
+                        cases[x][y].setTypeCase(ressource); 
                         placee = true ; 
                     }
                 }
@@ -113,7 +113,7 @@ public class Carte {
                 int newY = actuel.getY() + dir[1];
                 
                 if (newX >= 0 && newX < largeur && newY >= 0 && newY < longueur && !visitee[newX][newY]) { // si la case n'est pas encore visitée et dans les limites de la carte
-                    if (cases[newX][newY].getType() == 1) { //si la case est vide
+                    if (cases[newX][newY].getTypeCase() == null) { //si la case est vide
                         visitee[newX][newY] = true;
                         liste.add(new Point(newX, newY));
                     } else {
@@ -122,7 +122,7 @@ public class Carte {
                             int adjX = newX + adjDir[0];
                             int adjY = newY + adjDir[1];
                             if (adjX >= 0 && adjX < largeur && adjY >= 0 && adjY < longueur && !visitee[adjX][adjY]) {
-                                cases[adjX][adjY] = new Case(1); // case vide
+                                cases[adjX][adjY].setTypeCase(null); // case vide
                                 visitee[adjX][adjY] = true;
                                 liste.add(new Point(adjX, adjY));
                                 break;
