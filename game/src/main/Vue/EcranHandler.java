@@ -4,6 +4,8 @@ import java.awt.*;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.ArrayList;
+
 import javax.swing.*;
 import main.GamePanel;
 import main.Modele.Ananas;
@@ -97,6 +99,16 @@ public class EcranHandler{
     Carte carte = jeuPanel.getCarte();
 
     writer.println("Argent:" + joueur.getArgent());
+    writer.println("InventaireMachine:");
+    // Sauvegarder l'état de l'invenaire
+    for (int i = 0; i < joueur.getInvMachines().length; i++) {
+        Machine machine = joueur.getInvMachines()[i];
+        if (machine != null) {
+            writer.println("InvMachine:" + i + "," + machine.getClass().getSimpleName());
+        }
+    }
+
+    writer.println("InventaireRessource :");
     writer.println("CarteLargeur:" + carte.getLargeur());
     writer.println("CarteLongueur:" + carte.getLongueur());
 
@@ -128,6 +140,8 @@ public void loadSavedGame(BufferedReader reader) throws IOException {
     String ligne;
     int argent = 0;
     Carte nouvelleCarte = jeuPanel.getCarte();
+    ArrayList<Machine> machinesChargees = new ArrayList<>();
+
 
     while ((ligne = reader.readLine()) != null) {
         String[] parts = ligne.split(":");
@@ -136,6 +150,15 @@ public void loadSavedGame(BufferedReader reader) throws IOException {
                 argent = Integer.parseInt(parts[1]);
                 break;
             // case "Case":
+            // TODO : à tester quand on pourra acheter des machines
+            case "InvMachine":
+                String[] machineData = parts[1].split(",");
+                int index = Integer.parseInt(machineData[0]);
+                String machineType = machineData[1];
+                Machine loadedMachine = createMachine(machineType);
+                machinesChargees.add(loadedMachine); 
+                jeuPanel.getJoueur().getInvMachines()[index] = loadedMachine; 
+                break;
             case "CaseMarche" :
             case "Machine":
             case "Ressource":
@@ -144,7 +167,7 @@ public void loadSavedGame(BufferedReader reader) throws IOException {
                     int i = Integer.parseInt(data[0]);
                     int j = Integer.parseInt(data[1]);
                     if (parts[0].equals("Case")) {
-                        nouvelleCarte.getCases()[i][j].setTypeCase(null); // = new Case(Integer.parseInt(data[2]));
+                        nouvelleCarte.getCases()[i][j].setTypeCase(null); 
                     } else if (parts[0].equals("CaseDepart")) {
                         nouvelleCarte.getCases()[i][j].setTypeCase(new CaseDepart());
                     } else if (parts[0].equals("CaseMarche")) {
@@ -159,17 +182,20 @@ public void loadSavedGame(BufferedReader reader) throws IOException {
         }
     }
 
-    //Joueur j = this.jeuPanel.getJoueur() ;
     this.jeuPanel = new GamePanel(nouvelleCarte);
-    //this.jeuPanel = 
     this.navBar = new NavBar(mp, jeuPanel); 
     startGame();
 }
 
 // TODO : changer les new en copiant les machines sur la carte (en gos garder la même machine et pas en créer une nouvelle)
 private Machine createMachine(String machineName) {
-    // Créer et retourner l'instance de machine appropriée basée sur le nom
-    // Par exemple:
+    for (Machine machine : jeuPanel.getJoueur().getInvMachines()) {
+        if (machine != null && machine.getClass().getSimpleName().equals(machineName)) {
+            return machine; // Retourne l'instance existante
+        }
+    }
+
+    // Si aucune machine correspondante n'est trouvée, en crée une nouvelle
     switch (machineName) {
         case "JamFactory":
             return new JamFactory(jeuPanel.getJoueur());
@@ -182,7 +208,7 @@ private Machine createMachine(String machineName) {
         case "CocktailMaker":
             return new CocktailMaker(jeuPanel.getJoueur());
         default:
-            throw new IllegalArgumentException("Machine inconnu : " + machineName);
+            throw new IllegalArgumentException("Machine inconnue : " + machineName);
     }
 }
 
