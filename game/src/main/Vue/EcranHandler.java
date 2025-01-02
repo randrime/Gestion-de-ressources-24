@@ -187,7 +187,6 @@ public void loadSavedGame(BufferedReader reader) throws IOException {
     startGame();
 }
 
-// TODO : changer les new en copiant les machines sur la carte (en gos garder la même machine et pas en créer une nouvelle)
 private Machine createMachine(String machineName) {
     for (Machine machine : jeuPanel.getJoueur().getInvMachines()) {
         if (machine != null && machine.getClass().getSimpleName().equals(machineName)) {
@@ -195,7 +194,6 @@ private Machine createMachine(String machineName) {
         }
     }
 
-    // Si aucune machine correspondante n'est trouvée, en crée une nouvelle
     switch (machineName) {
         case "JamFactory":
             return new JamFactory(jeuPanel.getJoueur());
