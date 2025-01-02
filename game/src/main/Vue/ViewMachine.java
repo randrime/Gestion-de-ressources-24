@@ -8,8 +8,6 @@ import javax.imageio.ImageIO;
 import javax.swing.JButton;
 
 import main.Modele.Carte;
-import main.Modele.CocktailMaker;
-import main.Modele.JamFactory;
 import main.Modele.Machine;
 
 public class ViewMachine {
