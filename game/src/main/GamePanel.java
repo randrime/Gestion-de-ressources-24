@@ -1,16 +1,15 @@
 package main;
 
-import main.Vue.MenuAction;
-import main.Vue.ViewCarte;
-import main.Vue.ViewJoueur;
-import main.Vue.EcranMarche ; 
-import main.Modele.*;
-import main.Modele.Point;
-
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import javax.swing.* ;
+import main.Modele.*;
+import main.Modele.Point;
+import main.Vue.EcranMarche;
+import main.Vue.MenuAction;
+import main.Vue.ViewCarte;
+import main.Vue.ViewJoueur;
 
 public class GamePanel extends JPanel implements Runnable {
 
@@ -48,9 +47,9 @@ public class GamePanel extends JPanel implements Runnable {
     }
 
     //------------------------------------ CONSTRUCTEUR POUR UNE PARTIE SELON LA SAUVEGARDE ---------------------------------
-    public GamePanel(Carte carte) {
+    public GamePanel(Carte newcarte) {
         // Initialisation de la carte
-        this.carte = carte;
+        this.carte = newcarte;
         this.viewCarte = new ViewCarte(carte);
         initialisation();
 

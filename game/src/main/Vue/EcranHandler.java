@@ -1,7 +1,10 @@
 package main.Vue;
 
+import java.awt.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.PrintWriter;
 import javax.swing.*;
-
 import main.GamePanel;
 import main.Modele.Ananas;
 import main.Modele.Banane;
@@ -15,11 +18,6 @@ import main.Modele.Machine;
 import main.Modele.Pasteque;
 import main.Modele.Pomme;
 import main.Modele.Ressource;
-
-import java.awt.*;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.PrintWriter;
 
 public class EcranHandler{
     protected static JFrame gameFrame = new JFrame("Titre du jeu");
@@ -144,6 +142,7 @@ public void loadSavedGame(BufferedReader reader) throws IOException {
     }
 
     this.jeuPanel = new GamePanel(nouvelleCarte);
+    this.navBar = new NavBar(mp, jeuPanel); 
     startGame();
 }
 
