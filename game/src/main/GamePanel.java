@@ -114,9 +114,9 @@ public class GamePanel extends JPanel implements Runnable {
                 // Vérifiez si le joueur est adjacent à la case du marché
                 boolean adjacent =( joueur.getJoueurX() == x && joueur.getJoueurY() == y+1 )||((joueur.getJoueurX() == x-1 || joueur.getJoueurX() == x+1)&& joueur.getJoueurY()==0);
 
-                if (adjacent&&carte.getCases()[i][j].getType()==2){ 
+                if (adjacent&&carte.getCases()[i][j].getTypeCase() instanceof CaseMarche){ 
                     ouvrirEcranMarche(); // Ouvrir l'écran du marché
-                } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null && carte.getCases()[i][j].getType()==1) {
+                } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null && carte.getCases()[i][j].getTypeCase()==null) {
                     menuAction.setVisible(true);
                     this.setFocusable(false);
                     revalidate();
@@ -161,7 +161,7 @@ public class GamePanel extends JPanel implements Runnable {
         }
     
         // Vérifier si la nouvelle position est une case vide
-        if (carte.getCases()[newY][newX].getTypeCase()==null && carte.getCases()[newY][newX].getType() == 1 || (newX == carte.getLongueur() / 2 && newY == carte.getLargeur() / 2)){
+        if (carte.getCases()[newY][newX].getTypeCase()==null && carte.getCases()[newY][newX].getTypeCase() == null || (newX == carte.getLongueur() / 2 && newY == carte.getLargeur() / 2)){
             joueur.setJoueurX(newX);
             joueur.setJoueurY(newY);
         }
@@ -201,6 +201,9 @@ public class GamePanel extends JPanel implements Runnable {
 
     public boolean addMachinetoMap(Machine temp) {
         if (temp instanceof Machine.Recolteuse && isRecolteuseAdjacent(viewCarte.getICase(), viewCarte.getJCase())) {
+            if (temp instanceof DropCollector) {
+                
+            }
             this.carte.getCases()[viewCarte.getICase()][viewCarte.getJCase()].setTypeCase(temp) ;
             return true ;
         } 
@@ -211,13 +214,27 @@ public class GamePanel extends JPanel implements Runnable {
         return false ;
     }
 
+    // private boolean isPommeOrBanane(int iCase, int jCase){
+    //     if (carte.getCases()[iCase][jCase].getTypeCase() != null || carte.getCases()[iCase][jCase].getType() != 1) {
+    //         return false; 
+    //     }
+    //     for (int i = iCase - 1 ; i <= iCase+1; i++) {
+    //         for (int j = jCase - 1; j <= jCase+1; j++) {
+    //             if (carte.getCases()[i][j] instanceof CaseRessource) {
+    //                 return true ;
+    //             }
+    //         }
+    //     }
+    //     return false ;
+    // }
+
     private boolean isRecolteuseAdjacent(int iCase, int jCase){
-        if (carte.getCases()[iCase][jCase].getTypeCase() != null || carte.getCases()[iCase][jCase].getType() != 1) {
+        if (carte.getCases()[iCase][jCase].getTypeCase() != null || carte.getCases()[iCase][jCase].getTypeCase() != null) {
             return false; 
         }
         for (int i = iCase - 1 ; i <= iCase+1; i++) {
             for (int j = jCase - 1; j <= jCase+1; j++) {
-                if (carte.getCases()[i][j] instanceof CaseRessource) {
+                if (carte.getCases()[i][j].getTypeCase() instanceof Ressource) {
                     return true ;
                 }
             }
