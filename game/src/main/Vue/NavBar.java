@@ -1,6 +1,7 @@
 package main.Vue;
 
 import java.awt.*;
+import java.io.File;
 import javax.swing.*;
 
 import main.GamePanel;
@@ -41,6 +42,8 @@ public class NavBar extends Ecran {
         // Initialisation des boutons
         inventaire = new JButton("Inventaire");
         save = new JButton("Sauvegarder");
+        save.addActionListener(e -> mp.saveGame());
+
 
         // Ajout des évènements
 
@@ -88,6 +91,9 @@ public class NavBar extends Ecran {
     protected void exitAction() {
         gamePanel.setVisible(false);
         this.setVisible(false);
-        mp.setVisible(true) ;
+        mp.setVisible(true);
+        mp.getContinueGame().setEnabled(new File(MenuPrincipal.SAVE_FILE).exists());
     }
+
+
 }
