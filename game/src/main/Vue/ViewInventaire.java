@@ -13,9 +13,10 @@ public interface ViewInventaire {
         private Machine[] machines ;
         private ViewMachine viewMachine ;
         private Joueur j ;
-        private ViewCarte viewCarte ;
+        private GamePanel gamePanel ;
 
         public InvMachine(GamePanel gamePanel){
+            this.gamePanel = gamePanel ;
             this.j = gamePanel.getJoueur() ;
             j.addInventaire(new JamFactory());
             j.addInventaire(new JamFactory());
@@ -33,8 +34,6 @@ public interface ViewInventaire {
             j.addInventaire(new JamFactory());
             j.addInventaire(new JamFactory());
             j.addInventaire(new JamFactory());
-            
-            this.viewCarte = gamePanel.getViewCarte() ;
 
             this.machines = j.getInvMachines() ;
             this.viewMachine = new ViewMachine() ;
@@ -56,7 +55,7 @@ public interface ViewInventaire {
                     image.addActionListener(e->{
                         j.rmMachine(temp) ;
                         menuAction.exitAction();
-                        viewCarte.addMachine(temp);
+                        gamePanel.addMachinetoMap(temp);
                     });
                     image.setPreferredSize(new Dimension(150, 150));
                     image.setOpaque(false);            

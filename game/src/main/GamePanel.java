@@ -116,7 +116,7 @@ public class GamePanel extends JPanel implements Runnable {
 
                 if (adjacent&&carte.getCases()[i][j].getType()==2){ 
                     ouvrirEcranMarche(); // Ouvrir l'écran du marché
-                } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null) {
+                } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null && carte.getCases()[i][j].getType()==1) {
                     menuAction.setVisible(true);
                     this.setFocusable(false);
                     revalidate();
@@ -197,6 +197,10 @@ public class GamePanel extends JPanel implements Runnable {
         isClicked=false ;
         this.setFocusable(true);
         this.requestFocus();
+    }
+
+    public void addMachinetoMap(Machine temp) {
+        this.carte.getCases()[viewCarte.getICase()][viewCarte.getJCase()].setTypeCase(temp) ;
     }
     
     
