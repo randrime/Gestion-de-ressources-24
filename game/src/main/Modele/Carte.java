@@ -42,8 +42,8 @@ public class Carte {
         }
     
         // Placer la case de départ (toujours à la même position)
-        this.positionDepart = new Point(largeur / 2, longueur / 2); 
-        this.cases[positionDepart.getX()][positionDepart.getY()] = new Case(2); 
+        this.positionDepart = new Point(longueur / 2, largeur / 2); 
+        this.cases[positionDepart.getY()][positionDepart.getX()] = new Case(2); 
     
         // Placer la case de marché
         this.positionMarche = placerCaseMarche(); 
@@ -64,9 +64,9 @@ public class Carte {
 
     // ----------- METHODES AUXILIAIRES -----------
     public Point placerCaseMarche(){
-        int x = 0 ; 
-        int y = positionDepart.getY(); // aligné à la case de départ 
-        cases[x][y]= new CaseMarche(); 
+        int x =  positionDepart.getX() ; // aligné à la case de départ 
+        int y = 0 ; 
+        cases[y][x]= new CaseMarche(); 
         positionMarche = new Point(x, y); 
         return positionMarche ;
     }

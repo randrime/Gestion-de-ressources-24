@@ -58,7 +58,7 @@ public class GamePanel extends JPanel implements Runnable {
         //pour afficher le menuAction 
         this.menuAction = new MenuAction(this) ;
         add(menuAction) ;
-        this.isClicked = false ;
+        // this.isClicked = false ;
 
         // Initialiser l'écran du marché
         this.ecranMarche = new EcranMarche(this);
@@ -75,11 +75,11 @@ public class GamePanel extends JPanel implements Runnable {
         this.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                    // pour avoir les valeurs de là où on a cliqué
-                    xCurrentCell = e.getX();
-                    yCurrentCell = e.getY();
+                // pour avoir les valeurs de là où on a cliqué
+                xCurrentCell = e.getX();
+                yCurrentCell = e.getY();
 
-                    isClicked = true ;
+                isClicked = true ;
                 
             }
         });
@@ -111,15 +111,15 @@ public class GamePanel extends JPanel implements Runnable {
                 int j = viewCarte.getJCase();
                 
                  
-            // Obtenez la position de la case du marché
-            Point positionMarche = carte.getPositionMarche();
-            int x = positionMarche.getX();
-            int y  = positionMarche.getY();
+                // Obtenez la position de la case du marché
+                Point positionMarche = carte.getPositionMarche();
+                int x = positionMarche.getX();
+                int y  = positionMarche.getY();
 
-            // Vérifiez si le joueur est adjacent à la case du marché
-            boolean adjacent = joueur.getJoueurX() == 1 && joueur.getJoueurY() == y ; 
+                // Vérifiez si le joueur est adjacent à la case du marché
+                boolean adjacent =( joueur.getJoueurX() == x && joueur.getJoueurY() == y+1 )||((joueur.getJoueurX() == x-1 || joueur.getJoueurX() == x+1)&& joueur.getJoueurY()==0);
 
-                if (i == 0 && j == y ){ 
+                if (adjacent&&carte.getCases()[i][j].getType()==2){ 
                     ouvrirEcranMarche(); // Ouvrir l'écran du marché
                 } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null) {
                     menuAction.setVisible(true);
@@ -127,8 +127,6 @@ public class GamePanel extends JPanel implements Runnable {
                     revalidate();
                     repaint();
                 }
-                // Réinitialiser l'état du clic après avoir traité
-                isClicked = false;
             }
             
             this.setFocusable(true);
@@ -201,6 +199,7 @@ public class GamePanel extends JPanel implements Runnable {
     public void fermerEcranMarche() {
         marcheOuvert = false;
         ecranMarche.setVisible(false);
+        isClicked=false ;
         this.setFocusable(true);
         this.requestFocus();
     }

@@ -11,7 +11,7 @@ import java.util.Map;
 import main.Modele.*;
 import main.GamePanel;
 
-public class EcranMarche extends JPanel {
+public class EcranMarche extends Ecran {
     private GamePanel gamePanel;
     private JLabel argentLabel; //pour afficher l'argent
     private JPanel ventePanel; //pour la section Vente
@@ -46,9 +46,10 @@ public class EcranMarche extends JPanel {
         add(mainPanel, BorderLayout.CENTER); // Ajouter le panneau principal au centre
 
         // Bouton pour fermer l'écran
-        JButton fermer = new JButton("Fermer"); 
-        fermer.addActionListener(e -> gamePanel.fermerEcranMarche()); 
-        add(fermer, BorderLayout.SOUTH); // Ajouter le bouton de fermeture en bas
+        add(exitButton,BorderLayout.SOUTH) ;
+        // JButton fermer = new JButton("Fermer"); 
+        // fermer.addActionListener(e -> gamePanel.fermerEcranMarche()); 
+        // add(fermer, BorderLayout.SOUTH); // Ajouter le bouton de fermeture en bas
     }
 
     private void updateVenteSection() {
@@ -143,5 +144,15 @@ public class EcranMarche extends JPanel {
     
     public void updateArgent() {
         argentLabel.setText("Argent: " + gamePanel.getJoueur().getArgent() + " euros");
+    }
+
+    @Override
+    protected String getText() {
+        return "Fermer";
+    }
+
+    @Override
+    protected void exitAction() {
+        gamePanel.fermerEcranMarche() ;
     }
 }

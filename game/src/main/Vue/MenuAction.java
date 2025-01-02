@@ -93,7 +93,6 @@ public class MenuAction extends Ecran{
     public void paintComponent(Graphics g){
         super.paintComponent(g);
         if (gamePanel.getIsClicked()) {
-            
             // juste en changeant le background ça m'affichait un écran noir quand je 
             // changeait la taille de la fenêtre donc :
             Graphics2D g2d = (Graphics2D) g.create();
