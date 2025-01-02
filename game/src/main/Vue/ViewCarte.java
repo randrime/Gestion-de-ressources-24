@@ -98,7 +98,6 @@ public class ViewCarte {
             g.drawLine(x, y, x + cellSize, y);
         }
         
-        // TODO : affichage de traits rouges en trop quand on est à l'extérieur de la map
         g2d.setStroke(new BasicStroke(1));
     }
 

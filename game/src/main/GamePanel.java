@@ -65,11 +65,6 @@ public class GamePanel extends JPanel implements Runnable {
         this.marcheOuvert = false;
         this.add(ecranMarche);
         ecranMarche.setVisible(false);
-
-
-        //pour afficher l'inventaire du joueur (en cours : quand on clique sur une case libre)
-        // this.invMachine = new InvMachine(joueur,this) ;
-        // add(invMachine);
         
         // Pour séléctionner une case
         this.addMouseListener(new MouseAdapter() {
@@ -106,7 +101,7 @@ public class GamePanel extends JPanel implements Runnable {
         while (gameThread != null) {
             this.cellSize = Math.min(getWidth() / viewCarte.getCarte().getLongueur(), getHeight() / viewCarte.getCarte().getLargeur());
             
-            if (isClicked) {
+            if (isClicked && xCurrentCell<cellSize*carte.getLongueur()&&yCurrentCell<cellSize*carte.getLargeur()) {
                 int i = viewCarte.getICase();
                 int j = viewCarte.getJCase();
                 
