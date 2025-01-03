@@ -53,33 +53,32 @@ public class EcranMarche extends Ecran {
 
     private void updateVenteSection() {
         ventePanel.removeAll(); // Vider le panneau avant de le mettre à jour
-        Ressource[][] inventaire = gamePanel.getJoueur().getInvRessources(); // Récupérer l'inventaire des ressources
+        Ressource[] inventaire = gamePanel.getJoueur().getInvRessources(); // Récupérer l'inventaire des ressources
     
         for (int i = 0; i < inventaire.length; i++) {
-            for (int j = 0; j < inventaire[i].length; j++) {
-                Ressource ressource = inventaire[i][j];
-                if (ressource != null) {
-                    JPanel ressourcePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-                    JLabel ressourceLabel = new JLabel(ressource.getNom() + " - Quantité: " + ressource.getQuantite() + " - Prix: " + ressource.getPrix() + " euros");
-                    JButton vendreButton = new JButton("Vendre");
-    
-                    vendreButton.addActionListener(e -> {
-                        int quantiteASoldre = Integer.parseInt(JOptionPane.showInputDialog("Combien voulez-vous vendre de " + ressource.getNom() + "?"));
-                        if (quantiteASoldre > 0 && quantiteASoldre <= ressource.getQuantite()) {
-                            int totalPrix = quantiteASoldre * ressource.getPrix();
-                            gamePanel.getJoueur().setArgent(gamePanel.getJoueur().getArgent() + totalPrix);
-                            ressource.setQuantite(ressource.getQuantite() - quantiteASoldre);
-                            updateArgent(); 
-                            updateVenteSection(); 
-                        } else {
-                            JOptionPane.showMessageDialog(this, "Quantité invalide!", "Erreur", JOptionPane.ERROR_MESSAGE);
-                        }
-                    });
-    
-                    ressourcePanel.add(ressourceLabel);
-                    ressourcePanel.add(vendreButton);
-                    ventePanel.add(ressourcePanel); 
-                }
+            Ressource ressource = inventaire[i];
+            if (ressource != null) {
+                JPanel ressourcePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+                JLabel ressourceLabel = new JLabel(ressource.getNom() + " - Quantité: " + ressource.getQuantite() + " - Prix: " + ressource.getPrix() + " euros");
+                JButton vendreButton = new JButton("Vendre");
+
+                // TODO : quand on tape aucune valeur ça fait des erreurs dans le terminal
+                vendreButton.addActionListener(e -> {
+                    int quantiteASoldre = Integer.parseInt(JOptionPane.showInputDialog("Combien voulez-vous vendre de " + ressource.getNom() + "?"));
+                    if (quantiteASoldre > 0 && quantiteASoldre <= ressource.getQuantite()) {
+                        int totalPrix = quantiteASoldre * ressource.getPrix();
+                        gamePanel.getJoueur().setArgent(gamePanel.getJoueur().getArgent() + totalPrix);
+                        ressource.setQuantite(ressource.getQuantite() - quantiteASoldre);
+                        updateArgent(); 
+                        updateVenteSection(); 
+                    } else {
+                        JOptionPane.showMessageDialog(this, "Quantité invalide!", "Erreur", JOptionPane.ERROR_MESSAGE);
+                    }
+                });
+
+                ressourcePanel.add(ressourceLabel);
+                ressourcePanel.add(vendreButton);
+                ventePanel.add(ressourcePanel); 
             }
         }
         ventePanel.revalidate(); 

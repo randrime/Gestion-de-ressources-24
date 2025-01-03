@@ -1,13 +1,16 @@
 package main.Vue;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
-import java.util.Timer;
 
 import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
 import main.GamePanel;
 import main.Modele.*;
@@ -71,23 +74,48 @@ public interface ViewInventaire {
 
     }
 
-    public static class InvRessource implements ViewInventaire{
+    public static class InvRessource extends JPanel implements ViewInventaire{
 
-        private Ressource[][] ressources ;
+        private Ressource[] ressources ;
         private ViewRessource viewRessource ;
-        private Joueur joueur ;
-        private GamePanel gamePanel ;
         
         public InvRessource(GamePanel gamePanel){
-            this.gamePanel = gamePanel ;
-            this.joueur = gamePanel.getJoueur() ;
-            this.ressources = joueur.getInvRessources() ;
+            this.ressources = gamePanel.getJoueur().getInvRessources() ;
             this.viewRessource = new ViewRessource() ;
+            gamePanel.getJoueur().addRessource(new Pomme("pomme",2,1)) ;
+            gamePanel.getJoueur().addRessource(new Pomme("pomme",2,1)) ;
+            gamePanel.getJoueur().addRessource(new Pomme("pomme",2,1)) ;
+            gamePanel.getJoueur().addRessource(new Pomme("pomme",2,1)) ;
+
+            
+            for (Ressource ressource : ressources) {
+                if (ressource != null) {
+                    
+                    JPanel imagePanel = createImagePanel(ressource);
+                    add(imagePanel); 
+                } 
+            }
         }
 
+        private JPanel createImagePanel(Ressource ressource) {
+            JPanel panel = new JPanel(new BorderLayout());
+            panel.setPreferredSize(new Dimension(50, 50));
 
-        public void draw(NavBar navBar){
+            JPanel imagePanel = new JPanel() {
+                @Override
+                protected void paintComponent(Graphics g) {
+                    super.paintComponent(g);
+                    viewRessource.drawRessources(g, ressource, this);
+                }
+            };
+            imagePanel.setPreferredSize(new Dimension(50, 50));
 
+            JLabel quantityLabel = new JLabel("x" + ressource.getQuantite(), SwingConstants.CENTER);
+
+            panel.add(imagePanel, BorderLayout.CENTER);
+            panel.add(quantityLabel, BorderLayout.SOUTH);
+
+            return panel;
         }
 
 

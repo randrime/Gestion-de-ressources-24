@@ -5,9 +5,11 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.HashMap;
 import javax.imageio.ImageIO;
+import javax.swing.JPanel;
 
 import main.Modele.Carte;
 import main.Modele.Ressource;
+import main.Modele.RessourceDeBase;
 
 public class ViewRessource {
     private HashMap<String, BufferedImage> images; // Stocke les images par ressource
@@ -67,5 +69,21 @@ public class ViewRessource {
                 }
             }
         }
+    }
+
+    public void drawRessources(Graphics g, Ressource temp, JPanel panel) {
+        if (temp instanceof RessourceDeBase) {
+            String ressourceClassName = temp.getClass().getSimpleName();
+            BufferedImage ressourceImage = images.get(ressourceClassName);
+            if (ressourceImage != null) {
+                g.drawImage(ressourceImage, 0, 0, panel.getWidth(), panel.getHeight(), null);
+            } else {
+                System.err.println("Image non trouvée pour la ressource : " + ressourceClassName);
+            }
+        } else {
+            // TODO : image des RecetteRessource
+            System.out.println("pas encore d'image");
+        }
+        
     }
 }

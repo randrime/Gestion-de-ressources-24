@@ -24,7 +24,7 @@ public abstract class Machine implements TypeCase {
 
     protected ConfigMachine[] configuration;
     protected Ressource[][] stockage;
-    protected Ressource[][] invRessourceJoueur;
+    protected Ressource[] invRessourceJoueur;
 
     public Machine(Joueur j){
         this.invRessourceJoueur = j.getInvRessources() ;

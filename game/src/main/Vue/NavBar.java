@@ -5,19 +5,12 @@ import java.io.File;
 import javax.swing.*;
 
 import main.GamePanel;
-import main.Modele.Joueur;
-import main.Vue.ViewInventaire.InvRessource;
 
 public class NavBar extends Ecran {
     // Pour afficher les boutons
     private JPanel buttonPanel;
     private JButton inventaire;
     private JButton save;
-    
-    // Pour afficher l'inventaire (en cours)
-    private JPanel inventaireJoueur ;
-    private Joueur joueur ;
-    private InvRessource invRessource ;
 
     // Pour l'action listenener de exitbouton
     private MenuPrincipal mp ;
@@ -32,7 +25,6 @@ public class NavBar extends Ecran {
         // Pour l'action listenener de exitbouton
         this.mp = menuPrincipal ;
         this.gamePanel = gamePanel ;
-        this.invRessource = new InvRessource(gamePanel);
 
         // Pour pouvoir ajouter des espaces à gauche et à droite des boutons
         // On met les boutons dans un JPanel
@@ -48,6 +40,7 @@ public class NavBar extends Ecran {
 
         // Ajout des évènements
         inventaire.addActionListener(e->{
+            
             gamePanel.getEcranInvCraft().setVisible(true);
         });
 

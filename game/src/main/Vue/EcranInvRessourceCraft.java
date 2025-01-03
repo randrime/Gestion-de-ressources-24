@@ -15,11 +15,15 @@ public class EcranInvRessourceCraft extends Ecran{
     private GamePanel gamePanel ;
 
     public EcranInvRessourceCraft(GamePanel gamePanel){
+        this.gamePanel = gamePanel ;
         this.invRessource = new InvRessource(gamePanel) ;
         this.ecranRecette = new EcranRecette() ;
 
         this.setOpaque(false );
         setVisible(false);
+
+        add(invRessource) ;
+        add(exitButton) ;
 
         gamePanel.addComponentListener(new ComponentAdapter() {
             @Override
@@ -51,7 +55,7 @@ public class EcranInvRessourceCraft extends Ecran{
 
     @Override
     protected void exitAction() {
-
+        this.setVisible(false);
     }
 
 }

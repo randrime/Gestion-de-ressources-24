@@ -4,7 +4,7 @@ public class Joueur {
     private String pseudo ; 
     private int joueurX;
     private int joueurY;
-    private Ressource[][] inventaire ; 
+    private Ressource[] inventaire ; 
     private Machine[] machines ;
     private int argent ; 
 
@@ -13,7 +13,7 @@ public class Joueur {
         this.joueurX = x;
         this.joueurY = y;
         this.argent = argent ; 
-        this.inventaire = new Ressource[50][50];
+        this.inventaire = new Ressource[50];
         this.machines = new Machine[15] ;
         
     }
@@ -31,11 +31,9 @@ public class Joueur {
     // Ajout d'une ressource à l'inventaire
     public <T extends Ressource> void addInventaire(T ressource){
         for (int i = 0; i < inventaire.length; i++) {
-            for (int j = 0; j < inventaire[i].length; j++) {
-                if (inventaire[i][j]==null) {
-                    inventaire[i][j] = ressource;
-                    return ;
-                }
+            if (inventaire[i]==null) {
+                inventaire[i] = ressource;
+                return ;
             }
         }
     }
@@ -45,7 +43,7 @@ public class Joueur {
     public int getJoueurX() {return this.joueurX ;}
     public int getJoueurY() {return this.joueurY ;}
     public int getArgent(){return this.argent; }
-    public Ressource[][] getInvRessources() {return this.inventaire ;}
+    public Ressource[] getInvRessources() {return this.inventaire ;}
     public Machine[] getInvMachines(){ return this.machines ; }
     
 
@@ -61,6 +59,45 @@ public class Joueur {
                 return ;
             }
         }
+    }
+
+    public int rmRessource(Ressource temp) {
+        for (int i = 0; i < inventaire.length; i++) {
+            if (inventaire[i].equals(temp)) {
+                inventaire[i].setQuantite(inventaire[i].getQuantite()-1);
+                if (inventaire[i].getQuantite()==0) {
+                    inventaire[i] = null ;
+                }
+                return inventaire[i].getQuantite();
+            }
+        }
+        return - 1;
+    }
+
+    public void addRessource(Ressource ressource) {
+        if (isRessource(ressource)) {
+            for (int i = 0; i < inventaire.length; i++) {
+                if (inventaire[i].equals(ressource)) {
+                    inventaire[i].setQuantite(inventaire[i].getQuantite()+1);
+                    return ;
+                }
+            }         
+        }
+        for (int i = 0; i < inventaire.length; i++) {
+            if (inventaire[i]==null) {
+                inventaire[i] = ressource ;
+                return ;
+            }
+        } 
+    }
+
+    public boolean isRessource(Ressource ressource){
+        for (int i = 0; i < inventaire.length; i++) {
+            if (inventaire[i]!=null && inventaire[i].equals(ressource)) {
+                return true ;
+            }
+        }
+        return false ;
     }
 
 }

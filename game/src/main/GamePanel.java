@@ -137,11 +137,13 @@ public class GamePanel extends JPanel implements Runnable {
 
                 if (adjacent&&carte.getCases()[i][j].getTypeCase() instanceof CaseMarche){ 
                     ouvrirEcranMarche(); // Ouvrir l'écran du marché
-                } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null && carte.getCases()[i][j].getTypeCase()==null) {
+                } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null && invRessourceCraft.isVisible()==false) {
                     menuAction.setVisible(true);
                     this.setFocusable(false);
                     revalidate();
                     repaint();
+                } else {
+                    isClicked = false ;
                 }
             }
             
@@ -298,6 +300,6 @@ public class GamePanel extends JPanel implements Runnable {
     public Joueur getJoueur() { return this.joueur ;}
     public ViewCarte getViewCarte(){ return this.viewCarte ;}
     public Carte getCarte(){ return this.carte;  }
-    public JPanel getEcranInvCraft() { return this.invRessourceCraft ;}
+    public EcranInvRessourceCraft getEcranInvCraft() { return this.invRessourceCraft ;}
 
 }
