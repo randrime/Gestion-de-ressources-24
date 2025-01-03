@@ -71,7 +71,7 @@ public interface ViewInventaire {
 
     }
 
-    public static class InvRessource extends Ecran implements ViewInventaire{
+    public static class InvRessource implements ViewInventaire{
 
         private Ressource[][] ressources ;
         private ViewRessource viewRessource ;

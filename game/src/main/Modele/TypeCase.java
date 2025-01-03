@@ -1,9 +1,9 @@
 package main.Modele;
 
-public class TypeCase {
+public interface TypeCase {
 
-    public static class CaseDepart extends TypeCase{
+    public static class CaseDepart implements TypeCase{
 
     }
-    
-}
+
+} 

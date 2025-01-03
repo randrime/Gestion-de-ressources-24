@@ -10,7 +10,7 @@ public class Carte {
     private Case[][] cases ; 
     private Point positionDepart ; 
     private Point positionMarche ; 
-    private List<Ressource> ressourcesDeBase;
+    private List<RessourceDeBase> ressourcesDeBase;
 
     public Carte(int largeur, int longueur){
         this.largeur = largeur ; 
@@ -135,6 +135,6 @@ public class Carte {
     }
 
     //-----------------GETTERS-------------
-    public List<Ressource> getRessourcesDeBase(){return this.ressourcesDeBase;}
+    public List<RessourceDeBase> getRessourcesDeBase(){return this.ressourcesDeBase;}
     
 }

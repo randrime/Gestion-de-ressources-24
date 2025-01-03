@@ -2,7 +2,7 @@ package main.Modele;
 
 import java.util.Random;
 
-public abstract class Machine extends TypeCase {
+public abstract class Machine implements TypeCase {
 
     protected enum ConfigMachine{
         XL("XL"),

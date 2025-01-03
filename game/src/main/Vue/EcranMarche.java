@@ -90,10 +90,10 @@ public class EcranMarche extends Ecran {
         achatPanel.removeAll(); // Vider le panneau avant de le mettre à jour
     
         // Récupérer les ressources de base depuis la carte
-        List<Ressource> ressourcesDisponibles = gamePanel.getCarte().getRessourcesDeBase();
+        List<RessourceDeBase> ressourcesDisponibles = gamePanel.getCarte().getRessourcesDeBase();
     
         // Créer une map pour regrouper les ressources par nom
-        Map<String, Ressource> ressourcesRegroupees = new HashMap<>();
+        Map<String, RessourceDeBase> ressourcesRegroupees = new HashMap<>();
     
         Random rand = new Random();
     

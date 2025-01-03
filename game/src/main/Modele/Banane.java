@@ -1,6 +1,6 @@
 package main.Modele;
 
-public class Banane extends Ressource {
+public class Banane extends RessourceDeBase {
     
      public Banane(String nom, int quantite, int prix) {
         super(nom, quantite, 10);
