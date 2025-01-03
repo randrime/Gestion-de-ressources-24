@@ -8,24 +8,7 @@ import java.util.ArrayList;
 
 import javax.swing.*;
 import main.GamePanel;
-import main.Modele.Ananas;
-import main.Modele.Banane;
-import main.Modele.Carte;
-import main.Modele.Case;
-import main.Modele.CaseMarche;
-import main.Modele.CocktailMaker;
-import main.Modele.DropCollector;
-import main.Modele.Fraise;
-import main.Modele.FruitMixer;
-import main.Modele.FruitPicker;
-import main.Modele.JamFactory;
-import main.Modele.Joueur;
-import main.Modele.Machine;
-import main.Modele.Pasteque;
-import main.Modele.Pomme;
-import main.Modele.Ressource;
-import main.Modele.TypeCase;
-import main.Modele.TypeCase.CaseDepart;
+import main.Modele.*;
 
 public class EcranHandler{
     protected static JFrame gameFrame = new JFrame("Titre du jeu");
@@ -169,7 +152,7 @@ public void loadSavedGame(BufferedReader reader) throws IOException {
                     if (parts[0].equals("Case")) {
                         nouvelleCarte.getCases()[i][j].setTypeCase(null); 
                     } else if (parts[0].equals("CaseDepart")) {
-                        nouvelleCarte.getCases()[i][j].setTypeCase(new CaseDepart());
+                        nouvelleCarte.getCases()[i][j].setTypeCase(new TypeCase.CaseDepart());
                     } else if (parts[0].equals("CaseMarche")) {
                         nouvelleCarte.getCases()[i][j].setTypeCase(new CaseMarche());
                     } else if (parts[0].equals("Machine")) {

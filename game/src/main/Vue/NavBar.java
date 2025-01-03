@@ -15,7 +15,7 @@ public class NavBar extends Ecran {
     private JButton save;
     
     // Pour afficher l'inventaire (en cours)
-    private JPanel inventairePanel ;
+    private JPanel inventaireJoueur ;
     private Joueur joueur ;
     private InvRessource invRessource ;
 
@@ -32,6 +32,7 @@ public class NavBar extends Ecran {
         // Pour l'action listenener de exitbouton
         this.mp = menuPrincipal ;
         this.gamePanel = gamePanel ;
+        this.invRessource = new InvRessource(gamePanel);
 
         // Pour pouvoir ajouter des espaces à gauche et à droite des boutons
         // On met les boutons dans un JPanel
@@ -46,7 +47,9 @@ public class NavBar extends Ecran {
 
 
         // Ajout des évènements
+        inventaire.addActionListener(e->{
 
+        });
 
         // Définir une taille fixe pour tous les boutons
         Dimension buttonSize = new Dimension(150, 40);

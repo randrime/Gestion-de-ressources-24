@@ -71,12 +71,23 @@ public interface ViewInventaire {
 
     }
 
-    public static class InvRessource implements ViewInventaire{
+    public static class InvRessource extends Ecran implements ViewInventaire{
 
-        // private Ressource[][] ressources ;
+        private Ressource[][] ressources ;
+        private ViewRessource viewRessource ;
+        private Joueur joueur ;
+        private GamePanel gamePanel ;
         
-        public InvRessource(Joueur j){
-            // this.ressources = j.getInvRessources() ;
+        public InvRessource(GamePanel gamePanel){
+            this.gamePanel = gamePanel ;
+            this.joueur = gamePanel.getJoueur() ;
+            this.ressources = joueur.getInvRessources() ;
+            this.viewRessource = new ViewRessource() ;
+        }
+
+
+        public void draw(NavBar navBar){
+
         }
 
 
