@@ -6,6 +6,7 @@ import java.awt.event.MouseEvent;
 import javax.swing.* ;
 import main.Modele.*;
 import main.Modele.Point;
+import main.Vue.EcranInvRessourceCraft;
 import main.Vue.EcranMarche;
 import main.Vue.MenuAction;
 import main.Vue.ViewCarte;
@@ -23,6 +24,8 @@ public class GamePanel extends JPanel implements Runnable {
 
     private MenuAction menuAction ;
     private boolean isClicked ;
+
+    private EcranInvRessourceCraft invRessourceCraft ;
 
     // Pour avoir la position de là où la souris a cliqué 
     // (par défaut -1 = en dehors de la carte)
@@ -298,5 +301,6 @@ public class GamePanel extends JPanel implements Runnable {
     public Joueur getJoueur() { return this.joueur ;}
     public ViewCarte getViewCarte(){ return this.viewCarte ;}
     public Carte getCarte(){ return this.carte;  }
+    public JPanel getEcranInvCraft() { return this.invRessourceCraft ;}
 
 }

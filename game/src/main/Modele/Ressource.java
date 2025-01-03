@@ -21,7 +21,4 @@ public abstract class Ressource{
         this.quantite = quantite ;
     }
 
-    // -------- MÉTHODES -------
-    public abstract void recolter();
-
 }

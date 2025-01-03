@@ -41,14 +41,14 @@ public class NavBar extends Ecran {
         buttonPanel.setOpaque(false);  // Rend le panel des boutons transparent
 
         // Initialisation des boutons
-        inventaire = new JButton("Inventaire");
+        inventaire = new JButton("Inventaire et Craft");
         save = new JButton("Sauvegarder");
         save.addActionListener(e -> mp.saveGame());
 
 
         // Ajout des évènements
         inventaire.addActionListener(e->{
-
+            gamePanel.getEcranInvCraft().setVisible(true);
         });
 
         // Définir une taille fixe pour tous les boutons
