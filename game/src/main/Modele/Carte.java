@@ -76,7 +76,7 @@ public class Carte {
         int x ; 
         int y ; 
 
-        for (Ressource ressource : ressourcesDeBase){
+        for (RessourceDeBase ressource : ressourcesDeBase){
             for (int i=0 ; i<3 ; i++){ // 3exemplaires de chaque ressource de base 
                 boolean placee = false ; 
                 while(!placee){

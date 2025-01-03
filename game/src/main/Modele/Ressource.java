@@ -1,6 +1,6 @@
 package main.Modele ;
 
-public abstract class Ressource implements TypeCase{
+public abstract class Ressource{
     private String nom ; 
     private int quantite ; 
     private int prix ; 

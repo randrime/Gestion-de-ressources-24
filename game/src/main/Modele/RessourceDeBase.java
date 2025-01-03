@@ -1,6 +1,6 @@
 package main.Modele;
 
-public class RessourceDeBase extends Ressource {
+public class RessourceDeBase extends Ressource implements TypeCase{
 
     public RessourceDeBase(String nom, int quantite, int prix){
         super(nom, quantite, prix) ;

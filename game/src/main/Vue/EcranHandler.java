@@ -103,8 +103,8 @@ public class EcranHandler{
             if (caseActuelle.getTypeCase() instanceof Machine ) {
                 writer.println("Machine:" + i + "," + j + "," + caseActuelle.getTypeCase().getClass().getSimpleName());
             }
-            if (caseActuelle.getTypeCase() instanceof Ressource) {
-                Ressource caseRessource = (Ressource) caseActuelle.getTypeCase();
+            if (caseActuelle.getTypeCase() instanceof RessourceDeBase) {
+                RessourceDeBase caseRessource = (RessourceDeBase) caseActuelle.getTypeCase();
                 writer.println("Ressource:" + i + "," + j + "," + caseRessource.getNom() );
             }
             if (caseActuelle.getTypeCase() instanceof CaseMarche) {
@@ -194,7 +194,7 @@ private Machine createMachine(String machineName) {
 }
 
 
-private Ressource createRessource(String ressourceName) {
+private RessourceDeBase createRessource(String ressourceName) {
     switch (ressourceName) {
         case "fraise":
             return new Fraise("fraise", 1, 4);
