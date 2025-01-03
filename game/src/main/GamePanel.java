@@ -61,46 +61,45 @@ public class GamePanel extends JPanel implements Runnable {
     private void initialisation(){
           
         //Pour le colorier le gamePanel
-           setBackground(new Color(137, 200, 250));
-           this.setLayout(null);
-          //position du joueur par défaut : au centre de la carte
-           this.joueur = new Joueur("slay", carte.getLongueur() / 2, carte.getLargeur() / 2, 1, 0) ;
-           this.viewJoueur = new ViewJoueur(joueur);
+        setBackground(new Color(137, 200, 250));
+        this.setLayout(null);
+        //position du joueur par défaut : au centre de la carte
+        this.joueur = new Joueur("slay", carte.getLongueur() / 2, carte.getLargeur() / 2, 1, 0) ;
+        this.viewJoueur = new ViewJoueur(joueur);
            
-          // Initialisation du clavier
-          this.clavier = new KeyHandler();
-          this.addKeyListener(clavier);
-          this.setFocusable(true);
-          this.requestFocusInWindow();
+        // Initialisation du clavier
+        this.clavier = new KeyHandler();
+        this.addKeyListener(clavier);
+        this.setFocusable(true);
+        this.requestFocusInWindow();
   
-          // Initialisation du menu d'action
-          this.menuAction = new MenuAction(this);
-          add(menuAction);
-          // this.isClicked = false ;
-  
-          // Initialiser l'écran du marché
-          this.ecranMarche = new EcranMarche(this);
-          this.marcheOuvert = false;
-          this.add(ecranMarche);
-          ecranMarche.setVisible(false);
-  
-  
-          //pour afficher l'inventaire du joueur (en cours : quand on clique sur une case libre)
-          // this.invMachine = new InvMachine(joueur,this) ;
-          // add(invMachine);
+        // Initialisation du menu d'action
+        this.menuAction = new MenuAction(this);
+        add(menuAction);
           
-          // Pour séléctionner une case
-          this.addMouseListener(new MouseAdapter() {
-              @Override
-              public void mouseClicked(MouseEvent e) {
-                  // pour avoir les valeurs de là où on a cliqué
-                  xCurrentCell = e.getX();
-                  yCurrentCell = e.getY();
+        // Initialisation de l'écran de caft et inventaire :
+        this.invRessourceCraft = new EcranInvRessourceCraft(this) ;
+        add(invRessourceCraft) ;
   
-                  isClicked = true ;
-                  
-              }
-          });
+        // Initialiser l'écran du marché
+        this.ecranMarche = new EcranMarche(this);
+        this.marcheOuvert = false;
+        this.add(ecranMarche);
+        ecranMarche.setVisible(false);
+          
+        // Pour séléctionner une case
+        this.addMouseListener(new MouseAdapter() {
+            @Override
+                public void mouseClicked(MouseEvent e) {
+                    // pour avoir les valeurs de là où on a cliqué
+                    if (!isClicked) {
+                        xCurrentCell = e.getX();
+                        yCurrentCell = e.getY();
+        
+                        isClicked = true ;
+                    }
+                }
+        });
     }
 
     @Override
@@ -227,14 +226,21 @@ public class GamePanel extends JPanel implements Runnable {
         if (carte.getCases()[iCase][jCase].getTypeCase() != null) {
             return false; 
         }
+
+        // les bornes d'où on explore
+        int startI = Math.max(0, iCase - 1); 
+        int endI = Math.min(carte.getLargeur() - 1, iCase + 1); 
+        int startJ = Math.max(0, jCase - 1);
+        int endJ = Math.min(carte.getLongueur() - 1, jCase + 1);
+
         // Si c'est une machine récolteuse 
-        if (temp instanceof Machine.Recolteuse && isRecolteuseAdjacent(iCase, jCase)) {
+        if (temp instanceof Machine.Recolteuse && isRecolteuseAdjacent(startI,endI,startJ,endJ)) {
             // si c'est dropCollector et qu'il ya des pommes ou des bananes autour
-            if (temp instanceof DropCollector && isPommeOrBanane(iCase, jCase)) {
+            if (temp instanceof DropCollector && isPommeOrBanane(startI,endI,startJ,endJ)) {
                 this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
                 return true ;
             }
-            if (temp instanceof FruitPicker && isFraisePastequeAnanas(iCase, jCase)) {
+            if (temp instanceof FruitPicker && isFraisePastequeAnanas(startI,endI,startJ,endJ)) {
                 this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
                 return true ;
             }
@@ -247,12 +253,9 @@ public class GamePanel extends JPanel implements Runnable {
         return false ;
     }
 
-    private boolean isFraisePastequeAnanas(int iCase, int jCase){
-        if (carte.getCases()[iCase][jCase].getTypeCase() != null) {
-            return false; 
-        }
-        for (int i = iCase - 1 ; i <= iCase+1; i++) {
-            for (int j = jCase - 1; j <= jCase+1; j++) {
+    private boolean isFraisePastequeAnanas(int startI,int endI, int startJ, int endJ){
+        for (int i = startI ; i <= endI; i++) {
+            for (int j = startJ; j <= endJ; j++) {
                 if (carte.getCases()[i][j].getTypeCase() instanceof Fraise || carte.getCases()[i][j].getTypeCase() instanceof Pasteque || carte.getCases()[i][j].getTypeCase() instanceof Ananas) {
                     return true ;
                 }
@@ -264,12 +267,9 @@ public class GamePanel extends JPanel implements Runnable {
 
 
 
-    private boolean isPommeOrBanane(int iCase, int jCase){
-        if (carte.getCases()[iCase][jCase].getTypeCase() != null) {
-            return false; 
-        }
-        for (int i = iCase - 1 ; i <= iCase+1; i++) {
-            for (int j = jCase - 1; j <= jCase+1; j++) {
+    private boolean isPommeOrBanane(int startI,int endI, int startJ, int endJ){
+        for (int i = startI ; i <= endI; i++) {
+            for (int j = startJ; j <= endJ; j++) {
                 if (carte.getCases()[i][j].getTypeCase() instanceof Pomme || carte.getCases()[i][j].getTypeCase() instanceof Banane) {
                     return true ;
                 }
@@ -278,12 +278,9 @@ public class GamePanel extends JPanel implements Runnable {
         return false ;
     }
 
-    private boolean isRecolteuseAdjacent(int iCase, int jCase){
-        if (carte.getCases()[iCase][jCase].getTypeCase() != null || carte.getCases()[iCase][jCase].getTypeCase() != null) {
-            return false; 
-        }
-        for (int i = iCase - 1 ; i <= iCase+1; i++) {
-            for (int j = jCase - 1; j <= jCase+1; j++) {
+    private boolean isRecolteuseAdjacent(int startI,int endI, int startJ, int endJ){
+        for (int i = startI ; i <= endI; i++) {
+            for (int j = startJ; j <= endJ; j++) {
                 if (carte.getCases()[i][j].getTypeCase() instanceof Ressource) {
                     return true ;
                 }

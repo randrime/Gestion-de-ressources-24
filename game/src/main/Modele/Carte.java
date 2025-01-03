@@ -66,7 +66,6 @@ public class Carte {
     public Point placerCaseMarche(){
         int x =  positionDepart.getX() ; // aligné à la case de départ 
         int y = 0 ; 
-        System.out.println(x);System.out.println(y);
         cases[y][x].setTypeCase(new CaseMarche());
         positionMarche = new Point(x, y); 
         return positionMarche ;
@@ -86,7 +85,6 @@ public class Carte {
                     y = rand.nextInt(largeur); 
 
                     //vérifier si la case est vide
-                    System.out.println(cases[0][14].getTypeCase() instanceof CaseMarche );
                     if(cases[y][x].getTypeCase() == null){
                         cases[y][x].setTypeCase(ressource); 
                         placee = true ; 
