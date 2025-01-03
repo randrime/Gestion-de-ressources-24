@@ -68,7 +68,7 @@ public class EcranMachineConfig extends JFrame {
                 ((FruitPicker) machine).setRessource(new Ananas("Ananas", 10, 7)); 
                 dispose(); 
             });
-            add(pastequeButton);
+            add(ananasButton);
 
             //Bouton annuler: 
             JButton cancelButton = new JButton("Annuler");
