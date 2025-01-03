@@ -4,6 +4,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 
+import main.Modele.TypeCase.CaseDepart;
+
 public class Carte {
     private int largeur ; 
     private int longueur ; 
@@ -77,7 +79,7 @@ public class Carte {
         int y ; 
 
         for (RessourceDeBase ressource : ressourcesDeBase){
-            for (int i=0 ; i<3 ; i++){ // 3exemplaires de chaque ressource de base 
+            for (int i=0 ; i<3 ; i++){ // 3 exemplaires de chaque ressource de base 
                 boolean placee = false ; 
                 while(!placee){
                     // placer de manière aléatoire 
@@ -121,7 +123,8 @@ public class Carte {
                         for (int[] adjDir : directions) {
                             int adjX = newX + adjDir[0];
                             int adjY = newY + adjDir[1];
-                            if (adjX >= 0 && adjX < largeur && adjY >= 0 && adjY < longueur && !visitee[adjX][adjY]) {
+                            if (adjX >= 0 && adjX < largeur && adjY >= 0 && adjY < longueur && !visitee[adjX][adjY] 
+                                && !(cases[adjX][adjY].getTypeCase() instanceof CaseMarche && !(cases[adjX][adjY].getTypeCase() instanceof CaseDepart) )) {
                                 cases[adjX][adjY].setTypeCase(null); // case vide
                                 visitee[adjX][adjY] = true;
                                 liste.add(new Point(adjX, adjY));
