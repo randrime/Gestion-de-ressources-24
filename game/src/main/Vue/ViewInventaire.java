@@ -5,10 +5,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
-import java.util.Timer;
-
 import javax.swing.JButton;
-
 import main.GamePanel;
 import main.Modele.*;
 

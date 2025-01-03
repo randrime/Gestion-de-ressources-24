@@ -6,10 +6,11 @@ import java.awt.event.MouseEvent;
 import javax.swing.* ;
 import main.Modele.*;
 import main.Modele.Point;
+import main.Vue.EcranMachineConfig;
 import main.Vue.EcranMarche;
 import main.Vue.MenuAction;
 import main.Vue.ViewCarte;
-import main.Vue.ViewJoueur;
+import main.Vue.ViewJoueur; 
 
 public class GamePanel extends JPanel implements Runnable {
 
@@ -228,21 +229,25 @@ public class GamePanel extends JPanel implements Runnable {
         if (temp instanceof Machine.Recolteuse && isRecolteuseAdjacent(iCase, jCase)) {
             // si c'est dropCollector et qu'il ya des pommes ou des bananes autour
             if (temp instanceof DropCollector && isPommeOrBanane(iCase, jCase)) {
-                this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+                this.carte.getCases()[iCase][jCase].setTypeCase(temp) ; //ouvrir l'écran de configuration
+                new EcranMachineConfig(temp).setVisible(true);
                 return true ;
-            }
-            if (temp instanceof FruitPicker && isFraisePastequeAnanas(iCase, jCase)) {
+            }else if (temp instanceof FruitPicker && isFraisePastequeAnanas(iCase, jCase)) {
                 this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+                new EcranMachineConfig(temp).setVisible(true); //ouvrir l'écran de configuration
                 return true ;
-            }
+            }else{
             return false ;
+            }
         } 
         if (temp instanceof Machine.Usine ) {
             this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+            new EcranMachineConfig(temp).setVisible(true);  //ouvrir l'écran de configuration
             return true ;
         }
         return false ;
     }
+
 
     private boolean isFraisePastequeAnanas(int iCase, int jCase){
         if (carte.getCases()[iCase][jCase].getTypeCase() != null) {
