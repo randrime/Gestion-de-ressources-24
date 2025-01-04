@@ -150,6 +150,7 @@ public class GamePanel extends JPanel implements Runnable {
                 if (adjacentMarche&&carte.getCases()[i][j].getTypeCase() instanceof CaseMarche){ 
                     ouvrirEcranMarche(); // Ouvrir l'écran du marché
                 } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null && invRessourceCraft.isVisible()==false) {
+                    System.out.println(carte.getCases()[i][j].getTypeCase());
                     menuAction.setVisible(true);
                     this.setFocusable(false);
                     revalidate();
@@ -205,7 +206,7 @@ public class GamePanel extends JPanel implements Runnable {
         }
     
         // Vérifier si la nouvelle position est une case vide
-        if (carte.getCases()[newY][newX].getTypeCase()==null && carte.getCases()[newY][newX].getTypeCase() == null || (newX == carte.getLongueur() / 2 && newY == carte.getLargeur() / 2)){
+        if (carte.getCases()[newY][newX].getTypeCase()==null || (newX == carte.getLongueur() / 2 && newY == carte.getLargeur() / 2)){
             joueur.setJoueurX(newX);
             joueur.setJoueurY(newY);
         }
