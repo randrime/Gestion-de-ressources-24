@@ -1,7 +1,7 @@
 package main.Vue;
 
-import javax.swing.JButton;
-
+import java.awt.*;
+import javax.swing.*;
 import main.GamePanel;
 import main.Modele.Joueur;
 import main.Modele.Machine;
@@ -10,42 +10,57 @@ import main.Modele.Ressource;
 public class EcranInventaireRecolteuse extends EcranInventaireMachine {
     public EcranInventaireRecolteuse(GamePanel gamePanel, Machine.Recolteuse recolteuse, Joueur joueur) {
         super(gamePanel, recolteuse, joueur);
-
-        // Afficher l'inventaire de la récolteuse
-        Ressource[] inventory = recolteuse.getInventory();
-        for (Ressource ressource : inventory) {
-            if (ressource != null) {
-                // Créer un bouton pour chaque ressource
-                JButton ressourceButton = new JButton(ressource.getNom());
-                ressourceButton.addActionListener(e -> {
-                    // Transférer la ressource de la machine au joueur
-                    joueur.addRessource(ressource);
-                    recolteuse.removeFromInventory(ressource);
-                    updateInventoryDisplay();
-                });
-                add(ressourceButton);
-            }
-        }
+        initializeUI(); // Initialiser l'interface utilisateur
     }
 
-    private void updateInventoryDisplay() {
-        removeAll();
-        
+    @Override
+    protected void initializeUI() {
+        setLayout(new BorderLayout());
+        setBackground(new Color(200, 220, 255)); // Couleur de fond claire pour une meilleure visibilité
+
+        // Panneau de titre
+        JPanel titlePanel = new JPanel();
+        titlePanel.setOpaque(false);
+        JLabel titleLabel = new JLabel("Inventaire de la Récolteuse", SwingConstants.CENTER);
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        titlePanel.add(titleLabel);
+        add(titlePanel, BorderLayout.NORTH); // Ajouter le panneau de titre en haut
+
+        // Panneau d'inventaire
+        JPanel inventoryPanel = new JPanel();
+        inventoryPanel.setLayout(new GridLayout(0, 1)); // Disposition verticale pour les boutons de ressources
+        inventoryPanel.setOpaque(false); // Fond transparent
+
         Ressource[] inventory = ((Machine.Recolteuse) machine).getInventory();
         for (Ressource ressource : inventory) {
             if (ressource != null) {
-                JButton ressourceButton = new JButton(ressource.getNom() + " x" + ressource.getQuantite());
+                JButton ressourceButton = new JButton(ressource.getNom() + " (x" + ressource.getQuantite() + ")");
                 ressourceButton.addActionListener(e -> {
+                    // Transférer la ressource de la machine au joueur
                     joueur.addRessource(ressource);
                     ((Machine.Recolteuse) machine).removeFromInventory(ressource);
-                    updateInventoryDisplay();
+                    updateInventoryDisplay(); // Mettre à jour l'affichage de l'inventaire
                 });
-                add(ressourceButton);
+                inventoryPanel.add(ressourceButton); // Ajouter le bouton au panneau d'inventaire
             }
         }
-        
-        revalidate();
-        repaint();
+
+        add(inventoryPanel, BorderLayout.CENTER); // Ajouter le panneau d'inventaire au centre
+
+        // Bouton de sortie
+        JButton exitButton = new JButton("Fermer");
+        exitButton.addActionListener(e -> dispose()); // Fermer la fenêtre de dialogue
+        add(exitButton, BorderLayout.SOUTH); // Ajouter le bouton de sortie en bas
+
+        setSize(600, 400); // Définir une taille plus grande pour la fenêtre (largeur x hauteur)
+        setLocationRelativeTo(gamePanel); // Centrer la fenêtre par rapport au panneau de jeu
+        setVisible(true); // Afficher la fenêtre de dialogue
     }
-    
+
+    private void updateInventoryDisplay() {
+        removeAll(); // Effacer les composants précédents
+        initializeUI(); // Réinitialiser l'interface utilisateur pour rafraîchir l'affichage
+        revalidate(); // Rafraîchir la disposition
+        repaint(); // Redessiner le panneau
+    }
 }

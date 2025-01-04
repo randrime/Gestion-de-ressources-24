@@ -33,6 +33,7 @@ public class EcranMachineConfig extends JFrame {
             bananeButton.addActionListener(e -> {
                 Ressource ressource = new Banane("Banane", 1, 5);
                 ((Machine.Recolteuse) machine).addToInventory(ressource);
+                dispose(); 
             });
             add(bananeButton);
             

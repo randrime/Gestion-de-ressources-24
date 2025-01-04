@@ -1,26 +1,29 @@
 package main.Vue;
 
+import javax.swing.*;
 import main.GamePanel;
 import main.Modele.Joueur;
 import main.Modele.Machine;
 
-public class EcranInventaireMachine extends Ecran {
+public abstract class EcranInventaireMachine extends JDialog {
+    protected GamePanel gamePanel;
     protected Machine machine;
     protected Joueur joueur;
-    private GamePanel gamePanel;
 
     public EcranInventaireMachine(GamePanel gamePanel, Machine machine, Joueur joueur) {
+        this.gamePanel = gamePanel;
         this.machine = machine;
         this.joueur = joueur;
-        this.gamePanel = gamePanel; 
+
+        setTitle("Inventaire de la Machine");
+        setSize(400, 300);
+        setLocationRelativeTo(gamePanel);
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        setLayout(new BoxLayout(getContentPane(), BoxLayout.Y_AXIS));
+
+        initializeUI();
     }
 
-    @Override
-    protected String getText() {
-        return "Fermer";
-    }
-
-    @Override
-    protected void exitAction() {
-    }
+     // Initialisation de l'interface utilisateur
+    protected abstract void initializeUI();
 }

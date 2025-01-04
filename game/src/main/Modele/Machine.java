@@ -108,6 +108,10 @@ public abstract class Machine implements TypeCase {
             }
         }
 
+        public void setRecette(Recette recette){
+            this.recette = recette ; 
+        }
+
         
 
     }
