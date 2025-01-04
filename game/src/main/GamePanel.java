@@ -7,10 +7,13 @@ import javax.swing.* ;
 import main.Modele.*;
 import main.Modele.Point;
 import main.Vue.EcranInvRessourceCraft;
+import main.Vue.EcranInventaireRecolteuse;
+import main.Vue.EcranInventaireUsine;
+import main.Vue.EcranMachineConfig;
 import main.Vue.EcranMarche;
 import main.Vue.MenuAction;
 import main.Vue.ViewCarte;
-import main.Vue.ViewJoueur;
+import main.Vue.ViewJoueur; 
 
 public class GamePanel extends JPanel implements Runnable {
 
@@ -135,15 +138,20 @@ public class GamePanel extends JPanel implements Runnable {
                 // Vérifiez si le joueur est adjacent à la case du marché
                 boolean adjacent =( joueur.getJoueurX() == x && joueur.getJoueurY() == y+1 )||((joueur.getJoueurX() == x-1 || joueur.getJoueurX() == x+1)&& joueur.getJoueurY()==0);
 
-                if (adjacent&&carte.getCases()[i][j].getTypeCase() instanceof CaseMarche){ 
-                    ouvrirEcranMarche(); // Ouvrir l'écran du marché
-                } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null && invRessourceCraft.isVisible()==false) {
+                // Vérifier si la case cliquée contient une machine et si le joueur est adjacent
+                if (carte.getCases()[i][j].getTypeCase() instanceof Machine && isAdjacentToMachine(j, i)) {
+                    ouvrirInventaireMachine((Machine) carte.getCases()[i][j].getTypeCase());
+                    isClicked = false;
+                } else if (adjacent && carte.getCases()[i][j].getTypeCase() instanceof CaseMarche) {
+                    ouvrirEcranMarche();
+                    isClicked = false;
+                } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null && !invRessourceCraft.isVisible()) {
                     menuAction.setVisible(true);
                     this.setFocusable(false);
                     revalidate();
                     repaint();
                 } else {
-                    isClicked = false ;
+                    isClicked = false;
                 }
             }
             
@@ -222,6 +230,31 @@ public class GamePanel extends JPanel implements Runnable {
         this.requestFocus();
     }
 
+    // ----------------------------------------------- MÉTHODES POUR ÉCRANS INVENTAIRES DES MACHINES -------------------------
+    private boolean isAdjacentToMachine(int x, int y) {
+        int[] dx = {-1, 1, 0, 0};
+        int[] dy = {0, 0, -1, 1};
+        for (int i = 0; i < 4; i++) {
+            int newX = joueur.getJoueurX() + dx[i];
+            int newY = joueur.getJoueurY() + dy[i];
+            if (newX == x && newY == y) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    private void ouvrirInventaireMachine(Machine machine) {
+        if (machine instanceof Machine.Recolteuse) {
+            new EcranInventaireRecolteuse((Machine.Recolteuse) machine, joueur).setVisible(true);
+        } else if (machine instanceof Machine.Usine) {
+            new EcranInventaireUsine((Machine.Usine) machine, joueur).setVisible(true);
+        }
+        isClicked = false;
+    }
+    
+
+
     public boolean addMachinetoMap(Machine temp) {
         int iCase = viewCarte.getICase() ;
         int jCase = viewCarte.getJCase() ;
@@ -240,16 +273,22 @@ public class GamePanel extends JPanel implements Runnable {
             // si c'est dropCollector et qu'il ya des pommes ou des bananes autour
             if (temp instanceof DropCollector && isPommeOrBanane(startI,endI,startJ,endJ)) {
                 this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+                // Ouvrir l'écran de configuration de la machine
+                new EcranMachineConfig(temp).setVisible(true);
                 return true ;
             }
             if (temp instanceof FruitPicker && isFraisePastequeAnanas(startI,endI,startJ,endJ)) {
                 this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+                // Ouvrir l'écran de configuration de la machine
+                new EcranMachineConfig(temp).setVisible(true);
                 return true ;
             }
             return false ;
         } 
         if (temp instanceof Machine.Usine ) {
             this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+            // Ouvrir l'écran de configuration de la machine
+            new EcranMachineConfig(temp).setVisible(true);
             return true ;
         }
         return false ;
@@ -260,12 +299,11 @@ public class GamePanel extends JPanel implements Runnable {
             for (int j = startJ; j <= endJ; j++) {
                 if (carte.getCases()[i][j].getTypeCase() instanceof Fraise || carte.getCases()[i][j].getTypeCase() instanceof Pasteque || carte.getCases()[i][j].getTypeCase() instanceof Ananas) {
                     return true ;
-                }
+                } 
             }
         }
         return false ;
     }
-
 
 
 

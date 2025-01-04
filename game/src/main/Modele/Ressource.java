@@ -10,7 +10,7 @@ public abstract class Ressource implements TypeCase{
         this.quantite = quantite ; 
         this.prix = prix ; 
     }
-
+    
     // -------- GETTERS -------
     public String getNom() {return this.nom; }
     public int getPrix() {return this.prix; }
