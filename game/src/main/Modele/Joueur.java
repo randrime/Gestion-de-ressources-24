@@ -1,7 +1,5 @@
 package main.Modele; 
 
-import main.Modele.*;
-
 public class Joueur {
     private String pseudo ; 
     private int joueurX;
