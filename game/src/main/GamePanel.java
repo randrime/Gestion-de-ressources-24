@@ -23,7 +23,7 @@ public class GamePanel extends JPanel implements Runnable {
     private ViewJoueur viewJoueur;
 
     private MenuAction menuAction ;
-    private boolean isClicked ;
+    private volatile boolean isClicked ;
 
     private EcranInvRessourceCraft invRessourceCraft ;
 
@@ -39,6 +39,8 @@ public class GamePanel extends JPanel implements Runnable {
     //Pour la logique de l'écran marché
     private EcranMarche ecranMarche ; 
     private boolean marcheOuvert ; 
+
+    private boolean isAdd = false ;
 
     // ------------------------------------------ CONSTRUCTEUR POUR UNE NOUVELLE PARTIE ---------------------------------
     public GamePanel() {
@@ -144,7 +146,6 @@ public class GamePanel extends JPanel implements Runnable {
                                             && ((joueurX==j && (joueurY==i+1||joueurY==i-1))
                                                 || (joueurY==i && (joueurX==j+1||joueurX==j-1)));
 
-
                 if (adjacentMarche&&carte.getCases()[i][j].getTypeCase() instanceof CaseMarche){ 
                     ouvrirEcranMarche(); // Ouvrir l'écran du marché
                 } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null && invRessourceCraft.isVisible()==false) {
@@ -152,15 +153,35 @@ public class GamePanel extends JPanel implements Runnable {
                     this.setFocusable(false);
                     revalidate();
                     repaint();
-                } else if (adjacentRessource) {
-                    TypeCase temp = carte.getCases()[i][j].getTypeCase();
-                    RessourceDeBase test = (RessourceDeBase) temp.getRessource() ;
-                    joueur.addRessource(test);
-                    invRessourceCraft.getInvRessource().updateInventory();
-                    isClicked = false ;
+                } 
+                else if (adjacentRessource&&!isAdd) {
+                    new Thread(() -> {
+                        try {
+                            TypeCase temp = carte.getCases()[i][j].getTypeCase();
+                            RessourceDeBase ressource = (RessourceDeBase) temp.getRessource();
+                            
+                            // Désactiver temporairement la mise au point sur le composant
+                            SwingUtilities.invokeLater(() -> setFocusable(false));
+                            
+                            isAdd = joueur.addRessource(ressource);
+                            invRessourceCraft.getInvRessource().updateInventory();
+                            
+                            Thread.sleep(2000); // Attendre 2 secondes
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        } finally {
+                            isClicked = false ;
+                            isAdd = false ;
+                            SwingUtilities.invokeLater(() -> {
+                                setFocusable(true);
+                                requestFocusInWindow(); // Forcer le focus
+                            });
+                            
+                        }
+                    }).start();
                 } 
                 else {
-                    isClicked = false ;
+                    resetClickState();
                 }
             }
             
@@ -310,6 +331,12 @@ public class GamePanel extends JPanel implements Runnable {
             }
         }
         return false ;
+    }
+    
+    private void resetClickState() {
+        isClicked = false;
+        xCurrentCell = -1;
+        yCurrentCell = -1;
     }
     
     

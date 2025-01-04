@@ -75,12 +75,12 @@ public class Joueur {
         return - 1;
     }
 
-    public void addRessource(Ressource ressource) {
+    public boolean addRessource(Ressource ressource) {
         if (isRessource(ressource)) {
             for (int i = 0; i < inventaire.length; i++) {
                 if (inventaire[i] != null && inventaire[i].getNom().toLowerCase().equals(ressource.getNom().toLowerCase())) {
                     inventaire[i].setQuantite(inventaire[i].getQuantite()+1);
-                    return ;
+                    return true ;
                 }
             }         
         }
@@ -88,9 +88,10 @@ public class Joueur {
             if (inventaire[i]==null) {
                 inventaire[i] = ressource ;
                 inventaire[i].setQuantite(1);
-                return ;
+                return true ;
             }
         } 
+        return false ;
     }
 
     public boolean isRessource(Ressource ressource){
