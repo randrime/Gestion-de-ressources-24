@@ -229,6 +229,7 @@ public class GamePanel extends JPanel implements Runnable {
         if (temp instanceof Machine.Recolteuse && isRecolteuseAdjacent(iCase, jCase)) {
             // si c'est dropCollector et qu'il ya des pommes ou des bananes autour
             if (temp instanceof DropCollector && isPommeOrBanane(iCase, jCase)) {
+<<<<<<< HEAD
                 this.carte.getCases()[iCase][jCase].setTypeCase(temp) ; //ouvrir l'écran de configuration
                 new EcranMachineConfig(temp).setVisible(true);
                 return true ;
@@ -243,12 +244,28 @@ public class GamePanel extends JPanel implements Runnable {
         if (temp instanceof Machine.Usine ) {
             this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
             new EcranMachineConfig(temp).setVisible(true);  //ouvrir l'écran de configuration
+=======
+                this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+                return true ;
+            }
+            if (temp instanceof FruitPicker && isFraisePastequeAnanas(iCase, jCase)) {
+                this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+                return true ;
+            }
+            return false ;
+        } 
+        if (temp instanceof Machine.Usine ) {
+            this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+>>>>>>> dev
             return true ;
         }
         return false ;
     }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> dev
     private boolean isFraisePastequeAnanas(int iCase, int jCase){
         if (carte.getCases()[iCase][jCase].getTypeCase() != null) {
             return false; 

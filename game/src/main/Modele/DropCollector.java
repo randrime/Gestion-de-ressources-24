@@ -5,7 +5,6 @@ public class DropCollector extends Machine.Recolteuse{
     public DropCollector(Joueur j){
         super(j) ;
     }
-
    
     public void setRessource(Ressource ressource) {
         // Logic to set the resource (e.g., adding it to inventory)
@@ -14,8 +13,6 @@ public class DropCollector extends Machine.Recolteuse{
         System.out.println("Resource set: " + ressource.getNom());
         // Add your logic to manage the resource here
     }
-
-    
     
 
 
