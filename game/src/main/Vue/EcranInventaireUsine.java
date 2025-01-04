@@ -1,11 +1,12 @@
 package main.Vue;
 
+import main.GamePanel;
 import main.Modele.Joueur;
 import main.Modele.Machine;
 
 public class EcranInventaireUsine extends EcranInventaireMachine {
-    public EcranInventaireUsine(Machine.Usine usine, Joueur joueur) {
-        super(usine, joueur);
+    public EcranInventaireUsine(GamePanel gamePanel, Machine.Usine usine, Joueur joueur) {
+        super(gamePanel,usine, joueur);
 
         // Afficher la recette actuelle de l'usine
         // Afficher les ingrédients nécessaires

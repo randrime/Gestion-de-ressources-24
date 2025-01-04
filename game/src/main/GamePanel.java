@@ -139,6 +139,7 @@ public class GamePanel extends JPanel implements Runnable {
                 boolean adjacent =( joueur.getJoueurX() == x && joueur.getJoueurY() == y+1 )||((joueur.getJoueurX() == x-1 || joueur.getJoueurX() == x+1)&& joueur.getJoueurY()==0);
 
                 // Vérifier si la case cliquée contient une machine et si le joueur est adjacent
+                // System.out.println(isAdjacentToMachine(j, i));
                 if (carte.getCases()[i][j].getTypeCase() instanceof Machine && isAdjacentToMachine(j, i)) {
                     ouvrirInventaireMachine((Machine) carte.getCases()[i][j].getTypeCase());
                     isClicked = false;
@@ -246,9 +247,9 @@ public class GamePanel extends JPanel implements Runnable {
     
     private void ouvrirInventaireMachine(Machine machine) {
         if (machine instanceof Machine.Recolteuse) {
-            new EcranInventaireRecolteuse((Machine.Recolteuse) machine, joueur).setVisible(true);
+            new EcranInventaireRecolteuse(this, (Machine.Recolteuse) machine, joueur).setVisible(true);
         } else if (machine instanceof Machine.Usine) {
-            new EcranInventaireUsine((Machine.Usine) machine, joueur).setVisible(true);
+            new EcranInventaireUsine(this, (Machine.Usine) machine, joueur).setVisible(true);
         }
         isClicked = false;
     }

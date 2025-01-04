@@ -9,7 +9,7 @@ public class EcranInventaireMachine extends Ecran {
     protected Joueur joueur;
     private GamePanel gamePanel;
 
-    public EcranInventaireMachine(Machine machine, Joueur joueur) {
+    public EcranInventaireMachine(GamePanel gamePanel, Machine machine, Joueur joueur) {
         this.machine = machine;
         this.joueur = joueur;
         this.gamePanel = gamePanel; 

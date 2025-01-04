@@ -1,13 +1,15 @@
 package main.Vue;
 
 import javax.swing.JButton;
+
+import main.GamePanel;
 import main.Modele.Joueur;
 import main.Modele.Machine;
 import main.Modele.Ressource;
 
 public class EcranInventaireRecolteuse extends EcranInventaireMachine {
-    public EcranInventaireRecolteuse(Machine.Recolteuse recolteuse, Joueur joueur) {
-        super(recolteuse, joueur);
+    public EcranInventaireRecolteuse(GamePanel gamePanel, Machine.Recolteuse recolteuse, Joueur joueur) {
+        super(gamePanel, recolteuse, joueur);
 
         // Afficher l'inventaire de la récolteuse
         Ressource[] inventory = recolteuse.getInventory();
