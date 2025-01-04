@@ -40,7 +40,7 @@ public class NavBar extends Ecran {
 
         // Ajout des évènements
         inventaire.addActionListener(e->{
-            
+            gamePanel.getMenuAction().setVisible(false);
             gamePanel.getEcranInvCraft().setVisible(true);
         });
 
