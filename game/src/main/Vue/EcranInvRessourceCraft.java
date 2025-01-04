@@ -79,4 +79,8 @@ public class EcranInvRessourceCraft extends Ecran{
         this.setVisible(false);
     }
 
+    public InvRessource getInvRessource() {
+       return this.invRessource ;
+    }
+
 }

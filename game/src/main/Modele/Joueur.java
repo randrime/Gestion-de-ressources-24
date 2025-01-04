@@ -80,8 +80,9 @@ public class Joueur {
     public void addRessource(Ressource ressource) {
         if (isRessource(ressource)) {
             for (int i = 0; i < inventaire.length; i++) {
-                if (inventaire[i] != null && inventaire[i].equals(ressource)) {
+                if (inventaire[i] != null && inventaire[i]==ressource) {
                     inventaire[i].setQuantite(inventaire[i].getQuantite()+1);
+                    System.out.println(inventaire[i].getQuantite());
                     return ;
                 }
             }         

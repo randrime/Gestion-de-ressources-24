@@ -125,24 +125,41 @@ public class GamePanel extends JPanel implements Runnable {
             if (isClicked && xCurrentCell<cellSize*carte.getLongueur()&&yCurrentCell<cellSize*carte.getLargeur()) {
                 int i = viewCarte.getICase();
                 int j = viewCarte.getJCase();
+
+                int joueurX = joueur.getJoueurX() ;
+                int joueurY = joueur.getJoueurY() ;
                 
-                 
                 // Obtenez la position de la case du marché
                 Point positionMarche = carte.getPositionMarche();
                 int x = positionMarche.getX();
                 int y  = positionMarche.getY();
 
                 // Vérifiez si le joueur est adjacent à la case du marché
-                boolean adjacent =( joueur.getJoueurX() == x && joueur.getJoueurY() == y+1 )||((joueur.getJoueurX() == x-1 || joueur.getJoueurX() == x+1)&& joueur.getJoueurY()==0);
+                boolean adjacentMarche = ( joueurX == x && joueurY == y+1 )
+                                        ||((joueurX == x-1 || joueurX == x+1)
+                                            && joueurY ==0);
 
-                if (adjacent&&carte.getCases()[i][j].getTypeCase() instanceof CaseMarche){ 
+                // Si la case est une ressource et que le joueur est à côté
+                boolean adjacentRessource = isRessourceAdjacent(i, j) 
+                                            && ((joueurX==j && (joueurY==i+1||joueurY==i-1))
+                                                || (joueurY==i && (joueurX==j+1||joueurX==j-1)));
+
+
+                if (adjacentMarche&&carte.getCases()[i][j].getTypeCase() instanceof CaseMarche){ 
                     ouvrirEcranMarche(); // Ouvrir l'écran du marché
                 } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null && invRessourceCraft.isVisible()==false) {
                     menuAction.setVisible(true);
                     this.setFocusable(false);
                     revalidate();
                     repaint();
-                } else {
+                } else if (adjacentRessource) {
+                    TypeCase temp = carte.getCases()[i][j].getTypeCase();
+                    RessourceDeBase test = (RessourceDeBase) temp.getRessource() ;
+                    joueur.addRessource(test);
+                    invRessourceCraft.getInvRessource().updateInventory();
+                    isClicked = false ;
+                } 
+                else {
                     isClicked = false ;
                 }
             }
@@ -161,6 +178,13 @@ public class GamePanel extends JPanel implements Runnable {
                 e.printStackTrace();
             }
         }
+    }
+
+    public boolean isRessourceAdjacent(int i, int j){
+        if (carte.getCases()[i][j].getTypeCase() instanceof RessourceDeBase) {
+            return true ;
+        }
+        return false ;
     }
     
     
@@ -265,9 +289,6 @@ public class GamePanel extends JPanel implements Runnable {
         }
         return false ;
     }
-
-
-
 
     private boolean isPommeOrBanane(int startI,int endI, int startJ, int endJ){
         for (int i = startI ; i <= endI; i++) {
