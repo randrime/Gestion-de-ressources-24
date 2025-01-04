@@ -40,6 +40,7 @@ public class GamePanel extends JPanel implements Runnable {
     private EcranMarche ecranMarche ; 
     private boolean marcheOuvert ; 
 
+    // Pour la récolte laborieuse et immédiate
     private boolean isAdd = false ;
 
     // ------------------------------------------ CONSTRUCTEUR POUR UNE NOUVELLE PARTIE ---------------------------------
@@ -153,35 +154,19 @@ public class GamePanel extends JPanel implements Runnable {
                     this.setFocusable(false);
                     revalidate();
                     repaint();
-                } 
-                else if (adjacentRessource&&!isAdd) {
-                    new Thread(() -> {
-                        try {
-                            TypeCase temp = carte.getCases()[i][j].getTypeCase();
-                            RessourceDeBase ressource = (RessourceDeBase) temp.getRessource();
-                            
-                            // Désactiver temporairement la mise au point sur le composant
-                            SwingUtilities.invokeLater(() -> setFocusable(false));
-                            
-                            isAdd = joueur.addRessource(ressource);
-                            invRessourceCraft.getInvRessource().updateInventory();
-                            
-                            Thread.sleep(2000); // Attendre 2 secondes
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
-                        } finally {
-                            isClicked = false ;
-                            isAdd = false ;
-                            SwingUtilities.invokeLater(() -> {
-                                setFocusable(true);
-                                requestFocusInWindow(); // Forcer le focus
-                            });
-                            
-                        }
-                    }).start();
+                } else if (adjacentRessource&&!isAdd) {
+                    TypeCase temp = carte.getCases()[i][j].getTypeCase();
+                    RessourceDeBase ressource = (RessourceDeBase) temp.getRessource();
+
+                    if (ressource instanceof Pasteque || ressource instanceof Ananas || ressource instanceof Banane ) {
+                        recolteLaborieuse(ressource);
+                    } else {
+                        recolteImmediate(ressource) ;
+                    }
+                    
                 } 
                 else {
-                    resetClickState();
+                    resetIsClicked();
                 }
             }
             
@@ -200,15 +185,6 @@ public class GamePanel extends JPanel implements Runnable {
             }
         }
     }
-
-    public boolean isRessourceAdjacent(int i, int j){
-        if (carte.getCases()[i][j].getTypeCase() instanceof RessourceDeBase) {
-            return true ;
-        }
-        return false ;
-    }
-    
-    
 
     // Déplacement du joueur sur la carte selon la touche de clavier pressée 
     public void update() {
@@ -266,6 +242,8 @@ public class GamePanel extends JPanel implements Runnable {
         this.setFocusable(true);
         this.requestFocus();
     }
+
+    // ----------------------------------------- Méthode pour placer une machine ----------------------
 
     public boolean addMachinetoMap(Machine temp) {
         int iCase = viewCarte.getICase() ;
@@ -332,11 +310,50 @@ public class GamePanel extends JPanel implements Runnable {
         }
         return false ;
     }
+
+    // ----------------------------------------- Méthode pour la récolte immédiate et laborieuse ----------------------
     
-    private void resetClickState() {
+    private void resetIsClicked() {
         isClicked = false;
         xCurrentCell = -1;
         yCurrentCell = -1;
+    }
+
+    public boolean isRessourceAdjacent(int i, int j){
+        if (carte.getCases()[i][j].getTypeCase() instanceof RessourceDeBase) {
+            return true ;
+        }
+        return false ;
+    }
+
+    public void recolteLaborieuse(Ressource ressource){
+        new Thread(() -> {
+            try {
+                SwingUtilities.invokeLater(() -> setFocusable(false));
+                
+                isAdd = joueur.addRessource(ressource);
+                invRessourceCraft.getInvRessource().updateInventory();
+                
+                Thread.sleep(2000); 
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            } finally {
+                resetIsClicked();
+                isAdd = false ;
+                SwingUtilities.invokeLater(() -> {
+                    setFocusable(true);
+                    requestFocusInWindow();
+                });
+                
+            }
+        }).start();
+    }
+
+    public void recolteImmediate(Ressource ressource){
+        joueur.addRessource(ressource);
+        invRessourceCraft.getInvRessource().updateInventory();
+        isAdd = false ;
+        resetIsClicked();
     }
     
     
