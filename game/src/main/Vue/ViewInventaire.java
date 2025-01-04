@@ -78,15 +78,17 @@ public interface ViewInventaire {
 
         private Ressource[] ressources ;
         private ViewRessource viewRessource ;
+        private GamePanel gamePanel ;
         
         public InvRessource(GamePanel gamePanel){
+            this.gamePanel = gamePanel ;
             this.ressources = gamePanel.getJoueur().getInvRessources() ;
             this.viewRessource = new ViewRessource() ;
             setOpaque(false);
             gamePanel.getJoueur().addRessource(new Pomme("pomme",2,1)) ;
             gamePanel.getJoueur().addRessource(new Pomme("pomme",2,1)) ;
-            gamePanel.getJoueur().addRessource(new Pomme("pomme",2,1)) ;
-            gamePanel.getJoueur().addRessource(new Pomme("pomme",2,1)) ;
+            gamePanel.getJoueur().addRessource(new Banane("banane", 2, 1)) ;
+            gamePanel.getJoueur().addRessource(new Pasteque("pasteque",2,1)) ;
 
             JPanel titlePanel = new JPanel();
             titlePanel.setOpaque(false);
@@ -106,6 +108,33 @@ public interface ViewInventaire {
                     add(imagePanel); 
                 } 
             }
+
+            updateInventory();
+        }
+
+        public void updateInventory() {
+            removeAll();
+    
+            // Ajouter le titre à nouveau
+            JPanel titlePanel = new JPanel(new BorderLayout());
+            titlePanel.setOpaque(false);
+            JLabel titre = new JLabel("Inventaire :", SwingConstants.CENTER);
+            titre.setFont(new Font("Arial", Font.BOLD, 24));
+            titre.setBorder(new javax.swing.border.EmptyBorder(10, 0, 10, 0));
+            titlePanel.add(titre, BorderLayout.CENTER);
+            add(titlePanel);
+    
+            // Recharger les ressources
+            this.ressources = gamePanel.getJoueur().getInvRessources();
+            for (Ressource ressource : ressources) {
+                if (ressource != null) {
+                    JPanel imagePanel = createImagePanel(ressource);
+                    add(imagePanel);
+                }
+            }
+    
+            revalidate();
+            repaint();
         }
 
         private JPanel createImagePanel(Ressource ressource) {

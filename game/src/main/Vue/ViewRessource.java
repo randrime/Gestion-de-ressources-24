@@ -9,7 +9,6 @@ import javax.swing.JPanel;
 
 import main.Modele.Carte;
 import main.Modele.Ressource;
-import main.Modele.RessourceDeBase;
 
 public class ViewRessource {
     private HashMap<String, BufferedImage> images; // Stocke les images par ressource

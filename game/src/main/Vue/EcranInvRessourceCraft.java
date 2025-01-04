@@ -19,9 +19,7 @@ public class EcranInvRessourceCraft extends Ecran{
     public EcranInvRessourceCraft(GamePanel gamePanel){
         this.gamePanel = gamePanel ;
         this.invRessource = new InvRessource(gamePanel) ;
-
-
-        this.ecranRecette = new EcranRecette(recetteCraft) ;
+        this.ecranRecette = new EcranRecette(recetteCraft,gamePanel.getJoueur(), invRessource) ;
 
         this.setOpaque(false );
         setVisible(false);

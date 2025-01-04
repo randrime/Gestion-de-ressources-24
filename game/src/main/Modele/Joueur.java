@@ -1,5 +1,7 @@
 package main.Modele; 
 
+import main.Modele.*;
+
 public class Joueur {
     private String pseudo ; 
     private int joueurX;
@@ -63,10 +65,11 @@ public class Joueur {
 
     public int rmRessource(Ressource temp) {
         for (int i = 0; i < inventaire.length; i++) {
-            if (inventaire[i].equals(temp)) {
+            if (inventaire[i]!=null && inventaire[i].equals(temp)) {
                 inventaire[i].setQuantite(inventaire[i].getQuantite()-1);
-                if (inventaire[i].getQuantite()==0) {
+                if (inventaire[i].getQuantite()<=0) {
                     inventaire[i] = null ;
+                    return - 1 ;
                 }
                 return inventaire[i].getQuantite();
             }
@@ -77,7 +80,7 @@ public class Joueur {
     public void addRessource(Ressource ressource) {
         if (isRessource(ressource)) {
             for (int i = 0; i < inventaire.length; i++) {
-                if (inventaire[i].equals(ressource)) {
+                if (inventaire[i] != null && inventaire[i].equals(ressource)) {
                     inventaire[i].setQuantite(inventaire[i].getQuantite()+1);
                     return ;
                 }
@@ -99,5 +102,47 @@ public class Joueur {
         }
         return false ;
     }
+
+    public boolean isCraftingPossible(RecetteRessource recetteRessource) {
+        String[] ingredients = recetteRessource.getIngredients();
+    
+        for (String ingredient : ingredients) {
+            boolean found = false;
+            for (Ressource ressource : inventaire) {
+                if (ressource != null && ressource.getNom().equals(ingredient) && ressource.getQuantite() > 0) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                return false; 
+            }
+        }
+    
+        for (String ingredient : ingredients) {
+            for (Ressource ressource : inventaire) {
+                if (ressource != null && ressource.getNom().equals(ingredient)) {
+                    ressource.setQuantite(ressource.getQuantite() - 1);
+                    if (ressource.getQuantite() == 0) {
+                        rmRessource(ressource);
+                    }
+                    break;
+                }
+            }
+        }
+    
+        return true; 
+    }
+
+    public Ressource getRessourceNom(String nom) {
+        for (Ressource ressource : inventaire) {
+            if (ressource != null && ressource.getNom().equals(nom)) {
+                return ressource;
+            }
+        }
+        return null;
+    }
+    
+    
 
 }

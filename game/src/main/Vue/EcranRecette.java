@@ -1,5 +1,6 @@
 package main.Vue;
 
+import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Graphics;
@@ -8,21 +9,29 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+
+import main.Modele.Joueur;
 import main.Modele.Recette;
+import main.Modele.RecetteRessource;
 import main.Modele.Ressource;
+import main.Vue.ViewInventaire.InvRessource;
 
 public class EcranRecette extends JPanel{
     private Recette recetteCraft ;
     private ViewRessource viewRessource ;
+    private Joueur joueur ;
+    private InvRessource invRessource ;
 
-    public EcranRecette(Recette recetteCraft){
+    public EcranRecette(Recette recetteCraft, Joueur joueur, InvRessource invRessource){
+        this.invRessource = invRessource ;
+        this.joueur = joueur ;
         this.recetteCraft = recetteCraft ;
         this.viewRessource = new ViewRessource() ;
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         setOpaque(false);
         JLabel titre = new JLabel("Recettes");
         titre.setFont(new Font("Arial", Font.BOLD, 24));
-        titre.setBorder(new javax.swing.border.EmptyBorder(10, 0, 10, 0));
+        titre.setBorder(new javax.swing.border.EmptyBorder(10, 0, 10, 0));        
         add(titre);
         initRecette();
     }
@@ -62,7 +71,6 @@ public class EcranRecette extends JPanel{
 
                 recettePanel.add(new JLabel("="));
 
-                // Image de la craft
                 JPanel craftImage = new JPanel(){
                     @Override
                     protected void paintComponent(Graphics g){
@@ -74,18 +82,16 @@ public class EcranRecette extends JPanel{
                 craftImage.setOpaque(false);
                 recettePanel.add(craftImage);
                 
-                
-
-                // Bouton "Créer"
                 JButton creerButton = new JButton("Créer");
                 creerButton.addActionListener(e -> {
-                    System.out.println("Implémentation à venir de : " + recette.getNom());
+                    if (joueur.isCraftingPossible((RecetteRessource) recette)) {
+                        joueur.addRessource(recette);
+                        invRessource.updateInventory();
+                    } 
                 });
                 recettePanel.add(creerButton);
                 
-
-                
-                add(recettePanel); // Ajouter le panel de la recette à l'écran
+                add(recettePanel); 
             }
         }
         revalidate();
