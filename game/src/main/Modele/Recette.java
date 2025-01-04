@@ -1,22 +1,20 @@
 package main.Modele;
 
 import java.util.HashMap;
+import java.util.Set;
 
 public class Recette {
     private HashMap<String, RecetteRessource> recetteCraft = new HashMap<>() ;
     
     public Recette(){
         //Recette craft
-        recetteCraft.put("pomme+fraise", new RecetteRessource("pomaise",1,10)) ;
-        recetteCraft.put("pomme+ananas", new RecetteRessource("ananamme",1,10)) ;
-        recetteCraft.put("pomme+pastèque", new RecetteRessource("paspomme",1,10)) ;
+        recetteCraft.put("pomme+pasteque", new RecetteRessource("paspomme",1,10)) ;
         recetteCraft.put("pomme+banane", new RecetteRessource("pomane",1,10)) ;
         recetteCraft.put("banane+fraise", new RecetteRessource("fraisane",1,10)) ;
-        recetteCraft.put("banane+ananas", new RecetteRessource("bananas",1,10)) ;
-        recetteCraft.put("banane+pastèque", new RecetteRessource("bastèque",1,10)) ;
+        recetteCraft.put("banane+pasteque", new RecetteRessource("basteque",1,10)) ;
         recetteCraft.put("fraise+ananas", new RecetteRessource("franas",1,10)) ;
-        recetteCraft.put("fraise+pastèque", new RecetteRessource("fraistèque",1,10)) ;
-        recetteCraft.put("pastèque+ananas", new RecetteRessource("pasnanas",1,10)) ;
+        recetteCraft.put("fraise+pasteque", new RecetteRessource("fraisteque",1,10)) ;
+        recetteCraft.put("pasteque+ananas", new RecetteRessource("pasnanas",1,10)) ;
         //Recette Usine
 
     }
@@ -32,6 +30,11 @@ public class Recette {
         }
         return null ;
     }
+
+    public Set<String> getRecetteKeys() {
+        return recetteCraft.keySet();
+    }
+
 
 
 }

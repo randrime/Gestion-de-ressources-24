@@ -82,12 +82,23 @@ public interface ViewInventaire {
         public InvRessource(GamePanel gamePanel){
             this.ressources = gamePanel.getJoueur().getInvRessources() ;
             this.viewRessource = new ViewRessource() ;
+            setOpaque(false);
             gamePanel.getJoueur().addRessource(new Pomme("pomme",2,1)) ;
             gamePanel.getJoueur().addRessource(new Pomme("pomme",2,1)) ;
             gamePanel.getJoueur().addRessource(new Pomme("pomme",2,1)) ;
             gamePanel.getJoueur().addRessource(new Pomme("pomme",2,1)) ;
 
-            
+            JPanel titlePanel = new JPanel();
+            titlePanel.setOpaque(false);
+
+            JLabel titre = new JLabel("Inventaire : ", SwingConstants.CENTER);
+           
+            titre.setFont(new Font("Arial", Font.BOLD, 24));
+            titre.setBorder(new javax.swing.border.EmptyBorder(10, 0, 10, 0));
+            titlePanel.add(titre, BorderLayout.CENTER);
+            add(titlePanel);
+            add(titre);
+
             for (Ressource ressource : ressources) {
                 if (ressource != null) {
                     
@@ -108,6 +119,7 @@ public interface ViewInventaire {
                     viewRessource.drawRessources(g, ressource, this);
                 }
             };
+            imagePanel.setOpaque(false);
             imagePanel.setPreferredSize(new Dimension(50, 50));
 
             JLabel quantityLabel = new JLabel("x" + ressource.getQuantite(), SwingConstants.CENTER);
