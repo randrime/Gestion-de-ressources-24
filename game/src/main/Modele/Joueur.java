@@ -1,7 +1,5 @@
 package main.Modele; 
 
-import main.Modele.*;
-
 public class Joueur {
     private String pseudo ; 
     private int joueurX;
@@ -80,11 +78,14 @@ public class Joueur {
     public void addRessource(Ressource ressource) {
         if (isRessource(ressource)) {
             for (int i = 0; i < inventaire.length; i++) {
-                if (inventaire[i] != null && inventaire[i]==ressource) {
-                    inventaire[i].setQuantite(inventaire[i].getQuantite()+1);
-                    System.out.println(inventaire[i].getQuantite());
+                if (inventaire[i] != null 
+                && inventaire[i].getNom().toLowerCase().equals(ressource.getNom().toLowerCase()) 
+                && inventaire[i].getQuantite() + 3 < inventaire[i].getMaxQuantite()) 
+                {
+                    inventaire[i].setQuantite(inventaire[i].getQuantite()+3);
                     return ;
                 }
+
             }         
         }
         for (int i = 0; i < inventaire.length; i++) {
@@ -97,7 +98,7 @@ public class Joueur {
 
     public boolean isRessource(Ressource ressource){
         for (int i = 0; i < inventaire.length; i++) {
-            if (inventaire[i]!=null && inventaire[i].equals(ressource)) {
+            if (inventaire[i]!=null && inventaire[i].getNom().toLowerCase().equals(ressource.getNom().toLowerCase())) {
                 return true ;
             }
         }
