@@ -97,7 +97,7 @@ public abstract class Machine implements TypeCase {
 
 
     public abstract static class Usine extends Machine {
-        protected Recette recette ;
+        protected RecetteRessource recette ;
 
         public Usine(Joueur j){
             super(j);
@@ -108,13 +108,21 @@ public abstract class Machine implements TypeCase {
             }
         }
 
-        public void setRecette(Recette recette){
-            this.recette = recette ; 
+        // Setters et Getters
+        public void setRecette(RecetteRessource recette) {
+            this.recette = recette;
         }
+
+        public RecetteRessource getRecette() {
+            return this.recette;
+        }
+
+    }
+    
 
         
 
-    }
+    
 
     public abstract static class Recolteuse extends Machine {
         

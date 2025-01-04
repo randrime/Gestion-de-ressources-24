@@ -6,9 +6,11 @@ import main.Modele.*;
 
 public class EcranMachineConfig extends JFrame {
     private Machine machine; 
+    private Recette recette; 
 
     public EcranMachineConfig(Machine machine) {
         this.machine = machine; 
+        this.recette = new Recette(); // Initialiser les recettes disponibles
 
         setTitle("Configuration de la machine");
         setSize(300, 200);
@@ -87,11 +89,33 @@ public class EcranMachineConfig extends JFrame {
         
     }
     // Pour les USINES :
-    else if (machine instanceof Machine.Usine) {
+    if (machine instanceof Machine.Usine) {
         add(new JLabel("Choisissez la recette à utiliser :"));
-        // Ajouter des boutons pour chaque recette disponible
-        // et un listener pour définir la recette de l'usine
+        
+        for (String key : recette.getRecetteKeys()) {
+            RecetteRessource recetteRessource = recette.getRecetteMenu(key.split("\\+")[0], key.split("\\+")[1]);
+            if (recetteRessource != null) {
+                JButton recetteButton = new JButton(recetteRessource.getNom());
+                recetteButton.addActionListener(e -> {
+                    ((Machine.Usine) machine).setRecette(recetteRessource); // Définir la recette pour l'usine
+                    ((Machine.Usine) machine).addToInventory(recetteRessource); // Ajouter la recette à l'inventaire
+                    dispose(); 
+                });
+                add(recetteButton); // Ajouter le bouton pour chaque recette disponible
+            }
+        }
+
+         //Bouton annuler: 
+         JButton cancelButton = new JButton("Annuler");
+         cancelButton.addActionListener(e -> dispose());
+         add(cancelButton);
+         
+         setVisible(true); 
+         
     }
-}
+
+    }
 
 }
+
+
