@@ -49,10 +49,10 @@ java -cp .\game\bin\ main.Main
 - Cliquer sur la case contenant la ressource
 
 ### 4. Marché
-**Accéder au marché**
+#### **Accéder au marché**
 - Se placer à côté (est, ouest, sud)
 - Cliquer sur la case contenant le marché
-**Interractions avec le marché**
+#### **Interractions avec le marché**
 - A gauche le menu pour vendre les ressources disponibles dans votre inventaire
 - A droite je sais plus ce qu'il y a  
 A complétez
@@ -67,5 +67,11 @@ A complétez
 #### **Pour placer une machine**
 - Depuis n'importe où sur la carte, cliquer sur une case libre
 - Sélectionner "Ajouter une machine" pour afficher la liste des machines achetées au marché
+- Passer la souris sur une machine pour avoir ses informations (si elle fabrique, récupère, quoi, combien de temps, configuration etc...)
+- Cliquer sur la machine désirée pour la placer sur la case séléctionée
+#### **Caractéristiques des machine**
+A compléter
 
 ### 7. Sauvegarde
+- Cliquer sur le bouton "Sauvegarder" pour sauvegarder la partie en cours
+- Bouton "Continuer une partie" dans le menu principal (bouton "Retour") disponible et pour toutes les prochaines fois où le jeu sera lancé
