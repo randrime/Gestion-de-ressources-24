@@ -78,19 +78,16 @@ public class Joueur {
     public void addRessource(Ressource ressource) {
         if (isRessource(ressource)) {
             for (int i = 0; i < inventaire.length; i++) {
-                if (inventaire[i] != null 
-                && inventaire[i].getNom().toLowerCase().equals(ressource.getNom().toLowerCase()) 
-                && inventaire[i].getQuantite() + 3 < inventaire[i].getMaxQuantite()) 
-                {
-                    inventaire[i].setQuantite(inventaire[i].getQuantite()+3);
+                if (inventaire[i] != null && inventaire[i].getNom().toLowerCase().equals(ressource.getNom().toLowerCase())) {
+                    inventaire[i].setQuantite(inventaire[i].getQuantite()+1);
                     return ;
                 }
-
             }         
         }
         for (int i = 0; i < inventaire.length; i++) {
             if (inventaire[i]==null) {
                 inventaire[i] = ressource ;
+                inventaire[i].setQuantite(1);
                 return ;
             }
         } 

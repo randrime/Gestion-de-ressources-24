@@ -27,11 +27,11 @@ public class Carte {
      
     // Méthode d'initialisation
     private void initialiserRessources() {
-        ressourcesDeBase.add(new Fraise("fraise",3,4));
-        ressourcesDeBase.add(new Pomme("pomme",3,2));
-        ressourcesDeBase.add(new Ananas("ananas",3,3));
-        ressourcesDeBase.add(new Banane("banane",3,6));
-        ressourcesDeBase.add(new Pasteque("pasteque",3,4));
+        ressourcesDeBase.add(new Fraise("fraise",1,4));
+        ressourcesDeBase.add(new Pomme("pomme",1,2));
+        ressourcesDeBase.add(new Ananas("ananas",1,3));
+        ressourcesDeBase.add(new Banane("banane",1,6));
+        ressourcesDeBase.add(new Pasteque("pasteque",1,4));
     }
 
     //Créer une carte avec toutes ses initialisations
