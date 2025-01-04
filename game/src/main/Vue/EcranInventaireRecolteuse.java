@@ -10,11 +10,11 @@ import main.Modele.Ressource;
 public class EcranInventaireRecolteuse extends EcranInventaireMachine {
     public EcranInventaireRecolteuse(GamePanel gamePanel, Machine.Recolteuse recolteuse, Joueur joueur) {
         super(gamePanel, recolteuse, joueur);
-        initializeUI(); // Initialiser l'interface utilisateur
+        initialiserUI(); // Initialiser l'interface utilisateur
     }
 
     @Override
-    protected void initializeUI() {
+    protected void initialiserUI() {
         setLayout(new BorderLayout());
         setBackground(new Color(200, 220, 255)); // Couleur de fond claire pour une meilleure visibilité
 
@@ -59,7 +59,7 @@ public class EcranInventaireRecolteuse extends EcranInventaireMachine {
 
     private void updateInventoryDisplay() {
         removeAll(); // Effacer les composants précédents
-        initializeUI(); // Réinitialiser l'interface utilisateur pour rafraîchir l'affichage
+        initialiserUI(); // Réinitialiser l'interface utilisateur pour rafraîchir l'affichage
         revalidate(); // Rafraîchir la disposition
         repaint(); // Redessiner le panneau
     }

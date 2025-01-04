@@ -21,9 +21,9 @@ public abstract class EcranInventaireMachine extends JDialog {
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLayout(new BoxLayout(getContentPane(), BoxLayout.Y_AXIS));
 
-        initializeUI();
+        initialiserUI();
     }
 
      // Initialisation de l'interface utilisateur
-    protected abstract void initializeUI();
+    protected abstract void initialiserUI();
 }

@@ -10,7 +10,7 @@ public class EcranInventaireUsine extends EcranInventaireMachine {
     }
 
     @Override
-    protected void initializeUI() {
+    protected void initialiserUI() {
         pack(); // Ajuster la taille
         setVisible(true);
     } 
