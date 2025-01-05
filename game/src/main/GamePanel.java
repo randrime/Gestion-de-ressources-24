@@ -87,6 +87,7 @@ public class GamePanel extends JPanel implements Runnable {
         add(invRessourceCraft) ;
 
         this.ecranInventaireRecolteuse = new EcranInventaireRecolteuse(this, joueur) ;
+        this.ecranInventaireUsine = new EcranInventaireUsine(this, joueur) ;
   
         // Initialiser l'écran du marché
         this.ecranMarche = new EcranMarche(this);
@@ -252,7 +253,8 @@ public class GamePanel extends JPanel implements Runnable {
             ecranInventaireRecolteuse.initInventory(machine);
             ecranInventaireRecolteuse.setVisible(true);
         } else if (machine instanceof Machine.Usine) {
-            // new EcranInventaireUsine(this, (Machine.Usine) machine, joueur).setVisible(true);
+            ecranInventaireUsine.initInventory(machine);
+            ecranInventaireUsine.setVisible(true);
         }
         isClicked = false;
     }

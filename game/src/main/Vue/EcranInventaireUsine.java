@@ -8,9 +8,18 @@ import main.Modele.Machine;
 import main.Modele.Ressource;
 
 public class EcranInventaireUsine extends EcranInventaireMachine {
+    private Machine usine ;
+    private Ressource[] invUsine ;
+
     public EcranInventaireUsine(GamePanel gamePanel, Joueur joueur) {
         super(gamePanel, joueur);
-        initialiserUI(); // Initialiser l'interface utilisateur
+    }
+
+    @Override
+    public void initInventory(Machine machine){
+        this.usine= (Machine.Recolteuse) machine ;
+        this.invUsine = usine.getInventory() ;
+        initialiserUI();
     }
 
     @Override
@@ -28,21 +37,21 @@ public class EcranInventaireUsine extends EcranInventaireMachine {
         inventoryPanel.setLayout(new GridLayout(0, 1)); // Disposition verticale
 
         // Récupérer les ressources produites par l'usine
-        Ressource[] inventory = ((Machine.Usine) machine).getInventory();
-        for (Ressource ressource : inventory) {
-            if (ressource != null) {
-                JButton ressourceButton = new JButton(ressource.getNom() + " (x" + ressource.getQuantite() + ")");
-                ressourceButton.addActionListener(e -> {
-                    // Transférer la ressource de l'usine au joueur
-                    joueur.addRessource(ressource);
-                    ((Machine.Usine) machine).removeFromInventory(ressource);
-                    updateInventoryDisplay(); // Mettre à jour l'affichage de l'inventaire
-                });
-                inventoryPanel.add(ressourceButton); // Ajouter le bouton au panneau d'inventaire
-            }
-        }
+        // Ressource[] inventory = ((Machine.Usine) machine).getInventory();
+        // for (Ressource ressource : inventory) {
+        //     if (ressource != null) {
+        //         JButton ressourceButton = new JButton(ressource.getNom() + " (x" + ressource.getQuantite() + ")");
+        //         ressourceButton.addActionListener(e -> {
+        //             // Transférer la ressource de l'usine au joueur
+        //             joueur.addRessource(ressource);
+        //             ((Machine.Usine) machine).removeFromInventory(ressource);
+        //             updateInventoryDisplay(); // Mettre à jour l'affichage de l'inventaire
+        //         });
+        //         inventoryPanel.add(ressourceButton); // Ajouter le bouton au panneau d'inventaire
+        //     }
+        // }
 
-        add(inventoryPanel, BorderLayout.CENTER); // Ajouter le panneau d'inventaire au centre
+        // add(inventoryPanel, BorderLayout.CENTER); // Ajouter le panneau d'inventaire au centre
 
         // Bouton de sortie
         JButton exitButton = new JButton("Fermer");
@@ -61,9 +70,4 @@ public class EcranInventaireUsine extends EcranInventaireMachine {
         repaint(); // Redessiner le panneau
     }
 
-    @Override
-    protected void initInventory(Machine machine) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'initInventory'");
-    }
 }
