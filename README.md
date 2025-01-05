@@ -98,16 +98,18 @@ java -cp .\game\bin\ main.Main
       1)les ressources de base 
       2)les ressources générées par des recettes
    -> POUR VENDRE :
-   ??????????????????????????????
+      - Se rendre sur l'écran du marché dans la section vente (à gauche)
+      - Défiler et choisir l'article que vous souhaitez vendre
+      - Cliquer sur "vendre"
 
 - A droite la section achat:
    -> les articles disponibles à l'achat :
       1)les ressources de bases
       2)les ressources générées par des recettes 
-      3)les machines
+      3)les machines avec une configuration aléatoire
     -> POUR ACHETER : 
-      - Se rendre sur le marché 
-      - Défiler et choisir l'article 
+      - Se rendre sur l'écran du marché dans la section achat (à droite)
+      - Défiler et choisir l'article que vous souhaitez acheter
       - Cliquer sur bouton "Acheter"
 
 ### 7. Inventaire et recette de base
