@@ -4,11 +4,13 @@ public abstract class Ressource{
     private String nom ; 
     private int quantite ; 
     private int prix ; 
+    private int quantiteMax ;
 
     public Ressource(String nom,int quantite, int prix){
         this.nom = nom ; 
         this.quantite = quantite ; 
         this.prix = prix ; 
+        this.quantiteMax = 10 ;
     }
 
     // -------- GETTERS -------
@@ -21,4 +23,6 @@ public abstract class Ressource{
         this.quantite = quantite ;
     }
 
+    public int getQuantiteMax() {return this.quantiteMax ;}
+ 
 }

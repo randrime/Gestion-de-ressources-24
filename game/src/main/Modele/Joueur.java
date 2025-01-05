@@ -76,22 +76,38 @@ public class Joueur {
     }
 
     public boolean addRessource(Ressource ressource) {
-        if (isRessource(ressource)) {
+        Ressource temp = ressource ;
+        if (isRessource(temp)) {
             for (int i = 0; i < inventaire.length; i++) {
-                if (inventaire[i] != null && inventaire[i].getNom().toLowerCase().equals(ressource.getNom().toLowerCase())) {
-                    inventaire[i].setQuantite(inventaire[i].getQuantite()+1);
+                if (inventaire[i] != null 
+                && inventaire[i].getNom().toLowerCase().equals(temp.getNom().toLowerCase())
+                && inventaire[i].getQuantite() + temp.getQuantite() <= temp.getQuantiteMax()) {
+                    inventaire[i].setQuantite(inventaire[i].getQuantite()+ temp.getQuantite());
                     return true ;
-                }
+                } else if (inventaire[i].getQuantite() + temp.getQuantite() > temp.getQuantiteMax()
+                    && findFirstNull() > 0) {
+                    inventaire[findFirstNull()].setQuantite( inventaire[i].getQuantiteMax()-(inventaire[i].getQuantite()+temp.getQuantite()));
+                    inventaire[i].setQuantite(inventaire[i].getQuantiteMax()); 
+                } 
             }         
         }
         for (int i = 0; i < inventaire.length; i++) {
             if (inventaire[i]==null) {
-                inventaire[i] = ressource ;
-                inventaire[i].setQuantite(1);
+                inventaire[i] = temp ;
+                // inventaire[i].setQuantite(1);
                 return true ;
             }
         } 
         return false ;
+    }
+
+    public int findFirstNull(){
+        for (int i = 0; i < inventaire.length; i++) {
+            if (inventaire[i]==null) {
+                return i ;
+            }
+        }
+        return -1 ;
     }
 
     public boolean isRessource(Ressource ressource){
