@@ -23,7 +23,6 @@ public abstract class Machine implements TypeCase {
     }
 
     protected ConfigMachine[] configuration;
-    protected Ressource[][] stockage;
     protected Ressource[] invRessourceJoueur;
     protected Ressource[] inventory;
 
@@ -31,6 +30,11 @@ public abstract class Machine implements TypeCase {
     public Machine(Joueur j){
         this.invRessourceJoueur = j.getInvRessources() ;
         setConfig() ;
+        if (isHere(ConfigMachine.XL)) {
+            this.inventory = new Ressource[20] ;
+        } else {
+            this.inventory = new Ressource[10] ;
+        }
     }
 
     public void setConfig(){
@@ -60,11 +64,6 @@ public abstract class Machine implements TypeCase {
     }
 
     public void addToInventory(Ressource ressource) {
-        if (inventory == null) {
-            // Initialize the inventory if it's null
-            inventory = new Ressource[10]; // You can adjust the size as needed
-        }
-        
         for (int i = 0; i < inventory.length; i++) {
             if (inventory[i] == null) {
                 inventory[i] = ressource;
@@ -102,9 +101,9 @@ public abstract class Machine implements TypeCase {
         public Usine(Joueur j){
             super(j);
             if (isHere(ConfigMachine.XL)) {
-                this.stockage = new Ressource[10][10] ;
+                this.inventory = new Ressource[50] ;
             } else {
-                this.stockage = new Ressource[5][5] ;
+                this.inventory = new Ressource[25] ;
             }
         }
 
