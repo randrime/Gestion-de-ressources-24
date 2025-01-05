@@ -165,11 +165,14 @@ public void loadSavedGame(BufferedReader reader) throws IOException {
         }
     }
 
+    //Joueur j = this.jeuPanel.getJoueur() ;
     this.jeuPanel = new GamePanel(nouvelleCarte);
+    //this.jeuPanel = 
     this.navBar = new NavBar(mp, jeuPanel); 
     startGame();
 }
 
+// TODO : changer les new en copiant les machines sur la carte (en gos garder la même machine et pas en créer une nouvelle)
 private Machine createMachine(String machineName) {
     for (Machine machine : jeuPanel.getJoueur().getInvMachines()) {
         if (machine != null && machine.getClass().getSimpleName().equals(machineName)) {

@@ -12,7 +12,7 @@ public abstract class Ressource{
         this.prix = prix ; 
         this.quantiteMax = 10 ;
     }
-
+    
     // -------- GETTERS -------
     public String getNom() {return this.nom; }
     public int getPrix() {return this.prix; }
