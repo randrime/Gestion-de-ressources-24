@@ -36,8 +36,13 @@
 
 - Pour compiler le projet, saisir la commande suivante pour compiler les fichiers Java et générer les .class dans un dossier bin
 
+**Sous Windows** 
 ```
 javac -d .\game\bin\ -cp .\game\src\ressource\ .\game\src\main\*.java .\game\src\main\Modele\*.java .\game\src\main\Vue\*.java
+```
+**Sous MacOs/Linux** 
+```
+javac -d ./game/bin/ -cp ./game/src/ressource/ ./game/src/main/*.java ./game/src/main/Modele/*.java ./game/src/main/Vue/*.java
 ```
 
 ### 3. Exécution
@@ -57,8 +62,13 @@ cp -r ./game/src/ressource ./game/bin/
 
 - Exécuter le programme 
 
+**Sous Windows** 
 ```
 java -cp .\game\bin\ main.Main
+```
+**Sous MacOs/Linux** 
+```
+java -cp ./game/bin/ main.Main 
 ```
 
 ## Tutoriel pour jouer
