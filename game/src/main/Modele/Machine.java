@@ -134,13 +134,22 @@ public abstract class Machine implements TypeCase {
         }
 
         public void demarrerRecolte() {
-            timer= new Timer();
+            timer = new Timer();
             timer.scheduleAtFixedRate(new TimerTask() {
                 @Override
                 public void run() {
                     recolter();
                 }
-            }, 0, 30000); // 30000 ms = 30 secondes
+            }, 0, 15000); // Récolte toutes les secondes
+        }
+    
+        private void recolter() {
+            if (ressourceARecolter != null && !isInventoryFull()) {
+                Ressource nouvelleRessource = creerNouvelleRessource();
+                if (nouvelleRessource != null) {
+                    addToInventory(nouvelleRessource);
+                }
+            }
         }
 
         private Ressource creerNouvelleRessource() {
@@ -158,16 +167,7 @@ public abstract class Machine implements TypeCase {
                 return null; 
             }
         }
-
-        private void recolter() {
-            if (ressourceARecolter != null && !isInventoryFull()) {
-                Ressource nouvelleRessource = creerNouvelleRessource();
-                if (nouvelleRessource != null) {
-                    addToInventory(nouvelleRessource);
-                }
-            }
-        }
-
+        
         public abstract boolean isInventoryFull(); 
 
         // SETTERS ET GETTERS

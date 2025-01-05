@@ -12,11 +12,16 @@ public class EcranInventaireRecolteuse extends EcranInventaireMachine {
         super(gamePanel, recolteuse, joueur);
         initialiserUI(); // Initialiser l'interface utilisateur
     }
+    
 
     @Override
     protected void initialiserUI() {
         setLayout(new BorderLayout());
         setBackground(new Color(200, 220, 255)); // Couleur de fond claire pour une meilleure visibilité
+
+        // Créer un Timer pour mettre à jour l'affichage périodiquement
+        Timer updateTimer = new Timer(1000, e -> updateInventoryDisplay());
+        updateTimer.start();
 
         // Panneau de titre
         JPanel titlePanel = new JPanel();
