@@ -9,4 +9,9 @@ public class Pomme extends RessourceDeBase {
    @Override
    public void recolter(){}
 
+   @Override
+   public Ressource getRessource() {
+      return new Pomme("pomme",1,2);
+   }
+
 }

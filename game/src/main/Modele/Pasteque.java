@@ -9,7 +9,8 @@ public class Pasteque extends RessourceDeBase {
    @Override
    public void recolter(){}
 
-   public RessourceDeBase getRessourceDeBase() {
-      return this ;
+   @Override
+   public Ressource getRessource() {
+      return new Pasteque("pasteque",1,4) ;
    }
 }

@@ -9,7 +9,8 @@ public class Fraise extends RessourceDeBase {
    @Override
    public void recolter(){}
 
-   public RessourceDeBase getRessourceDeBase() {
-      return this ;
+   @Override
+   public Ressource getRessource() {
+      return new Fraise("fraise",1,4) ;
    }
 }
