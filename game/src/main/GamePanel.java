@@ -29,6 +29,8 @@ public class GamePanel extends JPanel implements Runnable {
     private boolean isClicked ;
 
     private EcranInvRessourceCraft invRessourceCraft ;
+    private EcranInventaireRecolteuse ecranInventaireRecolteuse ;
+    private EcranInventaireUsine ecranInventaireUsine ;
 
     // Pour avoir la position de là où la souris a cliqué 
     // (par défaut -1 = en dehors de la carte)
@@ -83,6 +85,8 @@ public class GamePanel extends JPanel implements Runnable {
         // Initialisation de l'écran de caft et inventaire :
         this.invRessourceCraft = new EcranInvRessourceCraft(this) ;
         add(invRessourceCraft) ;
+
+        this.ecranInventaireRecolteuse = new EcranInventaireRecolteuse(this, joueur) ;
   
         // Initialiser l'écran du marché
         this.ecranMarche = new EcranMarche(this);
@@ -245,9 +249,10 @@ public class GamePanel extends JPanel implements Runnable {
     
     private void ouvrirInventaireMachine(Machine machine, int iCase, int jCase) {
         if (machine instanceof Machine.Recolteuse) {
-            new EcranInventaireRecolteuse(this, (Machine.Recolteuse) machine, joueur).setVisible(true);
+            ecranInventaireRecolteuse.initInventory(machine);
+            ecranInventaireRecolteuse.setVisible(true);
         } else if (machine instanceof Machine.Usine) {
-            new EcranInventaireUsine(this, (Machine.Usine) machine, joueur).setVisible(true);
+            // new EcranInventaireUsine(this, (Machine.Usine) machine, joueur).setVisible(true);
         }
         isClicked = false;
     }

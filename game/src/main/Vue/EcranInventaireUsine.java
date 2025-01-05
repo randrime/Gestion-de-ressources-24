@@ -8,8 +8,8 @@ import main.Modele.Machine;
 import main.Modele.Ressource;
 
 public class EcranInventaireUsine extends EcranInventaireMachine {
-    public EcranInventaireUsine(GamePanel gamePanel, Machine.Usine usine, Joueur joueur) {
-        super(gamePanel, usine, joueur);
+    public EcranInventaireUsine(GamePanel gamePanel, Joueur joueur) {
+        super(gamePanel, joueur);
         initialiserUI(); // Initialiser l'interface utilisateur
     }
 
@@ -59,5 +59,11 @@ public class EcranInventaireUsine extends EcranInventaireMachine {
         initialiserUI(); // Réinitialiser l'interface utilisateur pour rafraîchir l'affichage
         revalidate(); // Rafraîchir la disposition
         repaint(); // Redessiner le panneau
+    }
+
+    @Override
+    protected void initInventory(Machine machine) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'initInventory'");
     }
 }

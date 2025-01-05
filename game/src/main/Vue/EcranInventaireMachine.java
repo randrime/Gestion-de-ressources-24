@@ -10,9 +10,8 @@ public abstract class EcranInventaireMachine extends JDialog {
     protected Machine machine;
     protected Joueur joueur;
 
-    public EcranInventaireMachine(GamePanel gamePanel, Machine machine, Joueur joueur) {
+    public EcranInventaireMachine(GamePanel gamePanel, Joueur joueur) {
         this.gamePanel = gamePanel;
-        this.machine = machine;
         this.joueur = joueur;
 
         setTitle("Inventaire de la Machine");
@@ -21,9 +20,9 @@ public abstract class EcranInventaireMachine extends JDialog {
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLayout(new BoxLayout(getContentPane(), BoxLayout.Y_AXIS));
 
-        initialiserUI();
     }
 
-     // Initialisation de l'interface utilisateur
+    // Initialisation de l'interface utilisateur
+    protected abstract void initInventory(Machine machine) ;
     protected abstract void initialiserUI();
 }

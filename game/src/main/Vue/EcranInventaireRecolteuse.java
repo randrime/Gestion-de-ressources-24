@@ -8,9 +8,17 @@ import main.Modele.Machine;
 import main.Modele.Ressource;
 
 public class EcranInventaireRecolteuse extends EcranInventaireMachine {
-    public EcranInventaireRecolteuse(GamePanel gamePanel, Machine.Recolteuse recolteuse, Joueur joueur) {
-        super(gamePanel, recolteuse, joueur);
-        initialiserUI(); // Initialiser l'interface utilisateur
+    private Machine recolteuse ;
+    private Ressource[] invRessRecolt ;
+
+    public EcranInventaireRecolteuse(GamePanel gamePanel, Joueur joueur) {
+        super(gamePanel, joueur);
+    }
+
+    @Override
+    public void initInventory(Machine machine) {
+        this.recolteuse = machine ;
+        this.invRessRecolt = recolteuse.getInventory() ;
     }
     
 
@@ -20,8 +28,8 @@ public class EcranInventaireRecolteuse extends EcranInventaireMachine {
         setBackground(new Color(200, 220, 255)); // Couleur de fond claire pour une meilleure visibilité
 
         // Créer un Timer pour mettre à jour l'affichage périodiquement
-        Timer updateTimer = new Timer(1000, e -> updateInventoryDisplay());
-        updateTimer.start();
+        // Timer updateTimer = new Timer(1000, e -> updateInventoryDisplay());
+        // updateTimer.start();
 
         // Panneau de titre
         JPanel titlePanel = new JPanel();
@@ -42,9 +50,9 @@ public class EcranInventaireRecolteuse extends EcranInventaireMachine {
                 JButton ressourceButton = new JButton(ressource.getNom() + " (x" + ressource.getQuantite() + ")");
                 ressourceButton.addActionListener(e -> {
                     // Transférer la ressource de la machine au joueur
-                    joueur.addRessource(ressource);
-                    ((Machine.Recolteuse) machine).removeFromInventory(ressource);
-                    updateInventoryDisplay(); // Mettre à jour l'affichage de l'inventaire
+                    // joueur.addRessource(ressource);
+                    // ((Machine.Recolteuse) machine).removeFromInventory(ressource);
+                    // updateInventoryDisplay(); // Mettre à jour l'affichage de l'inventaire
                 });
                 inventoryPanel.add(ressourceButton); // Ajouter le bouton au panneau d'inventaire
             }
@@ -68,4 +76,7 @@ public class EcranInventaireRecolteuse extends EcranInventaireMachine {
         revalidate(); // Rafraîchir la disposition
         repaint(); // Redessiner le panneau
     }
+
+
+   
 }

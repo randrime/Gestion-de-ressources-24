@@ -54,8 +54,8 @@ public class EcranMachineConfig extends JFrame {
     private void addRessourceButton(Ressource ressource, Machine.Recolteuse recolteuse) {
         JButton ressourceDispButton = new JButton(ressource.getNom());
         ressourceDispButton.addActionListener(e -> {
-            recolteuse.setRessourceARecolter(ressource);
-            recolteuse.demarrerRecolte();
+            // recolteuse.setRessourceARecolter(ressource);
+            // recolteuse.demarrerRecolte();
             dispose();
         });
         add(ressourceDispButton);
