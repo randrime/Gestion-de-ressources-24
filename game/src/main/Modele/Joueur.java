@@ -76,9 +76,33 @@ public class Joueur {
     }
 
     public boolean addRessource(Ressource ressource) {
+        RecetteRessource temp = (RecetteRessource) ressource ;
+        // s'il y a la ressource dans l'inventaire
+        if (isSameRessource(temp)) {
+            for (int i = 0; i < inventaire.length; i++) {
+                // si le stack n'est pas encore plein
+                if (inventaire[i] != null 
+                    && inventaire[i].getNom().toLowerCase().equals(temp.getNom().toLowerCase())
+                    && inventaire[i].getQuantite()+1 <=inventaire[i].getQuantiteMax()) {
+                    inventaire[i].setQuantite(inventaire[i].getQuantite()+1);
+                    return true ;
+                }
+            }         
+        }
+        for (int i = 0; i < inventaire.length; i++) {
+            if (inventaire[i]==null) {
+                inventaire[i] = new RecetteRessource(temp.getNom(), 1, 10, temp.getIngredients()) ;
+                return true ;
+            }
+        } 
+        return false ;
+    }
+
+
+    public boolean addRessourceDeBase(Ressource ressource) {
         RessourceDeBase temp = (RessourceDeBase) ressource ;
         int newQuantite = 1 ;
-        if (isRessource(temp)) {
+        if (isSameRessource(temp)) {
             for (int i = 0; i < inventaire.length; i++) {
                 if (inventaire[i] != null 
                 && inventaire[i].getNom().toLowerCase().equals(temp.getNom().toLowerCase())
@@ -103,7 +127,7 @@ public class Joueur {
         return false ;
     }
 
-    public boolean isRessource(Ressource ressource){
+    public boolean isSameRessource(Ressource ressource){
         for (int i = 0; i < inventaire.length; i++) {
             if (inventaire[i]!=null && inventaire[i].getNom().toLowerCase().equals(ressource.getNom().toLowerCase())) {
                 return true ;

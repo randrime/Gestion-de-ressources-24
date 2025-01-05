@@ -85,10 +85,10 @@ public interface ViewInventaire {
             this.ressources = gamePanel.getJoueur().getInvRessources() ;
             this.viewRessource = new ViewRessource() ;
             setOpaque(false);
-            gamePanel.getJoueur().addRessource(new Pomme("pomme",2,1)) ;
-            gamePanel.getJoueur().addRessource(new Pomme("pomme",2,1)) ;
-            gamePanel.getJoueur().addRessource(new Banane("banane", 2, 1)) ;
-            gamePanel.getJoueur().addRessource(new Pasteque("pasteque",2,1)) ;
+            gamePanel.getJoueur().addRessourceDeBase(new Pomme("pomme",2,1)) ;
+            gamePanel.getJoueur().addRessourceDeBase(new Pomme("pomme",2,1)) ;
+            gamePanel.getJoueur().addRessourceDeBase(new Banane("banane", 2, 1)) ;
+            gamePanel.getJoueur().addRessourceDeBase(new Pasteque("pasteque",2,1)) ;
 
             JPanel titlePanel = new JPanel();
             titlePanel.setOpaque(false);

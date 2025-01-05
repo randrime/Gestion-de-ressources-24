@@ -307,7 +307,7 @@ public class GamePanel extends JPanel implements Runnable {
     }
 
     // ----------------------------------------- Méthode pour placer une machine ----------------------
-    
+
     public boolean addMachinetoMap(Machine temp) {
         int iCase = viewCarte.getICase() ;
         int jCase = viewCarte.getJCase() ;
@@ -400,7 +400,7 @@ public class GamePanel extends JPanel implements Runnable {
             try {
                 SwingUtilities.invokeLater(() -> setFocusable(false));
                 
-                isAdd = joueur.addRessource(ressource);
+                isAdd = joueur.addRessourceDeBase(ressource);
                 invRessourceCraft.getInvRessource().updateInventory();
                 
                 Thread.sleep(2000); 
@@ -419,7 +419,7 @@ public class GamePanel extends JPanel implements Runnable {
     }
 
     public void recolteImmediate(Ressource ressource){
-        joueur.addRessource(ressource);
+        joueur.addRessourceDeBase(ressource);
         invRessourceCraft.getInvRessource().updateInventory();
         isAdd = false ;
         resetIsClicked();
