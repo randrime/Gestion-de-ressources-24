@@ -1,6 +1,8 @@
 package main.Modele;
 
 import java.util.Random;
+import java.util.Timer;
+import java.util.TimerTask;
 
 public abstract class Machine implements TypeCase {
 
@@ -124,9 +126,57 @@ public abstract class Machine implements TypeCase {
     
 
     public abstract static class Recolteuse extends Machine {
+        private Ressource ressourceARecolter ; 
+        private Timer timer ; 
         
         public Recolteuse(Joueur j){
             super(j) ;
+        }
+
+        public void demarrerRecolte() {
+            timer= new Timer();
+            timer.scheduleAtFixedRate(new TimerTask() {
+                @Override
+                public void run() {
+                    recolter();
+                }
+            }, 0, 30000); // 30000 ms = 30 secondes
+        }
+
+        private Ressource creerNouvelleRessource() {
+            if (ressourceARecolter instanceof Pomme) {
+                return new Pomme(1); // Crée une nouvelle Pomme avec quantité 1
+            } else if (ressourceARecolter instanceof Banane) {
+                return new Banane(1); // Crée une nouvelle Banane avec quantité 1
+            } else if (ressourceARecolter instanceof Fraise) {
+                return new Fraise(1); // Crée une nouvelle Fraise avec quantité 1
+            } else if (ressourceARecolter instanceof Pasteque) {
+                return new Pasteque(1); // Crée une nouvelle Pastèque avec quantité 1
+            }else if (ressourceARecolter instanceof Ananas) {
+                return new Ananas(1); // Crée une nouvelle Ananas avec quantité 1
+            }else {
+                return null; 
+            }
+        }
+
+        private void recolter() {
+            if (ressourceARecolter != null && !isInventoryFull()) {
+                Ressource nouvelleRessource = creerNouvelleRessource();
+                if (nouvelleRessource != null) {
+                    addToInventory(nouvelleRessource);
+                }
+            }
+        }
+
+        public abstract boolean isInventoryFull(); 
+
+        // SETTERS ET GETTERS
+        public Timer getTimer(){
+            return this.timer; 
+        }
+
+        public void setRessourceARecolter(Ressource ressource) {
+            this.ressourceARecolter = ressource;
         }
         
     }

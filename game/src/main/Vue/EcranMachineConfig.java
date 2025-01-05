@@ -11,87 +11,83 @@ public class EcranMachineConfig extends JFrame {
 
     public EcranMachineConfig(Machine machine, Ressource[] ressourceDispo) {
         this.machine = machine; 
-        this.recette = new Recette(); // Initialiser les recettes disponibles
-        this.ressourceDispo = ressourceDispo ;
-
+        this.recette = new Recette();
+        this.ressourceDispo = ressourceDispo;
+    
         setTitle("Configuration de la machine");
         setSize(300, 200);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new GridLayout(0, 1)); 
-
-        Ressource[] sansDoublons = sansDoublons(ressourceDispo) ;
+    
+        Ressource[] sansDoublons = sansDoublons(ressourceDispo);
+        
         if (machine instanceof Machine.Recolteuse) {
-
-            // Pour DROPCOLLECTOR :
-            if (machine instanceof DropCollector) {
-                add(new JLabel("Choisissez la ressource à récolter :"));
-                for (int i = 0; i < sansDoublons.length; i++) {
-                    if (sansDoublons[i] instanceof Pomme || sansDoublons[i] instanceof Banane) {
-                        JButton ressourceDispButton = new JButton(sansDoublons[i].getNom()) ;
-                        // TODO : le temps pour ajouter une ressource dans stock
-                        // ressourceDispButton.addActionListener(null);
-                        add(ressourceDispButton) ;
-                    }
-                }
-            
-                //Bouton annuler:
-                JButton cancelButton = new JButton("Annuler");
-                cancelButton.addActionListener(e -> dispose());
-                add(cancelButton);
-
-                setVisible(true); 
-        
-            } 
-
-            // Pour FRUITPICKER :
-            else if (machine instanceof FruitPicker) {
-                add(new JLabel("Choisissez la ressource à récolter :"));
-                for (int i = 0; i < sansDoublons.length; i++) {
-                    if (sansDoublons[i] instanceof Fraise || sansDoublons[i] instanceof Ananas || sansDoublons[i] instanceof Pasteque) {
-                        JButton ressourceDispButton = new JButton(sansDoublons[i].getNom()) ;
-                        // TODO : le temps pour ajouter une ressource dans stock
-                        // ressourceDispButton.addActionListener(null);
-                        add(ressourceDispButton) ;
-                    }
-                }
-
-                //Bouton annuler: 
-                JButton cancelButton = new JButton("Annuler");
-                cancelButton.addActionListener(e -> dispose());
-                add(cancelButton);
-                
-                setVisible(true); 
-            }
-        
-        
+            configureRecolteuse(sansDoublons);
+        } else if (machine instanceof Machine.Usine) {
+            configureUsine();
+        }
+    
+        pack();
+        setLocationRelativeTo(null);
+        // Ne pas appeler setVisible(true) ici, cela sera fait dans le SwingUtilities.invokeLater
     }
-    // Pour les USINES :
-    if (machine instanceof Machine.Usine) {
+    
+    private void configureRecolteuse(Ressource[] sansDoublons) {
+        if (machine instanceof DropCollector) {
+            add(new JLabel("Choisissez la ressource à récolter :"));
+            for (Ressource ressource : sansDoublons) {
+                if (ressource instanceof Pomme || ressource instanceof Banane) {
+                    addRessourceButton(ressource, (DropCollector) machine);
+                }
+            }
+        } else if (machine instanceof FruitPicker) {
+            add(new JLabel("Choisissez la ressource à récolter :"));
+            for (Ressource ressource : sansDoublons) {
+                if (ressource instanceof Fraise || ressource instanceof Ananas || ressource instanceof Pasteque) {
+                    addRessourceButton(ressource, (FruitPicker) machine);
+                }
+            }
+        }
+        addCancelButton();
+    }
+    
+    private void addRessourceButton(Ressource ressource, Machine.Recolteuse recolteuse) {
+        JButton ressourceDispButton = new JButton(ressource.getNom());
+        ressourceDispButton.addActionListener(e -> {
+            recolteuse.setRessourceARecolter(ressource);
+            recolteuse.demarrerRecolte();
+            dispose();
+        });
+        add(ressourceDispButton);
+    }
+    
+    private void configureUsine() {
         add(new JLabel("Choisissez la recette à utiliser :"));
-        
         for (String key : recette.getRecetteKeys()) {
             RecetteRessource recetteRessource = recette.getRecetteMenu(key.split("\\+")[0], key.split("\\+")[1]);
             if (recetteRessource != null) {
-                JButton recetteButton = new JButton(recetteRessource.getNom());
-                recetteButton.addActionListener(e -> {
-                    ((Machine.Usine) machine).setRecette(recetteRessource); // Définir la recette pour l'usine
-                    ((Machine.Usine) machine).addToInventory(recetteRessource); // Ajouter la recette à l'inventaire
-                    dispose(); 
-                });
-                add(recetteButton); // Ajouter le bouton pour chaque recette disponible
+                addRecetteButton(recetteRessource);
             }
         }
-
-        //Bouton annuler: 
+        addCancelButton();
+    }
+    
+    private void addRecetteButton(RecetteRessource recetteRessource) {
+        JButton recetteButton = new JButton(recetteRessource.getNom());
+        recetteButton.addActionListener(e -> {
+            ((Machine.Usine) machine).setRecette(recetteRessource);
+            ((Machine.Usine) machine).addToInventory(recetteRessource);
+            dispose();
+        });
+        add(recetteButton);
+    }
+    
+    private void addCancelButton() {
         JButton cancelButton = new JButton("Annuler");
         cancelButton.addActionListener(e -> dispose());
         add(cancelButton);
-         
-        setVisible(true); 
-         
-        }
-
     }
+    
 
     // ----------------------------------------------- MÉTHODES POUR MANIPULER LES TABLEAUX -------------------------
     private Ressource[] sansDoublons(Ressource[] ressourceDispo){

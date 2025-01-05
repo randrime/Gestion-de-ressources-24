@@ -13,6 +13,8 @@ import javax.swing.SwingConstants;
 import main.GamePanel;
 import main.Modele.*;
 
+
+
 public interface ViewInventaire {
 
     public static class InvMachine implements ViewInventaire{

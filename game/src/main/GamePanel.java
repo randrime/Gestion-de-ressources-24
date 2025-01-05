@@ -252,6 +252,13 @@ public class GamePanel extends JPanel implements Runnable {
         isClicked = false;
     }
     
+    public void arreterRecolte(Machine machine) { //méthode à appeler lorsqu'une machine est retirée ou le jeu est fermé
+        if (machine instanceof Machine.Recolteuse) {
+            ((Machine.Recolteuse) machine).getTimer().cancel();
+        }
+    }
+
+    
     public Ressource[] getRessourceDispo(int iCase, int jCase){
         Ressource[] ans = new Ressource[8];
         int index = 0 ;
