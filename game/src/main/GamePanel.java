@@ -157,6 +157,7 @@ public class GamePanel extends JPanel implements Runnable {
 
                 if (carte.getCases()[i][j].getTypeCase() instanceof Machine && isAdjacentToMachine(j, i)) {
                     ouvrirInventaireMachine((Machine) carte.getCases()[i][j].getTypeCase(), i, j);
+                    
                     isClicked = false;
                 } else if (adjacentMarche && carte.getCases()[i][j].getTypeCase() instanceof CaseMarche) {
                     ouvrirEcranMarche();
@@ -327,13 +328,13 @@ public class GamePanel extends JPanel implements Runnable {
             if (temp instanceof DropCollector && isPommeOrBanane(startI,endI,startJ,endJ)) {
                 this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
                 // Ouvrir l'écran de configuration de la machine
-                new EcranMachineConfig(temp, getRessourceDispo(iCase, jCase)).setVisible(true);
+                new EcranMachineConfig(this, temp, getRessourceDispo(iCase, jCase)).setVisible(true);
                 return true ;
             }
             if (temp instanceof FruitPicker && isFraisePastequeAnanas(startI,endI,startJ,endJ)) {
                 this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
                 // Ouvrir l'écran de configuration de la machine
-                new EcranMachineConfig(temp, getRessourceDispo(iCase, jCase)).setVisible(true);
+                new EcranMachineConfig(this, temp, getRessourceDispo(iCase, jCase)).setVisible(true);
                 return true ;
             }
             return false ;
@@ -341,7 +342,7 @@ public class GamePanel extends JPanel implements Runnable {
         if (temp instanceof Machine.Usine ) {
             this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
             // Ouvrir l'écran de configuration de la machine
-            new EcranMachineConfig(temp, getRessourceDispo(iCase, jCase)).setVisible(true);
+            new EcranMachineConfig(this, temp, getRessourceDispo(iCase, jCase)).setVisible(true);
             return true ;
         }
         return false ;
@@ -434,5 +435,6 @@ public class GamePanel extends JPanel implements Runnable {
     public Carte getCarte(){ return this.carte;  }
     public EcranInvRessourceCraft getEcranInvCraft() { return this.invRessourceCraft ;}
     public MenuAction getMenuAction() { return this.menuAction ;}
+    public EcranInventaireRecolteuse getInvRecolteuse() { return this.ecranInventaireRecolteuse ;}
 
 }

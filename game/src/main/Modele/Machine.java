@@ -4,6 +4,10 @@ import java.util.Random;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import javax.swing.SwingUtilities;
+
+import main.Vue.EcranInventaireRecolteuse;
+
 public abstract class Machine implements TypeCase {
 
     protected enum ConfigMachine{
@@ -27,6 +31,7 @@ public abstract class Machine implements TypeCase {
     protected ConfigMachine[] configuration;
     protected Ressource[] invRessourceJoueur;
     protected Ressource[] inventory;
+    private EcranInventaireRecolteuse vue;
 
 
     public Machine(Joueur j){
@@ -37,6 +42,10 @@ public abstract class Machine implements TypeCase {
         } else {
             this.inventory = new Ressource[10] ;
         }
+    }
+
+    public void setVue(EcranInventaireRecolteuse vue) {
+        this.vue = vue;
     }
 
     public void setConfig(){
@@ -69,6 +78,9 @@ public abstract class Machine implements TypeCase {
         for (int i = 0; i < inventory.length; i++) {
             if (inventory[i] == null) {
                 inventory[i] = ressource;
+                if (vue != null) {
+                    SwingUtilities.invokeLater(() -> vue.updateInventoryDisplay(inventory));
+                }
                 return;
             }
         }

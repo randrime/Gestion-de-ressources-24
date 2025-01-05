@@ -2,14 +2,18 @@ package main.Vue;
 
 import java.awt.*;
 import javax.swing.*;
+
+import main.GamePanel;
 import main.Modele.*;
 
 public class EcranMachineConfig extends JFrame {
     private Machine machine; 
     private Recette recette; 
     private Ressource[] ressourceDispo ;
+    private GamePanel gamePanel ;
 
-    public EcranMachineConfig(Machine machine, Ressource[] ressourceDispo) {
+    public EcranMachineConfig(GamePanel gamePanel, Machine machine, Ressource[] ressourceDispo) {
+        this.gamePanel = gamePanel ;
         this.machine = machine; 
         this.recette = new Recette();
         this.ressourceDispo = ressourceDispo;
@@ -54,8 +58,9 @@ public class EcranMachineConfig extends JFrame {
     private void addRessourceButton(Ressource ressource, Machine.Recolteuse recolteuse) {
         JButton ressourceDispButton = new JButton(ressource.getNom());
         ressourceDispButton.addActionListener(e -> {
-            // recolteuse.setRessourceARecolter(ressource);
-            // recolteuse.demarrerRecolte();
+            recolteuse.setRessourceARecolter(ressource);
+            recolteuse.demarrerRecolte();
+            
             dispose();
         });
         add(ressourceDispButton);

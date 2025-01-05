@@ -20,6 +20,7 @@ public class EcranInventaireRecolteuse extends EcranInventaireMachine {
         this.recolteuse = (Machine.Recolteuse) machine ;
         this.invRessRecolt = recolteuse.getInventory() ;
         initialiserUI();
+        updateInventoryDisplay(invRessRecolt) ;
     }
     
 
@@ -42,51 +43,37 @@ public class EcranInventaireRecolteuse extends EcranInventaireMachine {
         inventoryPanel.setLayout(new GridLayout(0, 1)); // Disposition verticale pour les boutons de ressources
         inventoryPanel.setOpaque(false); // Fond transparent
 
+        for (Ressource ressource : invRessRecolt) {
+            if (ressource != null) {
+                JButton ressourceButton = new JButton(ressource.getNom() + " (x" + ressource.getQuantite() + ")");
+                ressourceButton.addActionListener(e -> {
+                    // Transférer la ressource de la machine au joueur
+                    joueur.addRessourceDeBase(ressource);
+                    ((Machine.Recolteuse) recolteuse).removeFromInventory(ressource);
+                    updateInventoryDisplay(invRessRecolt); // Mettre à jour l'affichage de l'inventaire
+                });
+                inventoryPanel.add(ressourceButton); // Ajouter le bouton au panneau d'inventaire
+            }
+        }
+
+        add(inventoryPanel, BorderLayout.CENTER); // Ajouter le panneau d'inventaire au centre
+
         // Bouton de sortie
         JButton exitButton = new JButton("Fermer");
         exitButton.addActionListener(e -> dispose()); // Fermer la fenêtre de dialogue
         add(exitButton, BorderLayout.SOUTH); // Ajouter le bouton de sortie en bas
         
-
-        // Créer un Timer pour mettre à jour l'affichage périodiquement
-        // Timer updateTimer = new Timer(1000, e -> updateInventoryDisplay());
-        // updateTimer.start();
-
-        
-        
-
-        
-
-        // Ressource[] inventory = ((Machine.Recolteuse) machine).getInventory();
-        // for (Ressource ressource : inventory) {
-        //     if (ressource != null) {
-        //         JButton ressourceButton = new JButton(ressource.getNom() + " (x" + ressource.getQuantite() + ")");
-        //         ressourceButton.addActionListener(e -> {
-        //             // Transférer la ressource de la machine au joueur
-        //             // joueur.addRessource(ressource);
-        //             // ((Machine.Recolteuse) machine).removeFromInventory(ressource);
-        //             // updateInventoryDisplay(); // Mettre à jour l'affichage de l'inventaire
-        //         });
-        //         inventoryPanel.add(ressourceButton); // Ajouter le bouton au panneau d'inventaire
-        //     }
-        // }
-
-        // add(inventoryPanel, BorderLayout.CENTER); // Ajouter le panneau d'inventaire au centre
-
-        
-
-        // setSize(600, 400); // Définir une taille plus grande pour la fenêtre (largeur x hauteur)
-        // setLocationRelativeTo(gamePanel); // Centrer la fenêtre par rapport au panneau de jeu
-        // setVisible(true); // Afficher la fenêtre de dialogue
+        setSize(600, 400); // Définir une taille plus grande pour la fenêtre (largeur x hauteur)
+        setLocationRelativeTo(gamePanel); // Centrer la fenêtre par rapport au panneau de jeu
+        setVisible(true); // Afficher la fenêtre de dialogue
     }
 
-    private void updateInventoryDisplay() {
+    public void updateInventoryDisplay(Ressource[] inventory) {
         removeAll(); // Effacer les composants précédents
         initialiserUI(); // Réinitialiser l'interface utilisateur pour rafraîchir l'affichage
         revalidate(); // Rafraîchir la disposition
         repaint(); // Redessiner le panneau
     }
-
 
    
 }
