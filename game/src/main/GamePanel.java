@@ -141,7 +141,7 @@ public class GamePanel extends JPanel implements Runnable {
                 // Vérifier si la case cliquée contient une machine et si le joueur est adjacent
                 // System.out.println(isAdjacentToMachine(j, i));
                 if (carte.getCases()[i][j].getTypeCase() instanceof Machine && isAdjacentToMachine(j, i)) {
-                    ouvrirInventaireMachine((Machine) carte.getCases()[i][j].getTypeCase());
+                    ouvrirInventaireMachine((Machine) carte.getCases()[i][j].getTypeCase(), i, j);
                     isClicked = false;
                 } else if (adjacent && carte.getCases()[i][j].getTypeCase() instanceof CaseMarche) {
                     ouvrirEcranMarche();
@@ -171,8 +171,6 @@ public class GamePanel extends JPanel implements Runnable {
             }
         }
     }
-    
-    
 
     // Déplacement du joueur sur la carte selon la touche de clavier pressée 
     public void update() {
@@ -245,7 +243,7 @@ public class GamePanel extends JPanel implements Runnable {
         return false;
     }
     
-    private void ouvrirInventaireMachine(Machine machine) {
+    private void ouvrirInventaireMachine(Machine machine, int iCase, int jCase) {
         if (machine instanceof Machine.Recolteuse) {
             new EcranInventaireRecolteuse(this, (Machine.Recolteuse) machine, joueur).setVisible(true);
         } else if (machine instanceof Machine.Usine) {
@@ -254,7 +252,24 @@ public class GamePanel extends JPanel implements Runnable {
         isClicked = false;
     }
     
+    public Ressource[] getRessourceDispo(int iCase, int jCase){
+        Ressource[] ans = new Ressource[8];
+        int index = 0 ;
 
+        int startI = Math.max(0, iCase - 1); 
+        int endI = Math.min(carte.getLargeur() - 1, iCase + 1); 
+        int startJ = Math.max(0, jCase - 1);
+        int endJ = Math.min(carte.getLongueur() - 1, jCase + 1);
+        for (int i = startI ; i <= endI; i++) {
+            for (int j = startJ; j <= endJ; j++) {
+                if (carte.getCases()[i][j].getTypeCase() instanceof RessourceDeBase) {
+                    ans[index] = (Ressource) carte.getCases()[i][j].getTypeCase() ;
+                    index ++ ;
+                } 
+            }
+        }
+        return ans ;
+    }
 
     public boolean addMachinetoMap(Machine temp) {
         int iCase = viewCarte.getICase() ;
@@ -275,13 +290,13 @@ public class GamePanel extends JPanel implements Runnable {
             if (temp instanceof DropCollector && isPommeOrBanane(startI,endI,startJ,endJ)) {
                 this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
                 // Ouvrir l'écran de configuration de la machine
-                new EcranMachineConfig(temp).setVisible(true);
+                new EcranMachineConfig(temp, getRessourceDispo(iCase, jCase)).setVisible(true);
                 return true ;
             }
             if (temp instanceof FruitPicker && isFraisePastequeAnanas(startI,endI,startJ,endJ)) {
                 this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
                 // Ouvrir l'écran de configuration de la machine
-                new EcranMachineConfig(temp).setVisible(true);
+                new EcranMachineConfig(temp, getRessourceDispo(iCase, jCase)).setVisible(true);
                 return true ;
             }
             return false ;
@@ -289,7 +304,7 @@ public class GamePanel extends JPanel implements Runnable {
         if (temp instanceof Machine.Usine ) {
             this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
             // Ouvrir l'écran de configuration de la machine
-            new EcranMachineConfig(temp).setVisible(true);
+            new EcranMachineConfig(temp, getRessourceDispo(iCase, jCase)).setVisible(true);
             return true ;
         }
         return false ;
@@ -305,8 +320,6 @@ public class GamePanel extends JPanel implements Runnable {
         }
         return false ;
     }
-
-
 
     private boolean isPommeOrBanane(int startI,int endI, int startJ, int endJ){
         for (int i = startI ; i <= endI; i++) {
@@ -330,8 +343,6 @@ public class GamePanel extends JPanel implements Runnable {
         return false ;
     }
     
-    
-
     // SETTERS ET GETTERS 
 
     public void setIsCliked(boolean b) { this.isClicked = b; }

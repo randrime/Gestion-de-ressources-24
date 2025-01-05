@@ -7,83 +7,60 @@ import main.Modele.*;
 public class EcranMachineConfig extends JFrame {
     private Machine machine; 
     private Recette recette; 
+    private Ressource[] ressourceDispo ;
 
-    public EcranMachineConfig(Machine machine) {
+    public EcranMachineConfig(Machine machine, Ressource[] ressourceDispo) {
         this.machine = machine; 
         this.recette = new Recette(); // Initialiser les recettes disponibles
+        this.ressourceDispo = ressourceDispo ;
 
         setTitle("Configuration de la machine");
         setSize(300, 200);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new GridLayout(0, 1)); 
 
-    if (machine instanceof Machine.Recolteuse) {
-        // Pour DROPCOLLECTOR :
-        if (machine instanceof DropCollector) {
-            add(new JLabel("Choisissez la ressource à récolter :"));
-            //Pour POMME :
-            JButton pommeButton = new JButton("Pomme");
-            pommeButton.addActionListener(e -> {
-                Ressource ressource = new Pomme("Pomme", 1, 5);
-                ((Machine.Recolteuse) machine).addToInventory(ressource);
-                dispose(); 
-            });
-            add(pommeButton);
+        Ressource[] sansDoublons = sansDoublons(ressourceDispo) ;
+        if (machine instanceof Machine.Recolteuse) {
 
-            //Pour BANANE :
-            JButton bananeButton = new JButton("Banane");
-            bananeButton.addActionListener(e -> {
-                Ressource ressource = new Banane("Banane", 1, 5);
-                ((Machine.Recolteuse) machine).addToInventory(ressource);
-                dispose(); 
-            });
-            add(bananeButton);
+            // Pour DROPCOLLECTOR :
+            if (machine instanceof DropCollector) {
+                add(new JLabel("Choisissez la ressource à récolter :"));
+                for (int i = 0; i < sansDoublons.length; i++) {
+                    if (sansDoublons[i] instanceof Pomme || sansDoublons[i] instanceof Banane) {
+                        JButton ressourceDispButton = new JButton(sansDoublons[i].getNom()) ;
+                        // TODO : le temps pour ajouter une ressource dans stock
+                        // ressourceDispButton.addActionListener(null);
+                        add(ressourceDispButton) ;
+                    }
+                }
             
-            //Bouton annuler:
-            JButton cancelButton = new JButton("Annuler");
-            cancelButton.addActionListener(e -> dispose());
-            add(cancelButton);
+                //Bouton annuler:
+                JButton cancelButton = new JButton("Annuler");
+                cancelButton.addActionListener(e -> dispose());
+                add(cancelButton);
 
-            
-            setVisible(true); 
+                setVisible(true); 
+        
+            } 
 
-        // Pour FRUITPICKER :
-        } else if (machine instanceof FruitPicker) {
-            add(new JLabel("Choisissez la ressource à récolter :"));
+            // Pour FRUITPICKER :
+            else if (machine instanceof FruitPicker) {
+                add(new JLabel("Choisissez la ressource à récolter :"));
+                for (int i = 0; i < sansDoublons.length; i++) {
+                    if (sansDoublons[i] instanceof Fraise || sansDoublons[i] instanceof Ananas || sansDoublons[i] instanceof Pasteque) {
+                        JButton ressourceDispButton = new JButton(sansDoublons[i].getNom()) ;
+                        // TODO : le temps pour ajouter une ressource dans stock
+                        // ressourceDispButton.addActionListener(null);
+                        add(ressourceDispButton) ;
+                    }
+                }
 
-            //Pour FRAISE :
-            JButton fraiseButton = new JButton("Fraise");
-            fraiseButton.addActionListener(e -> {
-                Ressource ressource = new Fraise("Fraise", 1, 5);
-                ((Machine.Recolteuse) machine).addToInventory(ressource);
-                dispose(); 
-            });
-            add(fraiseButton);
-
-            //Pour PASTEQUE :             
-            JButton pastequeButton = new JButton("Pastèque");
-            pastequeButton.addActionListener(e -> {
-                Ressource ressource = new Pasteque("Pastèque", 1, 5);
-                ((Machine.Recolteuse) machine).addToInventory(ressource);
-                dispose(); 
-            });
-            add(pastequeButton);
-
-            //Pour ANANAS :             
-            JButton ananasButton = new JButton("Ananas");
-            ananasButton.addActionListener(e -> {
-                Ressource ressource = new Ananas("Ananas", 1, 5);
-                ((Machine.Recolteuse) machine).addToInventory(ressource);
-                dispose(); 
-            });
-            add(ananasButton);
-
-            //Bouton annuler: 
-            JButton cancelButton = new JButton("Annuler");
-            cancelButton.addActionListener(e -> dispose());
-            add(cancelButton);
-            
-            setVisible(true); 
+                //Bouton annuler: 
+                JButton cancelButton = new JButton("Annuler");
+                cancelButton.addActionListener(e -> dispose());
+                add(cancelButton);
+                
+                setVisible(true); 
             }
         
         
@@ -105,15 +82,56 @@ public class EcranMachineConfig extends JFrame {
             }
         }
 
-         //Bouton annuler: 
-         JButton cancelButton = new JButton("Annuler");
-         cancelButton.addActionListener(e -> dispose());
-         add(cancelButton);
+        //Bouton annuler: 
+        JButton cancelButton = new JButton("Annuler");
+        cancelButton.addActionListener(e -> dispose());
+        add(cancelButton);
          
-         setVisible(true); 
+        setVisible(true); 
          
+        }
+
     }
 
+    // ----------------------------------------------- MÉTHODES POUR MANIPULER LES TABLEAUX -------------------------
+    private Ressource[] sansDoublons(Ressource[] ressourceDispo){
+        Ressource[] ans = new Ressource[8] ;
+
+        for (int i = 0; i < ressourceDispo.length; i++) {
+            if (ressourceDispo[i]!=null&&!isEgal(ans, ressourceDispo[i].getNom())) {
+                ans[i] = ressourceDispo[i] ;
+            }
+        }
+
+        return sansCaseNull(ans) ;
+    }
+
+    private boolean isEgal(Ressource[] ans, String s){
+        for (int i = 0; i < ans.length; i++) {
+            if (ans[i]!=null&&ans[i].getNom().equals(s)) {
+                return true ;
+            }
+        }
+        return false ;
+    }
+
+    private Ressource[] sansCaseNull(Ressource[] ans){
+        int taille = 0 ;
+        for (int i = 0; i < ans.length; i++) {
+            if (ans[i]!=null) {
+                taille ++ ;
+            }
+        }
+
+        Ressource[] answer = new Ressource[taille] ;
+        taille = 0 ;
+        for (int i = 0; i < ans.length; i++) {
+            if (ans[i]!=null) {
+                answer[taille] = ans[i] ;
+                taille ++ ;
+            }
+        }
+        return answer ;
     }
 
 }
