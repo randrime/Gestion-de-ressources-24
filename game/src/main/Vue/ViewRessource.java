@@ -5,7 +5,7 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.HashMap;
 import javax.imageio.ImageIO;
-
+import javax.swing.JPanel;
 import main.Modele.Carte;
 import main.Modele.Ressource;
 
@@ -21,11 +21,26 @@ public class ViewRessource {
         // Base path relatif au classpath
         String basePath = "/ressource/";
         try {
-            images.put("Fraise", ImageIO.read(getClass().getResourceAsStream(basePath + "fraise.png")));
-            images.put("Pomme", ImageIO.read(getClass().getResourceAsStream(basePath + "pomme.png")));
-            images.put("Banane", ImageIO.read(getClass().getResourceAsStream(basePath + "banane.png")));
-            images.put("Ananas", ImageIO.read(getClass().getResourceAsStream(basePath + "ananas.png")));
-            images.put("Pasteque", ImageIO.read(getClass().getResourceAsStream(basePath + "pasteque.png")));
+            images.put("fraise", ImageIO.read(getClass().getResourceAsStream(basePath + "fraise.png")));
+            images.put("pomme", ImageIO.read(getClass().getResourceAsStream(basePath + "pomme.png")));
+            images.put("banane", ImageIO.read(getClass().getResourceAsStream(basePath + "banane.png")));
+            images.put("ananas", ImageIO.read(getClass().getResourceAsStream(basePath + "ananas.png")));
+            images.put("pasteque", ImageIO.read(getClass().getResourceAsStream(basePath + "pasteque.png")));
+            images.put("basteque", ImageIO.read(getClass().getResourceAsStream(basePath + "basteque.png")));
+            images.put("fraisane", ImageIO.read(getClass().getResourceAsStream(basePath + "fraisane.png")));
+            images.put("fraisteque", ImageIO.read(getClass().getResourceAsStream(basePath + "fraisteque.png")));
+            images.put("franas", ImageIO.read(getClass().getResourceAsStream(basePath + "franas.png")));
+            images.put("pasnanas", ImageIO.read(getClass().getResourceAsStream(basePath + "pasnanas.png")));
+            images.put("paspomme", ImageIO.read(getClass().getResourceAsStream(basePath + "paspomme.png")));
+            images.put("pomane", ImageIO.read(getClass().getResourceAsStream(basePath + "pomane.png")));
+            images.put("sweetcocktail", ImageIO.read(getClass().getResourceAsStream(basePath + "sweetcocktail.png")));
+            images.put("suspiciouscocktail", ImageIO.read(getClass().getResourceAsStream(basePath + "suspiciouscocktail.png")));
+            images.put("spicycocktail", ImageIO.read(getClass().getResourceAsStream(basePath + "spicycocktail.png")));
+            images.put("confituremagique", ImageIO.read(getClass().getResourceAsStream(basePath + "confituremagique.png")));
+            images.put("saladefruits", ImageIO.read(getClass().getResourceAsStream(basePath + "saladefruits.png")));
+            images.put("jusfruits", ImageIO.read(getClass().getResourceAsStream(basePath + "jusfruits.png")));
+            images.put("smoothie", ImageIO.read(getClass().getResourceAsStream(basePath + "smoothie.png")));
+
         } catch (IOException | NullPointerException e) {
             System.err.println("Erreur lors du chargement des images : " + e.getMessage());
             e.printStackTrace();
@@ -54,7 +69,7 @@ public class ViewRessource {
             for (int j = 0; j < carte.getLongueur(); j++) { // Parcourir la longueur de la carte
                 if (carte.getCases()[i][j].getTypeCase() instanceof Ressource) {
                     // Ressource caseRessource = (Ressource) carte.getCases()[i][j].getTypeCase();
-                    String nomRessource = carte.getCases()[i][j].getTypeCase().getClass().getSimpleName();
+                    String nomRessource = carte.getCases()[i][j].getTypeCase().getClass().getSimpleName().toLowerCase();
                     BufferedImage img = images.get(nomRessource);
                     if (img != null) {
                         g.drawImage(img, 
@@ -68,4 +83,30 @@ public class ViewRessource {
             }
         }
     }
+
+    public void drawRessources(Graphics g, Ressource temp, JPanel panel) {
+        if (temp != null) {
+            String ressourceClassName = temp.getNom();
+            BufferedImage ressourceImage = images.get(ressourceClassName);
+            if (ressourceImage != null) {
+                g.drawImage(ressourceImage, 0, 0, panel.getWidth(), panel.getHeight(), null);
+            } else {
+                System.out.println(ressourceClassName);
+            }
+        } 
+    }
+
+    public void drawRessources(Graphics g, String temp, JPanel panel) {
+        if (images.containsKey(temp)) { 
+            BufferedImage ressourceImage = images.get(temp); 
+            if (ressourceImage != null) {
+                g.drawImage(ressourceImage, 0, 0, panel.getWidth(), panel.getHeight(), null);
+            } else {
+                System.out.println("Image introuvable pour : " + temp);
+            }
+        } else {
+            System.out.println("Clé non trouvée dans la HashMap : " + temp);
+        }
+    }
+    
 }

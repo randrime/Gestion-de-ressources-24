@@ -1,16 +1,19 @@
 package main.Vue;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
-import java.util.Timer;
-
 import javax.swing.JButton;
-
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import main.GamePanel;
 import main.Modele.*;
+
+
 
 public interface ViewInventaire {
 
@@ -71,12 +74,89 @@ public interface ViewInventaire {
 
     }
 
-    public static class InvRessource implements ViewInventaire{
+    public static class InvRessource extends JPanel implements ViewInventaire{
 
-        // private Ressource[][] ressources ;
+        private Ressource[] ressources ;
+        private ViewRessource viewRessource ;
+        private GamePanel gamePanel ;
         
-        public InvRessource(Joueur j){
-            // this.ressources = j.getInvRessources() ;
+        public InvRessource(GamePanel gamePanel){
+            this.gamePanel = gamePanel ;
+            this.ressources = gamePanel.getJoueur().getInvRessources() ;
+            this.viewRessource = new ViewRessource() ;
+            setOpaque(false);
+            gamePanel.getJoueur().addRessourceDeBase(new Pomme("pomme",2,1)) ;
+            gamePanel.getJoueur().addRessourceDeBase(new Pomme("pomme",2,1)) ;
+            gamePanel.getJoueur().addRessourceDeBase(new Banane("banane", 2, 1)) ;
+            gamePanel.getJoueur().addRessourceDeBase(new Pasteque("pasteque",2,1)) ;
+
+            JPanel titlePanel = new JPanel();
+            titlePanel.setOpaque(false);
+
+            JLabel titre = new JLabel("Inventaire : ", SwingConstants.CENTER);
+           
+            titre.setFont(new Font("Arial", Font.BOLD, 24));
+            titre.setBorder(new javax.swing.border.EmptyBorder(10, 0, 10, 0));
+            titlePanel.add(titre, BorderLayout.CENTER);
+            add(titlePanel);
+            add(titre);
+
+            for (Ressource ressource : ressources) {
+                if (ressource != null) {
+                    
+                    JPanel imagePanel = createImagePanel(ressource);
+                    add(imagePanel); 
+                } 
+            }
+
+            updateInventory();
+        }
+
+        public void updateInventory() {
+            removeAll();
+    
+            // Ajouter le titre à nouveau
+            JPanel titlePanel = new JPanel(new BorderLayout());
+            titlePanel.setOpaque(false);
+            JLabel titre = new JLabel("Inventaire :", SwingConstants.CENTER);
+            titre.setFont(new Font("Arial", Font.BOLD, 24));
+            titre.setBorder(new javax.swing.border.EmptyBorder(10, 0, 10, 0));
+            titlePanel.add(titre, BorderLayout.CENTER);
+            add(titlePanel);
+    
+            // Recharger les ressources
+            this.ressources = gamePanel.getJoueur().getInvRessources();
+            for (Ressource ressource : ressources) {
+                if (ressource != null) {
+                    JPanel imagePanel = createImagePanel(ressource);
+                    add(imagePanel);
+                }
+            }
+    
+            revalidate();
+            repaint();
+        }
+
+        private JPanel createImagePanel(Ressource ressource) {
+            JPanel panel = new JPanel(new BorderLayout());
+            panel.setPreferredSize(new Dimension(50, 50));
+
+            JPanel imagePanel = new JPanel() {
+                @Override
+                protected void paintComponent(Graphics g) {
+                    super.paintComponent(g);
+                    viewRessource.drawRessources(g, ressource, this);
+                }
+            };
+            imagePanel.setOpaque(false);
+            imagePanel.setPreferredSize(new Dimension(50, 50));
+
+            JLabel quantityLabel = new JLabel("x" + ressource.getQuantite(), SwingConstants.CENTER);
+
+            panel.add(imagePanel, BorderLayout.CENTER);
+            panel.add(quantityLabel, BorderLayout.SOUTH);
+
+            return panel;
         }
 
 

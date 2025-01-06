@@ -5,19 +5,12 @@ import java.io.File;
 import javax.swing.*;
 
 import main.GamePanel;
-import main.Modele.Joueur;
-import main.Vue.ViewInventaire.InvRessource;
 
 public class NavBar extends Ecran {
     // Pour afficher les boutons
     private JPanel buttonPanel;
     private JButton inventaire;
     private JButton save;
-    
-    // Pour afficher l'inventaire (en cours)
-    private JPanel inventairePanel ;
-    private Joueur joueur ;
-    private InvRessource invRessource ;
 
     // Pour l'action listenener de exitbouton
     private MenuPrincipal mp ;
@@ -40,13 +33,16 @@ public class NavBar extends Ecran {
         buttonPanel.setOpaque(false);  // Rend le panel des boutons transparent
 
         // Initialisation des boutons
-        inventaire = new JButton("Inventaire");
+        inventaire = new JButton("Inventaire et Craft");
         save = new JButton("Sauvegarder");
         save.addActionListener(e -> mp.saveGame());
 
 
         // Ajout des évènements
-
+        inventaire.addActionListener(e->{
+            gamePanel.getMenuAction().setVisible(false);
+            gamePanel.getEcranInvCraft().setVisible(true);
+        });
 
         // Définir une taille fixe pour tous les boutons
         Dimension buttonSize = new Dimension(150, 40);

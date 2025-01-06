@@ -1,6 +1,6 @@
 package main.Modele ; 
 
-public class CaseMarche extends TypeCase {
+public class CaseMarche implements TypeCase {
 
     public CaseMarche(){
         

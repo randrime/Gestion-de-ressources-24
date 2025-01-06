@@ -1,8 +1,5 @@
 package main.Vue;
 
-import main.GamePanel;
-import main.Vue.ViewInventaire.InvMachine;
-
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -12,8 +9,9 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
-
 import javax.swing.JButton;
+import main.GamePanel;
+import main.Vue.ViewInventaire.InvMachine;
 
 public class MenuAction extends Ecran{
     private GamePanel gamePanel ;
@@ -135,25 +133,25 @@ public class MenuAction extends Ecran{
 
         // Positionner les deux boutons au centre
         ajoutmachine.setBounds(
-                (panelWidth - buttonWidth) / 2 , // Centrer horizontalement
-                (panelHeight - buttonHeight) / 2 - buttonHeight - 10, // Centrer verticalement (légèrement au-dessus du centre)
-                buttonWidth, 
-                buttonHeight
+            (panelWidth - buttonWidth) / 2 , // Centrer horizontalement
+            (panelHeight - buttonHeight) / 2 - buttonHeight - 10, // Centrer verticalement (légèrement au-dessus du centre)
+            buttonWidth, 
+            buttonHeight
         );
 
         deplacement.setBounds(
-                (panelWidth - buttonWidth) / 2 , // Centrer horizontalement
-                (panelHeight - buttonHeight) / 2 + 10, // Juste en dessous du centre
-                buttonWidth, 
-                buttonHeight
+            (panelWidth - buttonWidth) / 2 , // Centrer horizontalement
+            (panelHeight - buttonHeight) / 2 + 10, // Juste en dessous du centre
+            buttonWidth, 
+            buttonHeight
         );
 
         // Positionner le bouton "Retour" en bas à droite
         exitButton.setBounds(
-                panelWidth - buttonWidth - 20, // 20px de marge depuis le bord droit
-                panelHeight - buttonHeight - 20, // 20px de marge depuis le bord bas
-                buttonWidth, 
-                buttonHeight
+            panelWidth - buttonWidth - 20, // 20px de marge depuis le bord droit
+            panelHeight - buttonHeight - 20, // 20px de marge depuis le bord bas
+            buttonWidth, 
+            buttonHeight
         );
     }
 

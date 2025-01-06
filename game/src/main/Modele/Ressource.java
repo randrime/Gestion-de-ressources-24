@@ -1,16 +1,18 @@
 package main.Modele ;
 
-public abstract class Ressource extends TypeCase{
+public abstract class Ressource{
     private String nom ; 
     private int quantite ; 
     private int prix ; 
+    private int quantiteMax ;
 
     public Ressource(String nom,int quantite, int prix){
         this.nom = nom ; 
         this.quantite = quantite ; 
         this.prix = prix ; 
+        this.quantiteMax = 10 ;
     }
-
+    
     // -------- GETTERS -------
     public String getNom() {return this.nom; }
     public int getPrix() {return this.prix; }
@@ -21,7 +23,6 @@ public abstract class Ressource extends TypeCase{
         this.quantite = quantite ;
     }
 
-    // -------- MÉTHODES -------
-    public abstract void recolter();
-
+    public int getQuantiteMax() {return this.quantiteMax ;}
+ 
 }

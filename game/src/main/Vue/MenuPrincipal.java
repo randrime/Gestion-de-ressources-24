@@ -11,7 +11,7 @@ import javax.swing.*;
 import main.GamePanel;
 
 public class MenuPrincipal extends Ecran{
-    private static JLabel title = new JLabel("Titre du jeu") ;
+    private static JLabel title = new JLabel("Cat & Co :)") ;
     protected JButton continueGame ;
     protected JButton play ;
     protected JButton settings ;

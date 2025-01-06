@@ -4,13 +4,15 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 
+import main.Modele.TypeCase.CaseDepart;
+
 public class Carte {
     private int largeur ; 
     private int longueur ; 
     private Case[][] cases ; 
     private Point positionDepart ; 
     private Point positionMarche ; 
-    private List<Ressource> ressourcesDeBase;
+    private List<RessourceDeBase> ressourcesDeBase;
 
     public Carte(int largeur, int longueur){
         this.largeur = largeur ; 
@@ -25,11 +27,11 @@ public class Carte {
      
     // Méthode d'initialisation
     private void initialiserRessources() {
-        ressourcesDeBase.add(new Fraise("fraise",5,4));
-        ressourcesDeBase.add(new Pomme("pomme",5,2));
-        ressourcesDeBase.add(new Ananas("ananas",5,3));
-        ressourcesDeBase.add(new Banane("banane",5,6));
-        ressourcesDeBase.add(new Pasteque("pasteque",5,4));
+        ressourcesDeBase.add(new Fraise("fraise",1,4));
+        ressourcesDeBase.add(new Pomme("pomme",1,2));
+        ressourcesDeBase.add(new Ananas("ananas",1,3));
+        ressourcesDeBase.add(new Banane("banane",1,6));
+        ressourcesDeBase.add(new Pasteque("pasteque",1,4));
     }
 
     //Créer une carte avec toutes ses initialisations
@@ -76,17 +78,17 @@ public class Carte {
         int x ; 
         int y ; 
 
-        for (Ressource ressource : ressourcesDeBase){
-            for (int i=0 ; i<3 ; i++){ // 3exemplaires de chaque ressource de base 
+        for (RessourceDeBase ressource : ressourcesDeBase){
+            for (int i=0 ; i<3 ; i++){ // 3 exemplaires de chaque ressource de base 
                 boolean placee = false ; 
                 while(!placee){
                     // placer de manière aléatoire 
-                    x = rand.nextInt(largeur); 
-                    y = rand.nextInt(longueur); 
+                    x = rand.nextInt(longueur); 
+                    y = rand.nextInt(largeur); 
 
                     //vérifier si la case est vide
-                    if(cases[x][y].getTypeCase() == null){
-                        cases[x][y].setTypeCase(ressource); 
+                    if(cases[y][x].getTypeCase() == null){
+                        cases[y][x].setTypeCase(ressource); 
                         placee = true ; 
                     }
                 }
@@ -121,7 +123,8 @@ public class Carte {
                         for (int[] adjDir : directions) {
                             int adjX = newX + adjDir[0];
                             int adjY = newY + adjDir[1];
-                            if (adjX >= 0 && adjX < largeur && adjY >= 0 && adjY < longueur && !visitee[adjX][adjY]) {
+                            if (adjX >= 0 && adjX < largeur && adjY >= 0 && adjY < longueur && !visitee[adjX][adjY] 
+                                && !(cases[adjX][adjY].getTypeCase() instanceof CaseMarche && !(cases[adjX][adjY].getTypeCase() instanceof CaseDepart) )) {
                                 cases[adjX][adjY].setTypeCase(null); // case vide
                                 visitee[adjX][adjY] = true;
                                 liste.add(new Point(adjX, adjY));
@@ -135,6 +138,6 @@ public class Carte {
     }
 
     //-----------------GETTERS-------------
-    public List<Ressource> getRessourcesDeBase(){return this.ressourcesDeBase;}
+    public List<RessourceDeBase> getRessourcesDeBase(){return this.ressourcesDeBase;}
     
 }

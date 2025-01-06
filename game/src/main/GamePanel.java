@@ -6,10 +6,14 @@ import java.awt.event.MouseEvent;
 import javax.swing.* ;
 import main.Modele.*;
 import main.Modele.Point;
+import main.Vue.EcranInvRessourceCraft;
+import main.Vue.EcranInventaireRecolteuse;
+import main.Vue.EcranInventaireUsine;
+import main.Vue.EcranMachineConfig;
 import main.Vue.EcranMarche;
 import main.Vue.MenuAction;
 import main.Vue.ViewCarte;
-import main.Vue.ViewJoueur;
+import main.Vue.ViewJoueur; 
 
 public class GamePanel extends JPanel implements Runnable {
 
@@ -22,7 +26,11 @@ public class GamePanel extends JPanel implements Runnable {
     private ViewJoueur viewJoueur;
 
     private MenuAction menuAction ;
-    private boolean isClicked ;
+    private volatile boolean isClicked ;
+
+    private EcranInvRessourceCraft invRessourceCraft ;
+    private EcranInventaireRecolteuse ecranInventaireRecolteuse ;
+    private EcranInventaireUsine ecranInventaireUsine ;
 
     // Pour avoir la position de là où la souris a cliqué 
     // (par défaut -1 = en dehors de la carte)
@@ -36,6 +44,9 @@ public class GamePanel extends JPanel implements Runnable {
     //Pour la logique de l'écran marché
     private EcranMarche ecranMarche ; 
     private boolean marcheOuvert ; 
+
+    // Pour la récolte laborieuse et immédiate
+    private boolean isAdd = false ;
 
     // ------------------------------------------ CONSTRUCTEUR POUR UNE NOUVELLE PARTIE ---------------------------------
     public GamePanel() {
@@ -58,46 +69,48 @@ public class GamePanel extends JPanel implements Runnable {
     private void initialisation(){
           
         //Pour le colorier le gamePanel
-           setBackground(new Color(137, 200, 250));
-           this.setLayout(null);
-          //position du joueur par défaut : au centre de la carte
-           this.joueur = new Joueur("slay", carte.getLongueur() / 2, carte.getLargeur() / 2, 1, 0) ;
-           this.viewJoueur = new ViewJoueur(joueur);
+        setBackground(new Color(137, 200, 250));
+        this.setLayout(null);
+        //position du joueur par défaut : au centre de la carte
+        this.joueur = new Joueur("slay", carte.getLongueur() / 2, carte.getLargeur() / 2, 1, 10000) ;
+        this.viewJoueur = new ViewJoueur(joueur);
            
-          // Initialisation du clavier
-          this.clavier = new KeyHandler();
-          this.addKeyListener(clavier);
-          this.setFocusable(true);
-          this.requestFocusInWindow();
+        // Initialisation du clavier
+        this.clavier = new KeyHandler();
+        this.addKeyListener(clavier);
+        this.setFocusable(true);
+        this.requestFocusInWindow();
   
-          // Initialisation du menu d'action
-          this.menuAction = new MenuAction(this);
-          add(menuAction);
-          // this.isClicked = false ;
-  
-          // Initialiser l'écran du marché
-          this.ecranMarche = new EcranMarche(this);
-          this.marcheOuvert = false;
-          this.add(ecranMarche);
-          ecranMarche.setVisible(false);
-  
-  
-          //pour afficher l'inventaire du joueur (en cours : quand on clique sur une case libre)
-          // this.invMachine = new InvMachine(joueur,this) ;
-          // add(invMachine);
+        // Initialisation du menu d'action
+        this.menuAction = new MenuAction(this);
+        add(menuAction);
           
-          // Pour séléctionner une case
-          this.addMouseListener(new MouseAdapter() {
-              @Override
-              public void mouseClicked(MouseEvent e) {
-                  // pour avoir les valeurs de là où on a cliqué
-                  xCurrentCell = e.getX();
-                  yCurrentCell = e.getY();
+        // Initialisation de l'écran de caft et inventaire :
+        this.invRessourceCraft = new EcranInvRessourceCraft(this) ;
+        add(invRessourceCraft) ;
+
+        this.ecranInventaireRecolteuse = new EcranInventaireRecolteuse(this, joueur) ;
+        this.ecranInventaireUsine = new EcranInventaireUsine(this, joueur) ;
   
-                  isClicked = true ;
-                  
-              }
-          });
+        // Initialiser l'écran du marché
+        this.ecranMarche = new EcranMarche(this);
+        this.marcheOuvert = false;
+        this.add(ecranMarche);
+        ecranMarche.setVisible(false);
+          
+        // Pour séléctionner une case
+        this.addMouseListener(new MouseAdapter() {
+            @Override
+                public void mouseClicked(MouseEvent e) {
+                    // pour avoir les valeurs de là où on a cliqué
+                    if (!isClicked) {
+                        xCurrentCell = e.getX();
+                        yCurrentCell = e.getY();
+        
+                        isClicked = true ;
+                    }
+                }
+        });
     }
 
     @Override
@@ -123,23 +136,49 @@ public class GamePanel extends JPanel implements Runnable {
             if (isClicked && xCurrentCell<cellSize*carte.getLongueur()&&yCurrentCell<cellSize*carte.getLargeur()) {
                 int i = viewCarte.getICase();
                 int j = viewCarte.getJCase();
+
+                int joueurX = joueur.getJoueurX() ;
+                int joueurY = joueur.getJoueurY() ;
                 
-                 
                 // Obtenez la position de la case du marché
                 Point positionMarche = carte.getPositionMarche();
                 int x = positionMarche.getX();
                 int y  = positionMarche.getY();
 
                 // Vérifiez si le joueur est adjacent à la case du marché
-                boolean adjacent =( joueur.getJoueurX() == x && joueur.getJoueurY() == y+1 )||((joueur.getJoueurX() == x-1 || joueur.getJoueurX() == x+1)&& joueur.getJoueurY()==0);
+                boolean adjacentMarche = ( joueurX == x && joueurY == y+1 )
+                                        ||((joueurX == x-1 || joueurX == x+1)
+                                            && joueurY ==0);
 
-                if (adjacent&&carte.getCases()[i][j].getTypeCase() instanceof CaseMarche){ 
-                    ouvrirEcranMarche(); // Ouvrir l'écran du marché
-                } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null && carte.getCases()[i][j].getTypeCase()==null) {
+                // Si la case est une ressource et que le joueur est à côté
+                boolean adjacentRessource = isRessourceAdjacent(i, j) 
+                                            && ((joueurX==j && (joueurY==i+1||joueurY==i-1))
+                                            || (joueurY==i && (joueurX==j+1||joueurX==j-1)));
+
+                if (carte.getCases()[i][j].getTypeCase() instanceof Machine && isAdjacentToMachine(j, i)) {
+                    ouvrirInventaireMachine((Machine) carte.getCases()[i][j].getTypeCase(), i, j);
+                    isClicked = false;
+                } else if (adjacentMarche && carte.getCases()[i][j].getTypeCase() instanceof CaseMarche) {
+                    ouvrirEcranMarche();
+                    isClicked = false;
+                } else if (i != -1 && j != -1 && carte.getCases()[i][j].getTypeCase() == null && !invRessourceCraft.isVisible()) {
                     menuAction.setVisible(true);
                     this.setFocusable(false);
                     revalidate();
                     repaint();
+                } else if (adjacentRessource&&!isAdd) {
+                    TypeCase temp = carte.getCases()[i][j].getTypeCase();
+                    RessourceDeBase ressource = (RessourceDeBase) temp.getRessource();
+
+                    if (ressource instanceof Pasteque || ressource instanceof Ananas || ressource instanceof Banane ) {
+                        recolteLaborieuse(ressource);
+                    } else {
+                        recolteImmediate(ressource) ;
+                    }
+                    
+                } 
+                else {
+                    resetIsClicked();
                 }
             }
             
@@ -158,8 +197,6 @@ public class GamePanel extends JPanel implements Runnable {
             }
         }
     }
-    
-    
 
     // Déplacement du joueur sur la carte selon la touche de clavier pressée 
     public void update() {
@@ -180,7 +217,7 @@ public class GamePanel extends JPanel implements Runnable {
         }
     
         // Vérifier si la nouvelle position est une case vide
-        if (carte.getCases()[newY][newX].getTypeCase()==null && carte.getCases()[newY][newX].getTypeCase() == null || (newX == carte.getLongueur() / 2 && newY == carte.getLargeur() / 2)){
+        if (carte.getCases()[newY][newX].getTypeCase()==null || (newX == carte.getLongueur() / 2 && newY == carte.getLargeur() / 2)){
             joueur.setJoueurX(newX);
             joueur.setJoueurY(newY);
         }
@@ -218,55 +255,112 @@ public class GamePanel extends JPanel implements Runnable {
         this.requestFocus();
     }
 
+    // ----------------------------------------------- MÉTHODES POUR ÉCRANS INVENTAIRES DES MACHINES -------------------------
+    private boolean isAdjacentToMachine(int x, int y) {
+        int[] dx = {-1, 1, 0, 0};
+        int[] dy = {0, 0, -1, 1};
+        for (int i = 0; i < 4; i++) {
+            int newX = joueur.getJoueurX() + dx[i];
+            int newY = joueur.getJoueurY() + dy[i];
+            if (newX == x && newY == y) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    private void ouvrirInventaireMachine(Machine machine, int iCase, int jCase) {
+        if (machine instanceof Machine.Recolteuse) {
+            ecranInventaireRecolteuse.initInventory(machine);
+            ecranInventaireRecolteuse.setVisible(true);
+        } else if (machine instanceof Machine.Usine) {
+            ecranInventaireUsine.initInventory(machine);
+            ecranInventaireUsine.setVisible(true);
+        }
+        isClicked = false;
+    }
+    
+    public void arreterRecolte(Machine machine) { //méthode à appeler lorsqu'une machine est retirée ou le jeu est fermé
+        if (machine instanceof Machine.Recolteuse) {
+            ((Machine.Recolteuse) machine).getTimer().cancel();
+        }
+    }
+
+    
+    public Ressource[] getRessourceDispo(int iCase, int jCase){
+        Ressource[] ans = new Ressource[8];
+        int index = 0 ;
+
+        int startI = Math.max(0, iCase - 1); 
+        int endI = Math.min(carte.getLargeur() - 1, iCase + 1); 
+        int startJ = Math.max(0, jCase - 1);
+        int endJ = Math.min(carte.getLongueur() - 1, jCase + 1);
+        for (int i = startI ; i <= endI; i++) {
+            for (int j = startJ; j <= endJ; j++) {
+                if (carte.getCases()[i][j].getTypeCase() instanceof RessourceDeBase) {
+                    ans[index] = (Ressource) carte.getCases()[i][j].getTypeCase() ;
+                    index ++ ;
+                } 
+            }
+        }
+        return ans ;
+    }
+
+    // ----------------------------------------- Méthode pour placer une machine ----------------------
+
     public boolean addMachinetoMap(Machine temp) {
         int iCase = viewCarte.getICase() ;
         int jCase = viewCarte.getJCase() ;
         if (carte.getCases()[iCase][jCase].getTypeCase() != null) {
             return false; 
         }
+
+        // les bornes d'où on explore
+        int startI = Math.max(0, iCase - 1); 
+        int endI = Math.min(carte.getLargeur() - 1, iCase + 1); 
+        int startJ = Math.max(0, jCase - 1);
+        int endJ = Math.min(carte.getLongueur() - 1, jCase + 1);
+
         // Si c'est une machine récolteuse 
-        if (temp instanceof Machine.Recolteuse && isRecolteuseAdjacent(iCase, jCase)) {
+        if (temp instanceof Machine.Recolteuse && isRecolteuseAdjacent(startI,endI,startJ,endJ)) {
             // si c'est dropCollector et qu'il ya des pommes ou des bananes autour
-            if (temp instanceof DropCollector && isPommeOrBanane(iCase, jCase)) {
+            if (temp instanceof DropCollector && isPommeOrBanane(startI,endI,startJ,endJ)) {
                 this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+                // Ouvrir l'écran de configuration de la machine
+                new EcranMachineConfig(this, temp, getRessourceDispo(iCase, jCase)).setVisible(true);
                 return true ;
             }
-            if (temp instanceof FruitPicker && isFraisePastequeAnanas(iCase, jCase)) {
+            if (temp instanceof FruitPicker && isFraisePastequeAnanas(startI,endI,startJ,endJ)) {
                 this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+                // Ouvrir l'écran de configuration de la machine
+                new EcranMachineConfig(this, temp, getRessourceDispo(iCase, jCase)).setVisible(true);
                 return true ;
             }
             return false ;
         } 
         if (temp instanceof Machine.Usine ) {
             this.carte.getCases()[iCase][jCase].setTypeCase(temp) ;
+            // Ouvrir l'écran de configuration de la machine
+            new EcranMachineConfig(this, temp, getRessourceDispo(iCase, jCase)).setVisible(true);
             return true ;
         }
         return false ;
     }
 
-    private boolean isFraisePastequeAnanas(int iCase, int jCase){
-        if (carte.getCases()[iCase][jCase].getTypeCase() != null) {
-            return false; 
-        }
-        for (int i = iCase - 1 ; i <= iCase+1; i++) {
-            for (int j = jCase - 1; j <= jCase+1; j++) {
+    private boolean isFraisePastequeAnanas(int startI,int endI, int startJ, int endJ){
+        for (int i = startI ; i <= endI; i++) {
+            for (int j = startJ; j <= endJ; j++) {
                 if (carte.getCases()[i][j].getTypeCase() instanceof Fraise || carte.getCases()[i][j].getTypeCase() instanceof Pasteque || carte.getCases()[i][j].getTypeCase() instanceof Ananas) {
                     return true ;
-                }
+                } 
             }
         }
         return false ;
     }
 
-
-
-
-    private boolean isPommeOrBanane(int iCase, int jCase){
-        if (carte.getCases()[iCase][jCase].getTypeCase() != null) {
-            return false; 
-        }
-        for (int i = iCase - 1 ; i <= iCase+1; i++) {
-            for (int j = jCase - 1; j <= jCase+1; j++) {
+    private boolean isPommeOrBanane(int startI,int endI, int startJ, int endJ){
+        for (int i = startI ; i <= endI; i++) {
+            for (int j = startJ; j <= endJ; j++) {
                 if (carte.getCases()[i][j].getTypeCase() instanceof Pomme || carte.getCases()[i][j].getTypeCase() instanceof Banane) {
                     return true ;
                 }
@@ -275,12 +369,9 @@ public class GamePanel extends JPanel implements Runnable {
         return false ;
     }
 
-    private boolean isRecolteuseAdjacent(int iCase, int jCase){
-        if (carte.getCases()[iCase][jCase].getTypeCase() != null || carte.getCases()[iCase][jCase].getTypeCase() != null) {
-            return false; 
-        }
-        for (int i = iCase - 1 ; i <= iCase+1; i++) {
-            for (int j = jCase - 1; j <= jCase+1; j++) {
+    private boolean isRecolteuseAdjacent(int startI,int endI, int startJ, int endJ){
+        for (int i = startI ; i <= endI; i++) {
+            for (int j = startJ; j <= endJ; j++) {
                 if (carte.getCases()[i][j].getTypeCase() instanceof Ressource) {
                     return true ;
                 }
@@ -288,9 +379,52 @@ public class GamePanel extends JPanel implements Runnable {
         }
         return false ;
     }
-    
-    
 
+    // ----------------------------------------- Méthode pour la récolte immédiate et laborieuse ----------------------
+    
+    private void resetIsClicked() {
+        isClicked = false;
+        xCurrentCell = -1;
+        yCurrentCell = -1;
+    }
+
+    public boolean isRessourceAdjacent(int i, int j){
+        if (carte.getCases()[i][j].getTypeCase() instanceof RessourceDeBase) {
+            return true ;
+        }
+        return false ;
+    }
+
+    public void recolteLaborieuse(Ressource ressource){
+        new Thread(() -> {
+            try {
+                SwingUtilities.invokeLater(() -> setFocusable(false));
+                
+                isAdd = joueur.addRessourceDeBase(ressource);
+                invRessourceCraft.getInvRessource().updateInventory();
+                
+                Thread.sleep(2000); 
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            } finally {
+                resetIsClicked();
+                isAdd = false ;
+                SwingUtilities.invokeLater(() -> {
+                    setFocusable(true);
+                    requestFocusInWindow();
+                });
+                
+            }
+        }).start();
+    }
+
+    public void recolteImmediate(Ressource ressource){
+        joueur.addRessourceDeBase(ressource);
+        invRessourceCraft.getInvRessource().updateInventory();
+        isAdd = false ;
+        resetIsClicked();
+    }
+    
     // SETTERS ET GETTERS 
 
     public void setIsCliked(boolean b) { this.isClicked = b; }
@@ -298,5 +432,8 @@ public class GamePanel extends JPanel implements Runnable {
     public Joueur getJoueur() { return this.joueur ;}
     public ViewCarte getViewCarte(){ return this.viewCarte ;}
     public Carte getCarte(){ return this.carte;  }
+    public EcranInvRessourceCraft getEcranInvCraft() { return this.invRessourceCraft ;}
+    public MenuAction getMenuAction() { return this.menuAction ;}
+    public EcranInventaireRecolteuse getInvRecolteuse() { return this.ecranInventaireRecolteuse ;}
 
 }
