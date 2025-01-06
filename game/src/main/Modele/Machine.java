@@ -3,9 +3,7 @@ package main.Modele;
 import java.util.Random;
 import java.util.Timer;
 import java.util.TimerTask;
-
 import javax.swing.SwingUtilities;
-
 import main.Vue.EcranInventaireRecolteuse;
 
 public abstract class Machine implements TypeCase {
@@ -140,9 +138,15 @@ public abstract class Machine implements TypeCase {
     public abstract static class Recolteuse extends Machine {
         private Ressource ressourceARecolter ; 
         private Timer timer ; 
+        public EcranInventaireRecolteuse ecranInventaire; // Ajout d'une référence à l'écran d'inventaire
         
         public Recolteuse(Joueur j){
             super(j) ;
+        }
+
+        // Méthode pour définir l'écran d'inventaire associé
+        public void setEcranInventaire(EcranInventaireRecolteuse ecran) {
+            this.ecranInventaire = ecran;
         }
 
         public void demarrerRecolte() {
@@ -160,6 +164,10 @@ public abstract class Machine implements TypeCase {
                 Ressource nouvelleRessource = creerNouvelleRessource();
                 if (nouvelleRessource != null) {
                     addToInventory(nouvelleRessource);
+                    // Mise à jour de l'affichage de l'inventaire après chaque récolte
+                    if (ecranInventaire != null) {
+                        SwingUtilities.invokeLater(() -> ecranInventaire.updateInventoryDisplay(getInventory()));
+                    }
                 }
             }
         }

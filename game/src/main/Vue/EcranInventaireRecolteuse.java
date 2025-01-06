@@ -19,6 +19,8 @@ public class EcranInventaireRecolteuse extends EcranInventaireMachine {
     public void initInventory(Machine machine) {
         this.recolteuse = (Machine.Recolteuse) machine ;
         this.invRessRecolt = recolteuse.getInventory() ;
+        System.out.println("EcranRecol"+recolteuse);
+        this.recolteuse.setEcranInventaire(this); // Associer cet écran à la récolteuse
         initialiserUI();
         updateInventoryDisplay(invRessRecolt) ;
     }
@@ -44,17 +46,17 @@ public class EcranInventaireRecolteuse extends EcranInventaireMachine {
         inventoryPanel.setOpaque(false); // Fond transparent
 
         for (Ressource ressource : invRessRecolt) {
-            if (ressource != null) {
+            if (ressource != null && ressource.getQuantite() > 0) {
                 JButton ressourceButton = new JButton(ressource.getNom() + " (x" + ressource.getQuantite() + ")");
                 ressourceButton.addActionListener(e -> {
                     // Transférer la ressource de la machine au joueur
                     joueur.addRessourceDeBase(ressource);
-                    ((Machine.Recolteuse) recolteuse).removeFromInventory(ressource);
-                    updateInventoryDisplay(invRessRecolt); // Mettre à jour l'affichage de l'inventaire
+                    recolteuse.removeFromInventory(ressource);
+                    updateInventoryDisplay(recolteuse.getInventory());
                 });
-                inventoryPanel.add(ressourceButton); // Ajouter le bouton au panneau d'inventaire
+                inventoryPanel.add(ressourceButton);
             }
-        }
+        }    
 
         add(inventoryPanel, BorderLayout.CENTER); // Ajouter le panneau d'inventaire au centre
 
@@ -69,11 +71,14 @@ public class EcranInventaireRecolteuse extends EcranInventaireMachine {
     }
 
     public void updateInventoryDisplay(Ressource[] inventory) {
-        removeAll(); // Effacer les composants précédents
-        initialiserUI(); // Réinitialiser l'interface utilisateur pour rafraîchir l'affichage
-        revalidate(); // Rafraîchir la disposition
-        repaint(); // Redessiner le panneau
+        SwingUtilities.invokeLater(() -> {
+            this.invRessRecolt = inventory; // Mettre à jour la référence locale
+            initialiserUI();
+            revalidate();
+            repaint();
+        });
     }
+    
 
    
 }

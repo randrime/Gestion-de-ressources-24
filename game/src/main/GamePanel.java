@@ -157,7 +157,6 @@ public class GamePanel extends JPanel implements Runnable {
 
                 if (carte.getCases()[i][j].getTypeCase() instanceof Machine && isAdjacentToMachine(j, i)) {
                     ouvrirInventaireMachine((Machine) carte.getCases()[i][j].getTypeCase(), i, j);
-                    
                     isClicked = false;
                 } else if (adjacentMarche && carte.getCases()[i][j].getTypeCase() instanceof CaseMarche) {
                     ouvrirEcranMarche();

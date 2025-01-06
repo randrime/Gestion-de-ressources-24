@@ -1,5 +1,7 @@
 package main.Modele;
 
+import javax.swing.SwingUtilities;
+
 public class DropCollector extends Machine.Recolteuse {
     private static final int CAPACITE_MAX = 50; // Capacité maximale de l'inventaire
     private Ressource[] inventaire;
@@ -20,19 +22,19 @@ public class DropCollector extends Machine.Recolteuse {
     @Override
     public void addToInventory(Ressource ressource) {
         if (!isInventoryFull()) {
-            // Cherche une place libre dans l'inventaire ou une ressource du même type
-            for (int i = 0; i < CAPACITE_MAX; i++) {
-                if (inventaire[i] == null) {
-                    // Place libre trouvée, on ajoute la nouvelle ressource
-                    inventaire[i] = ressource;
-                    quantiteActuelle++;
-                    break;
-                } else if (inventaire[i].getNom().equals(ressource.getNom())) {
-                    // Ressource du même type trouvée, on augmente sa quantité
-                    inventaire[i].setQuantite(inventaire[i].getQuantite() + ressource.getQuantite());
-                    break;
-                }
-            }
+        for (int i = 0; i < inventory.length; i++) {
+           if (inventory[i].getNom().toLowerCase().equals(ressource.getNom().toLowerCase())) {
+                inventory[i].setQuantite(inventory[i].getQuantite() + 1);
+                return; 
+           }else if(inventory[i] == null) {
+                inventory[i] = ressource;
+                return; 
+          }
+        }
+        if (ecranInventaire != null) {
+            SwingUtilities.invokeLater(() -> ecranInventaire.updateInventoryDisplay(inventory));
         }
     }
+}
+
 }

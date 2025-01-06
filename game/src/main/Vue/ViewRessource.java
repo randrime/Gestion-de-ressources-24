@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.util.HashMap;
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
-
 import main.Modele.Carte;
 import main.Modele.Ressource;
 

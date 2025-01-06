@@ -1,8 +1,5 @@
 package main.Vue;
 
-import main.GamePanel;
-import main.Vue.ViewInventaire.InvMachine;
-
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -12,8 +9,9 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
-
 import javax.swing.JButton;
+import main.GamePanel;
+import main.Vue.ViewInventaire.InvMachine;
 
 public class MenuAction extends Ecran{
     private GamePanel gamePanel ;

@@ -2,7 +2,6 @@ package main.Vue;
 
 import java.awt.*;
 import javax.swing.*;
-
 import main.GamePanel;
 import main.Modele.*;
 
