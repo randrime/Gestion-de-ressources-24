@@ -1,7 +1,5 @@
 package main.Modele;
 
-import javax.swing.SwingUtilities;
-
 public class FruitPicker extends Machine.Recolteuse {
     private static final int CAPACITE_MAX = 15; // Capacité maximale de l'inventaire
     private Ressource[] inventaire;

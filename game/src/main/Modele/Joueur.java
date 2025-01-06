@@ -37,6 +37,18 @@ public class Joueur {
             }
         }
     }
+    
+    // Méthode pour ajouter une machine à l'inventaire des machines
+    public void addMachine(Machine machine) {
+        for (int i = 0; i < machines.length; i++) {
+            if (machines[i] == null) {
+                machines[i] = machine;
+                System.out.println("Machine " + machine.getClass().getSimpleName() + " ajoutée à l'inventaire du joueur.");
+                return;
+            }
+        }
+        System.out.println("L'inventaire des machines est plein. Impossible d'ajouter une nouvelle machine.");
+    }
 
     //--------- GETTERS ----------
     public String getPseudo() {return this.pseudo; }

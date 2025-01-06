@@ -72,7 +72,7 @@ public class GamePanel extends JPanel implements Runnable {
         setBackground(new Color(137, 200, 250));
         this.setLayout(null);
         //position du joueur par défaut : au centre de la carte
-        this.joueur = new Joueur("slay", carte.getLongueur() / 2, carte.getLargeur() / 2, 1, 0) ;
+        this.joueur = new Joueur("slay", carte.getLongueur() / 2, carte.getLargeur() / 2, 1, 10000) ;
         this.viewJoueur = new ViewJoueur(joueur);
            
         // Initialisation du clavier

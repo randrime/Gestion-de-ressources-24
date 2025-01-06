@@ -9,13 +9,13 @@ import main.Vue.EcranInventaireUsine;
 
 public abstract class Machine implements TypeCase {
 
-    protected enum ConfigMachine{
+    public enum ConfigMachine{
         XL("XL"),
         Rapide("Rapide"),
         Polyvalente("Polyvalente"),
         Fragile("Fragile") ;
 
-        private String config ;
+        public String config ;
 
         ConfigMachine(String config){
             this.config = config ;
@@ -27,7 +27,7 @@ public abstract class Machine implements TypeCase {
         
     }
 
-    protected ConfigMachine[] configuration;
+    public ConfigMachine[] configuration;
     protected Ressource[] invRessourceJoueur;
     protected Ressource[] inventory;
     private EcranInventaireRecolteuse vue;
