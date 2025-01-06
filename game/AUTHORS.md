@@ -1,2 +1,0 @@
-RANDRIANARISOA Mendrika  
-LONG Dalenne

@@ -1,0 +1,8 @@
+Argent:0
+InventaireMachine:
+InvMachine:0,JamFactory
+InvMachine:1,CocktailMaker
+InvMachine:2,DropCollector
+InvMachine:3,FruitMixer
+InvMachine:4,FruitPicker
+InventaireRessource :
