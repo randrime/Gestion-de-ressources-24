@@ -19,22 +19,22 @@ public class DropCollector extends Machine.Recolteuse {
         return quantiteActuelle >= CAPACITE_MAX;
     }
 
-    @Override
-    public void addToInventory(Ressource ressource) {
-        if (!isInventoryFull()) {
-        for (int i = 0; i < inventory.length; i++) {
-           if (inventory[i].getNom().toLowerCase().equals(ressource.getNom().toLowerCase())) {
-                inventory[i].setQuantite(inventory[i].getQuantite() + 1);
-                return; 
-           }else if(inventory[i] == null) {
-                inventory[i] = ressource;
-                return; 
-          }
-        }
-        if (ecranInventaire != null) {
-            SwingUtilities.invokeLater(() -> ecranInventaire.updateInventoryDisplay(inventory));
-        }
-    }
-}
+    // @Override
+    // public void addToInventory(Ressource ressource) {
+    //     if (!isInventoryFull()) {
+    //     for (int i = 0; i < inventory.length; i++) {
+    //        if (inventaire[i]!=null&&inventory[i].getNom().toLowerCase().equals(ressource.getNom().toLowerCase())) {
+    //             inventory[i].setQuantite(inventory[i].getQuantite() + 1);
+    //             return; 
+    //        }else if(inventory[i] == null) {
+    //             inventory[i] = ressource;
+    //             return; 
+    //       }
+    //     }
+    //     if (ecranInventaire != null) {
+    //         SwingUtilities.invokeLater(() -> ecranInventaire.updateInventoryDisplay(inventory));
+    //     }
+    // }
+    // }
 
 }

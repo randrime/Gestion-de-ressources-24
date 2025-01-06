@@ -14,8 +14,10 @@ public class EcranMachineConfig extends JFrame {
     public EcranMachineConfig(GamePanel gamePanel, Machine machine, Ressource[] ressourceDispo) {
         this.gamePanel = gamePanel ;
         this.machine = machine; 
-        this.recette = new Recette();
         this.ressourceDispo = ressourceDispo;
+        if (machine instanceof Machine.Usine) {
+            this.recette = new Recette( (Machine.Usine) machine);
+        }
     
         setTitle("Configuration de la machine");
         setSize(300, 200);
@@ -59,7 +61,7 @@ public class EcranMachineConfig extends JFrame {
         ressourceDispButton.addActionListener(e -> {
             recolteuse.setRessourceARecolter(ressource);
             recolteuse.demarrerRecolte();
-            
+
             dispose();
         });
         add(ressourceDispButton);
@@ -80,7 +82,7 @@ public class EcranMachineConfig extends JFrame {
         JButton recetteButton = new JButton(recetteRessource.getNom());
         recetteButton.addActionListener(e -> {
             ((Machine.Usine) machine).setRecette(recetteRessource);
-            ((Machine.Usine) machine).addToInventory(recetteRessource);
+            ((Machine.Usine) machine).addRessource(recetteRessource);
             dispose();
         });
         add(recetteButton);

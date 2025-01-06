@@ -19,7 +19,6 @@ public class EcranInventaireRecolteuse extends EcranInventaireMachine {
     public void initInventory(Machine machine) {
         this.recolteuse = (Machine.Recolteuse) machine ;
         this.invRessRecolt = recolteuse.getInventory() ;
-        System.out.println("EcranRecol"+recolteuse);
         this.recolteuse.setEcranInventaire(this); // Associer cet écran à la récolteuse
         initialiserUI();
         updateInventoryDisplay(invRessRecolt) ;
@@ -28,7 +27,6 @@ public class EcranInventaireRecolteuse extends EcranInventaireMachine {
 
     @Override
     protected void initialiserUI() {
-
         setLayout(new BorderLayout());
         setBackground(new Color(200, 220, 255)); // Couleur de fond claire pour une meilleure visibilité
 
@@ -67,7 +65,7 @@ public class EcranInventaireRecolteuse extends EcranInventaireMachine {
         
         setSize(600, 400); // Définir une taille plus grande pour la fenêtre (largeur x hauteur)
         setLocationRelativeTo(gamePanel); // Centrer la fenêtre par rapport au panneau de jeu
-        setVisible(true); // Afficher la fenêtre de dialogue
+        // setVisible(true); // Afficher la fenêtre de dialogue
     }
 
     public void updateInventoryDisplay(Ressource[] inventory) {

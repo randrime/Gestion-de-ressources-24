@@ -5,6 +5,7 @@ import java.util.Timer;
 import java.util.TimerTask;
 import javax.swing.SwingUtilities;
 import main.Vue.EcranInventaireRecolteuse;
+import main.Vue.EcranInventaireUsine;
 
 public abstract class Machine implements TypeCase {
 
@@ -72,20 +73,81 @@ public abstract class Machine implements TypeCase {
         return false ;
     }
 
-    public void addToInventory(Ressource ressource) {
-        for (int i = 0; i < inventory.length; i++) {
-            if (inventory[i] == null) {
-                inventory[i] = ressource;
-                if (vue != null) {
-                    SwingUtilities.invokeLater(() -> vue.updateInventoryDisplay(inventory));
+    public boolean addRessource(Ressource ressource) {
+        RecetteRessource temp = (RecetteRessource) ressource ;
+        // s'il y a la ressource dans l'inventaire
+        if (isSameRessource(temp)) {
+            for (int i = 0; i < inventory.length; i++) {
+                // si le stack n'est pas encore plein
+                if (inventory[i] != null 
+                    && inventory[i].getNom().toLowerCase().equals(temp.getNom().toLowerCase())
+                    && inventory[i].getQuantite()+1 <=inventory[i].getQuantiteMax()) {
+                    inventory[i].setQuantite(inventory[i].getQuantite()+1);
+                    return true ;
                 }
-                return;
+            }         
+        }
+        for (int i = 0; i < inventory.length; i++) {
+            if (inventory[i]==null) {
+                inventory[i] = new RecetteRessource(temp.getNom(), 1, 10, temp.getIngredients()) ;
+                return true ;
+            }
+        } 
+        return false ;
+    }
+
+
+    public boolean addToInventory(Ressource ressource) {
+        RessourceDeBase temp = (RessourceDeBase) ressource ;
+        int newQuantite = 1 ;
+        if (isSameRessource(temp)) {
+            for (int i = 0; i < inventory.length; i++) {
+                if (inventory[i] != null 
+                && inventory[i].getNom().toLowerCase().equals(temp.getNom().toLowerCase())
+                && inventory[i].getQuantite() + temp.getQuantite() <= temp.getQuantiteMax()) {
+
+                    inventory[i].setQuantite(inventory[i].getQuantite()+ temp.getQuantite());
+                    return true ;
+                }
+                else if (inventory[i]!=null && inventory[i].getQuantite() + temp.getQuantite() > temp.getQuantiteMax()) {
+                    newQuantite = (inventory[i].getQuantite()+temp.getQuantite())-inventory[i].getQuantiteMax() ;
+                    inventory[i].setQuantite(inventory[i].getQuantiteMax());
+                } 
+            }         
+        }
+        for (int i = 0; i < inventory.length; i++) {
+            if (inventory[i]==null) {
+                inventory[i] = temp.getRessource() ;
+                inventory[i].setQuantite(newQuantite);
+                return true ;
+            }
+        } 
+        return false ;
+    }
+
+    public boolean isSameRessource(Ressource ressource){
+        for (int i = 0; i < inventory.length; i++) {
+            if (inventory[i]!=null && inventory[i].getNom().toLowerCase().equals(ressource.getNom().toLowerCase())) {
+                return true ;
             }
         }
-        
-        // Si l'inventaire est plein
-        System.out.println("Inventaire plein . Impossible d'ajouter d'autres ressources");
+        return false ;
     }
+
+    // public void addToInventory(Ressource ressource) {
+    //     for (int i = 0; i < inventory.length; i++) {
+    //         if (inventory[i] == null) {
+    //             inventory[i] = ressource;
+    //             if (vue != null) {
+    //                 SwingUtilities.invokeLater(() -> vue.updateInventoryDisplay(inventory));
+    //             }
+    //             return;
+    //         }
+    //     }
+        
+    //     // Si l'inventaire est plein
+    //     System.out.println("Inventaire plein . Impossible d'ajouter d'autres ressources");
+    // }
 
     public Ressource[] getInventory() {
         return inventory;
@@ -109,6 +171,7 @@ public abstract class Machine implements TypeCase {
 
     public abstract static class Usine extends Machine {
         protected RecetteRessource recette ;
+        private EcranInventaireUsine ecranInventaireUsine ;
 
         public Usine(Joueur j){
             super(j);
@@ -117,6 +180,10 @@ public abstract class Machine implements TypeCase {
             } else {
                 this.inventory = new Ressource[25] ;
             }
+        }
+
+        public void setEcranInventaire(EcranInventaireUsine ecran) {
+            this.ecranInventaireUsine = ecran;
         }
 
         // Setters et Getters

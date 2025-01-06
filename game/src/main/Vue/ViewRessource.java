@@ -33,6 +33,14 @@ public class ViewRessource {
             images.put("pasnanas", ImageIO.read(getClass().getResourceAsStream(basePath + "pasnanas.png")));
             images.put("paspomme", ImageIO.read(getClass().getResourceAsStream(basePath + "paspomme.png")));
             images.put("pomane", ImageIO.read(getClass().getResourceAsStream(basePath + "pomane.png")));
+            images.put("sweetcocktail", ImageIO.read(getClass().getResourceAsStream(basePath + "sweetcocktail.png")));
+            images.put("suspiciouscocktail", ImageIO.read(getClass().getResourceAsStream(basePath + "suspiciouscocktail.png")));
+            images.put("spicycocktail", ImageIO.read(getClass().getResourceAsStream(basePath + "spicycocktail.png")));
+            images.put("confituremagique", ImageIO.read(getClass().getResourceAsStream(basePath + "confituremagique.png")));
+            images.put("saladefruits", ImageIO.read(getClass().getResourceAsStream(basePath + "saladefruits.png")));
+            images.put("jusfruits", ImageIO.read(getClass().getResourceAsStream(basePath + "jusfruits.png")));
+            images.put("smoothie", ImageIO.read(getClass().getResourceAsStream(basePath + "smoothie.png")));
+
         } catch (IOException | NullPointerException e) {
             System.err.println("Erreur lors du chargement des images : " + e.getMessage());
             e.printStackTrace();

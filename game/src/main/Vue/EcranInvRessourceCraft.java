@@ -12,7 +12,7 @@ import main.Vue.ViewInventaire.InvRessource;
 
 public class EcranInvRessourceCraft extends Ecran{
     private InvRessource invRessource ;
-    private Recette recetteCraft = new Recette() ;
+    private Recette recetteCraft = new Recette(this) ;
     private EcranRecette ecranRecette ;
     private GamePanel gamePanel ;
 
