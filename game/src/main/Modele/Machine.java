@@ -95,36 +95,26 @@ public abstract class Machine implements TypeCase {
         } 
         return false ;
     }
-
-
-    public boolean addToInventory(Ressource ressource) {
-        RessourceDeBase temp = (RessourceDeBase) ressource ;
-        int newQuantite = 1 ;
-        if (isSameRessource(temp)) {
-            for (int i = 0; i < inventory.length; i++) {
-                if (inventory[i] != null 
-                && inventory[i].getNom().toLowerCase().equals(temp.getNom().toLowerCase())
-                && inventory[i].getQuantite() + temp.getQuantite() <= temp.getQuantiteMax()) {
-
-                    inventory[i].setQuantite(inventory[i].getQuantite()+ temp.getQuantite());
-                    return true ;
+  public boolean addToInventory(Ressource ressource) {
+        RessourceDeBase temp = (RessourceDeBase) ressource;
+        for (int i = 0; i < inventory.length; i++) {
+            if (inventory[i] != null && inventory[i].getNom().toLowerCase().equals(temp.getNom().toLowerCase())) {
+                if (inventory[i].getQuantite() + temp.getQuantite() <= inventory[i].getQuantiteMax()) {
+                    inventory[i].setQuantite(inventory[i].getQuantite() + temp.getQuantite());
+                    return true;
                 }
-                else if (inventory[i]!=null && inventory[i].getQuantite() + temp.getQuantite() > temp.getQuantiteMax()) {
-                    newQuantite = (inventory[i].getQuantite()+temp.getQuantite())-inventory[i].getQuantiteMax() ;
-                    inventory[i].setQuantite(inventory[i].getQuantiteMax());
-                } 
-            }         
+            }
         }
         for (int i = 0; i < inventory.length; i++) {
-            if (inventory[i]==null) {
-                inventory[i] = temp.getRessource() ;
-                inventory[i].setQuantite(newQuantite);
-                return true ;
+            if (inventory[i] == null) {
+                inventory[i] = temp.getRessource();
+                inventory[i].setQuantite(temp.getQuantite());
+                return true;
             }
-        } 
-        return false ;
+        }
+        return false;
     }
-
+    
     public boolean isSameRessource(Ressource ressource){
         for (int i = 0; i < inventory.length; i++) {
             if (inventory[i]!=null && inventory[i].getNom().toLowerCase().equals(ressource.getNom().toLowerCase())) {
@@ -195,14 +185,7 @@ public abstract class Machine implements TypeCase {
             return this.recette;
         }
 
-    }
-    
-
-        
-
-    
-
-    public abstract static class Recolteuse extends Machine {
+    }public abstract static class Recolteuse extends Machine {
         private Ressource ressourceARecolter ; 
         private Timer timer ; 
         public EcranInventaireRecolteuse ecranInventaire; // Ajout d'une référence à l'écran d'inventaire
@@ -230,15 +213,14 @@ public abstract class Machine implements TypeCase {
             if (ressourceARecolter != null && !isInventoryFull()) {
                 Ressource nouvelleRessource = creerNouvelleRessource();
                 if (nouvelleRessource != null) {
-                    addToInventory(nouvelleRessource);
-                    // Mise à jour de l'affichage de l'inventaire après chaque récolte
-                    if (ecranInventaire != null) {
+                    boolean added = addToInventory(nouvelleRessource);
+                    if (added && ecranInventaire != null) {
                         SwingUtilities.invokeLater(() -> ecranInventaire.updateInventoryDisplay(getInventory()));
                     }
                 }
             }
         }
-
+        
         private Ressource creerNouvelleRessource() {
             if (ressourceARecolter instanceof Pomme) {
                 return new Pomme(1); // Crée une nouvelle Pomme avec quantité 1

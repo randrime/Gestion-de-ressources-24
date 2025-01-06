@@ -41,9 +41,6 @@ public class EcranInventaireUsine extends EcranInventaireMachine {
             if (ressource != null && ressource.getQuantite() > 0) {
                 JButton ressourceButton = new JButton(ressource.getNom() + " (x" + ressource.getQuantite() + ")");
                 ressourceButton.addActionListener(e -> {
-                    // Transférer la ressource de la machine au joueur
-                    joueur.addRessource(ressource);
-                    usine.removeFromInventory(ressource);
                     updateInventoryDisplay(usine.getInventory());
                 });
                 inventoryPanel.add(ressourceButton);

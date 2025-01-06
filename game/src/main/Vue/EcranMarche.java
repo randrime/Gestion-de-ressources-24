@@ -147,12 +147,15 @@ public class EcranMarche extends Ecran {
     
             acheterMachineButton.addActionListener(e -> {
                 int argentActuel = gamePanel.getJoueur().getArgent();
+                //System.out.print(argentActuel);
                 if (argentActuel >= 1000) {
-                    gamePanel.getJoueur().setArgent(gamePanel.getJoueur().getArgent() - 1000);
                     Machine nouvelleMachine = creerMachine(machineType, gamePanel.getJoueur());
+                   // System.out.print(argentActuel);
                     if (nouvelleMachine != null) {
+                        gamePanel.getJoueur().setArgent(gamePanel.getJoueur().getArgent() - 1000);
                         gamePanel.getJoueur().addMachine(nouvelleMachine);
                         updateArgent();
+                        //System.out.print(argentActuel);
                         JOptionPane.showMessageDialog(this, "Machine achetée avec succès!", "Achat réussi", JOptionPane.INFORMATION_MESSAGE);
                     }
                 } else {

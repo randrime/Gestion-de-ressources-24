@@ -10,7 +10,7 @@ import main.GamePanel;
 import main.Modele.*;
 
 public class EcranHandler{
-    protected static JFrame gameFrame = new JFrame("Titre du jeu");
+    protected static JFrame gameFrame = new JFrame("Cat & Co :)");
     private Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize() ;
     private GamePanel jeuPanel;
     private NavBar navBar ;
