@@ -6,9 +6,6 @@ public abstract class RessourceDeBase extends Ressource implements TypeCase{
         super(nom, quantite, prix) ;
     }
 
-    // -------- MÉTHODES -------
-    public abstract void recolter();
-
     @Override
     public Ressource getRessource() {
         return this; 

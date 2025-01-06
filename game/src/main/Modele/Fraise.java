@@ -9,9 +9,6 @@ public class Fraise extends RessourceDeBase {
    public Fraise(int quantite) {
       super("Fraise", quantite,5);
    }
-    
-   @Override
-   public void recolter(){}
 
    @Override
    public Ressource getRessource() {

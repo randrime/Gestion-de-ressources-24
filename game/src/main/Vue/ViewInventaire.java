@@ -26,11 +26,12 @@ public interface ViewInventaire {
         public InvMachine(GamePanel gamePanel){
             this.gamePanel = gamePanel ;
             this.j = gamePanel.getJoueur() ;
-            j.addInventaire(new JamFactory(j));
-            j.addInventaire(new CocktailMaker(j));
-            j.addInventaire(new DropCollector(j));
-            j.addInventaire(new FruitMixer(j));
-            j.addInventaire(new FruitPicker(j));
+            //ligne de teste
+            // j.addInventaire(new JamFactory(j));
+            // j.addInventaire(new CocktailMaker(j));
+            // j.addInventaire(new DropCollector(j));
+            // j.addInventaire(new FruitMixer(j));
+            // j.addInventaire(new FruitPicker(j));
             this.machines = j.getInvMachines() ;
             this.viewMachine = new ViewMachine() ;
         }
@@ -85,11 +86,6 @@ public interface ViewInventaire {
             this.ressources = gamePanel.getJoueur().getInvRessources() ;
             this.viewRessource = new ViewRessource() ;
             setOpaque(false);
-            gamePanel.getJoueur().addRessourceDeBase(new Pomme("pomme",2,1)) ;
-            gamePanel.getJoueur().addRessourceDeBase(new Pomme("pomme",2,1)) ;
-            gamePanel.getJoueur().addRessourceDeBase(new Banane("banane", 2, 1)) ;
-            gamePanel.getJoueur().addRessourceDeBase(new Pasteque("pasteque",2,1)) ;
-
             JPanel titlePanel = new JPanel();
             titlePanel.setOpaque(false);
 

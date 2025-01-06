@@ -9,9 +9,6 @@ public class Pasteque extends RessourceDeBase {
    public Pasteque(int quantite) {
       super("Pasteque", quantite,5);
    }
-    
-   @Override
-   public void recolter(){}
 
    @Override
    public Ressource getRessource() {

@@ -34,10 +34,6 @@ public class ViewMachine {
         }
     }
 
-    public void drawMachine(Graphics g, Machine m, int cellSize, int startX, int startY){
-        
-    }
-
     public void draw(Graphics g, Machine machine, JButton panel) {
         String machineClassName = machine.getClass().getSimpleName();
         BufferedImage machineImage = images.get(machineClassName);

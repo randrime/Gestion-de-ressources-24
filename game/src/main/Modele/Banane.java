@@ -11,9 +11,6 @@ public class Banane extends RessourceDeBase {
    }
     
    @Override
-   public void recolter(){}
-   
-   @Override
    public Ressource getRessource() {
       return new Banane("banane",1,6) ;
    }
