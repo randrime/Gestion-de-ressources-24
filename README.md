@@ -1,93 +1,174 @@
 # Projet-POO3
 
+## Les éléments du jeu   
+   -> Un joueur (CHAT)  
+   -> Une carte   
+   -> Les ressources de bases (FRUITS):   
+  1. POMME  
+  2. BANANE  
+  3. FRAISE  
+  4. PASTEQUE  
+  5. ANANAS   
 
+-> Les ressources générées par les recettes (FRUITS MAGIQUES):  
+  1. BASTEQUE  
+  2. FRAISANE  
+  3. FRAISTEQUE  
+  4. FRANAS   
+  5. PASNANAS  
+  6. PASPOMME  
+  7. POMANE  
 
-## Getting started
+-> Les machines :   
+  1. Récolteuses :   
+    1.1 DROPCOLLECTOR : pour récolter les POMME et les BANANE  
+    1.2 FRUITPICKER : pour récolter les FRAISE, les PASTEQUE et les ANANAS  
+  2. Usines :   
+    2.1 COCKTAILMAKER   
+    2.2 FRUITMIXER  
+    2.3 JAMFACTORY  
+     
+## Instruction pour lancer le jeu
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### 1. Prérequis
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- Ouvrir le terminal et accéder au projet jusqu'au répertoire "projet-poo3\"
 
-## Add your files
+### 2. Compilation
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+- Pour compiler le projet, saisir la commande suivante pour compiler les fichiers Java et générer les .class dans un dossier bin
+
+**Sous Windows** 
+```
+javac -d .\game\bin\ -cp .\game\src\ressource\ .\game\src\main\*.java .\game\src\main\Modele\*.java .\game\src\main\Vue\*.java
+```
+**Sous MacOs/Linux** 
+```
+javac -d ./game/bin/ -cp ./game/src/ressource/ ./game/src/main/*.java ./game/src/main/Modele/*.java ./game/src/main/Vue/*.java
+```
+
+### 3. Exécution
+
+- Copier le dossier ressource dans le répertoire bin   
+
+**Sous Windows** 
+```
+Copy-Item -Path ".\game\src\ressource" -Destination ".\game\bin\" -Recurse
+```
+**Sous MacOs/Linux** 
+
 
 ```
-cd existing_repo
-git remote add origin https://moule.informatique.univ-paris-diderot.fr/randrime/projet-poo3.git
-git branch -M main
-git push -uf origin main
+cp -r ./game/src/ressource ./game/bin/
 ```
 
-## Integrate with your tools
+- Exécuter le programme 
 
-- [ ] [Set up project integrations](https://moule.informatique.univ-paris-diderot.fr/randrime/projet-poo3/-/settings/integrations)
+**Sous Windows** 
+```
+java -cp .\game\bin\ main.Main
+```
+**Sous MacOs/Linux** 
+```
+java -cp ./game/bin/ main.Main 
+```
 
-## Collaborate with your team
+## Tutoriel pour jouer
+### 1. Menu Principal 
+- Boutons disponibles : 
+   * "Continuer la partie" : continuer une partie sauvegardée
+   * "Jouer" : lancer une nouvelle partie
+   * "Paramètres" : accèder aux paramètres du jeu
+   * "Quitter" : quitter le jeu
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+### 2. Lancer une partie
+- Cliquer sur le bouton "Jouer" et attendre la génération de la carte
 
-## Test and Deploy
+### 3. Se déplacer
+- Utiliser les les flèches du clavier pour déplacer le joueur sur la carte case par case (haut/bas/gauche/droite)
 
-Use the built-in continuous integration in GitLab.
+### 4. Barre de Navigation 
+- Disponible sur l'écran de jeu, à gauche de la carte
+- Boutons disponibles : 
+  * "Inventaire et Craft" : accéder à l'inventaire du joueur
+  * "Sauvegarder" : sauvegarder la partie
+  * "Retour" : revenir au Menu Principal
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### 5.  Récupérer une ressource 
+- Se placer à côté, notamment sur une case adjacente (nord, sud, est, ouest)
+- Cliquer sur la case contenant la ressource
 
-***
+### 6. Marché
+#### **Accéder au marché**
+- Se placer à coté de la case du marché, notamment sur une case adjacente (est, ouest, sud)
+- Cliquer sur la case contenant le marché 
 
-# Editing this README
+#### **Interractions avec le marché**
+- L'argent du joueur s'affiche en haut à gauche
+- A gauche la section vente,pour vendre les ressources disponibles dans votre inventaire :  
+  -> les articles disponibles à la vente :   
+    1. les ressources de base   
+    2. les ressources générées par des recettes
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+  -> POUR VENDRE :  
+    * Se rendre sur l'écran du marché dans la section vente (à gauche)  
+    * Défiler et choisir l'article que vous souhaitez vendre  
+    * Cliquer sur "vendre"  
 
-## Suggestions for a good README
+- A droite la section achat:  
+  -> les articles disponibles à l'achat :  
+    1. les ressources de bases  
+    2. les ressources générées par des recettes   
+    3. les machines avec une configuration aléatoire  
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+  -> POUR ACHETER :     
+    - Se rendre sur l'écran du marché dans la section achat (à droite)  
+    - Défiler et choisir l'article que vous souhaitez acheter   
+    - Cliquer sur bouton "Acheter"
+  
+### 7. Inventaire et recette de base
+- Cliquer sur "Inventaire et Craft" à gauche dans la barre de navigation
+- A gauche : l'inventaire des ressources récupérées et fabriquées 
+- A droite : les recettes fabriquables avec les ressources de base, pour en fabriquer une cliquer sur "Créer"
 
-## Name
-Choose a self-explaining name for your project.
+### 8. Machine 
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+#### **Caractéristiques des machine**
+- Les USINES: peuvent se placer sur n'importe quelle case libre de la carte   
+  * COCKTAILMAKER  
+  * FRUITMIXER  
+  * JAMFACTORY  
+- Les RÉCOLTEUSES :   
+    * DROPCOLLECTOR : ne peut se placer que sur une case adjacente d'une ressource de base qu'elle peut récolter (notamment POMME ou BANANE)  
+    * FRUITPICKER : ne peut se placer que sur une case adjacente d'une ressource de base qu'elle peut récolter (notamment FRAISE, PASTEQUE ou ANANAS)  
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+#### **Pour placer une machine**
+- Depuis n'importe où sur la carte, cliquer sur une case libre
+- Sélectionner "Ajouter une machine" pour afficher la liste des machines que l'on possède (machine achetées au marché)
+- Passer la souris sur une machine pour avoir ses informations (si elle fabrique, récupère, quoi, combien de temps, configuration etc...)
+- Cliquer sur la machine désirée pour la placer sur la case séléctionée 
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+### **Écran configuration des machines**
+- Lorsqu'une machine est placée sur la carte, l'écran de configuration de la machine apparaît : 
+  * Selon le type de machine, il a des configuration
+  * Cliquer sur le bouton de votre choix
+- Cliquer sur "Annuler" si vous souhaitez annuler la configuration
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+#### **Inventaire des machines**
+- Se placer sur une case adjacente (nord,sud,ouest,est) de la case contenant la machine  
+- Cliquer sur la case de la machine   
+- Cliquer sur "Fermer" pour fermer la fenêtre  
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### 9. Sauvegarde  
+- Cliquer sur le bouton "Sauvegarder" pour sauvegarder la partie en cours OU :   
+  * cliquer sur "retour" pour revenir au Menu Principal   
+  * cliquer sur "quitter"   
+  * cliquer sur "oui" pour la fenêtre   "Souhaitez-vous sauvegarder cette partie avant de quitter"
+- Bouton "Continuer une partie" dans le menu principal (bouton "Retour") disponible et pour toutes les prochaines fois où le jeu sera lancé
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### 10. Paramètres 
+- Cocher ou décocher le checkbox selon votre préférence
+- Cliquer sur "Sauvegarder les paramètres" pour sauvegarder les changements 
+- Cliquer sur "Retour" pour revenir au Menu Principal
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
